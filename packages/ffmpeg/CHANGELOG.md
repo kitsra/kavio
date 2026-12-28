@@ -1,5 +1,23 @@
 # @kitsra/kavio-ffmpeg
 
+## 0.5.0
+
+### Minor Changes
+
+- d3a9765: Add change-aware edit review, visual checks, repair proposals and export verification. Expand timeline editing, caption shaping and word highlighting, animation controls and render backend selection. Support optional native rendering with a separately provisioned executable. Software encoding remains the default for repeatable exports.
+
+### Patch Changes
+
+- d3a9765: Add local Faster Whisper transcription, timed captions, waveform and transcript editing, silence trimming, and multi-source incremental rendering with indexed captions, a reusable browser session and coordinated cache pruning.
+
+  Add keyframed motion layers, opt-in Apple VideoToolbox H.264 encoding, and timestamp-aware frame conversion for trimmed video.
+
+- d3a9765: Shortlist matching transcript sentences and turn selected IDs into revision-bound edit batches through the SDK, CLI and MCP. Preserve scene automation and rebase independent audio over selected excerpts. Preserve the end of a ducked track after multiple voiceovers finish.
+- Updated dependencies [d3a9765]
+- Updated dependencies [d3a9765]
+- Updated dependencies [d3a9765]
+  - @kitsra/kavio-schema@0.5.0
+
 ## 0.4.1
 
 ### Patch Changes

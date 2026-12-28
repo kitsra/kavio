@@ -1,5 +1,16 @@
 # @kitsra/kavio-schema
 
+## 0.5.0
+
+### Minor Changes
+
+- d3a9765: Add change-aware edit review, visual checks, repair proposals and export verification. Expand timeline editing, caption shaping and word highlighting, animation controls and render backend selection. Support optional native rendering with a separately provisioned executable. Software encoding remains the default for repeatable exports.
+
+### Patch Changes
+
+- d3a9765: Add opt-in editor protocol 1 for local clients. Reject invalid compositions and unsupported version overrides during no-op migration.
+- d3a9765: Allow single-frame PNG exports in the published JSON schema, matching the runtime validator and TypeScript export format.
+
 ## 0.4.1
 
 ### Patch Changes

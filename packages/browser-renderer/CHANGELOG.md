@@ -1,5 +1,19 @@
 # @kitsra/kavio-browser-renderer
 
+## 0.5.0
+
+### Minor Changes
+
+- d3a9765: Add change-aware edit review, visual checks, repair proposals and export verification. Expand timeline editing, caption shaping and word highlighting, animation controls and render backend selection. Support optional native rendering with a separately provisioned executable. Software encoding remains the default for repeatable exports.
+
+### Patch Changes
+
+- Updated dependencies [d3a9765]
+- Updated dependencies [d3a9765]
+- Updated dependencies [d3a9765]
+  - @kitsra/kavio-schema@0.5.0
+  - @kitsra/kavio-core@0.5.0
+
 ## 0.4.1
 
 ### Patch Changes
