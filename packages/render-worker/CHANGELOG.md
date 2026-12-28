@@ -1,5 +1,14 @@
 # @kitsra/kavio-render-worker
 
+## 0.5.0
+
+### Patch Changes
+
+- Updated dependencies [d3a9765]
+- Updated dependencies [d3a9765]
+- Updated dependencies [d3a9765]
+  - @kitsra/kavio-schema@0.5.0
+
 ## 0.4.1
 
 ### Patch Changes
