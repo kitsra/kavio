@@ -18,7 +18,7 @@ concurrency:
 jobs:
   verify:
     name: Install, typecheck, and test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
 
     steps:
@@ -32,6 +32,9 @@ jobs:
 
       - name: Install dependencies
         run: corepack pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Prepare media tools
+        uses: ./.github/actions/media
 
       - name: Typecheck
         run: corepack pnpm run check

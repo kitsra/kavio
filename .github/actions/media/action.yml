@@ -1,0 +1,18 @@
+name: Prepare media tools
+description: Use the runner's Chrome and Ubuntu's FFmpeg and ffprobe for media tests.
+runs:
+  using: composite
+  steps:
+    - name: Check Chrome and provision FFmpeg from Ubuntu
+      shell: bash
+      run: |
+        set -euo pipefail
+        chrome="$(command -v google-chrome)"
+        "$chrome" --version
+        echo "KAVIO_CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
+        if ! command -v ffmpeg || ! command -v ffprobe; then
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+        fi
+        ffmpeg -version
+        ffprobe -version
