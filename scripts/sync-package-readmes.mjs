@@ -1,19 +1,15 @@
 #!/usr/bin/env node
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { npmPackageDirs } from "./npm-package-dirs.mjs";
+import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = process.cwd();
 const mode = process.argv.includes("--write") ? "write" : "check";
-const packageRoot = join(root, "packages");
 const failures = [];
 let updated = 0;
 
-for (const entry of await readdir(packageRoot, { withFileTypes: true })) {
-  if (!entry.isDirectory()) {
-    continue;
-  }
-
-  const dir = join(packageRoot, entry.name);
+for (const relativeDir of await npmPackageDirs(root)) {
+  const dir = join(root, relativeDir);
   const packagePath = join(dir, "package.json");
   const readmePath = join(dir, "README.md");
   const manifest = JSON.parse(await readFile(packagePath, "utf8"));

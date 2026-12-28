@@ -42,6 +42,9 @@ jobs:
       - name: Test
         run: corepack pnpm test
 
+      - name: Test publish metadata preparation
+        run: node --test scripts/test/npm-package-dirs.test.mjs
+
       - name: Package dry run
         run: corepack pnpm run pack:dry
 
