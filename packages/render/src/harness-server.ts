@@ -1,8 +1,18 @@
-import { readFile } from "node:fs/promises";
+import { streamPreviewMedia, type PreviewMediaFile } from "./preview-media.js";
+import { readFile, stat } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { getCanvasDimensions } from "@kitsra/kavio-core";
 import { createRenderHarnessHtml } from "@kitsra/kavio-browser-renderer";
 import type { KavioAssetDefinition, KavioDocument } from "@kitsra/kavio-schema";
+
+/** Resolve from the render package, which declares both runtime dependencies. */
+export async function loadBrowserRendererSources(): Promise<{ coreSource: string; browserRendererSource: string }> {
+  const [coreSource, browserRendererSource] = await Promise.all([
+    readFile(new URL(import.meta.resolve("@kitsra/kavio-core")), "utf8"),
+    readFile(new URL(import.meta.resolve("@kitsra/kavio-browser-renderer")), "utf8")
+  ]);
+  return { coreSource, browserRendererSource };
+}
 
 export interface RenderHarnessServer {
   url: string;
@@ -21,7 +31,7 @@ export interface CreateRenderHarnessServerOptions {
 export async function createRenderHarnessServer(
   options: CreateRenderHarnessServerOptions
 ): Promise<RenderHarnessServer> {
-  const { composition, assets } = prepareHarnessComposition(options.composition);
+  const { composition, assets } = await prepareHarnessComposition(options.composition);
   const dimensions = getCanvasDimensions(composition.composition);
   const html = createRenderHarnessHtml({
     width: dimensions.width,
@@ -31,10 +41,7 @@ export async function createRenderHarnessServer(
   });
   const compositionJson = `${JSON.stringify(composition)}\n`;
 
-  const [coreSource, browserRendererSource] = await Promise.all([
-    readFile(new URL("../../core/dist/index.js", import.meta.url), "utf8"),
-    readFile(new URL("../../browser-renderer/dist/index.js", import.meta.url), "utf8")
-  ]);
+  const { coreSource, browserRendererSource } = await loadBrowserRendererSources();
 
   const server = createServer((request, response) => {
     handleRequest(request, response, { html, compositionJson, coreSource, browserRendererSource, assets });
@@ -53,12 +60,7 @@ interface HarnessAssets {
   compositionJson: string;
   coreSource: string;
   browserRendererSource: string;
-  assets: Map<string, ServedAsset>;
-}
-
-interface ServedAsset {
-  path: string;
-  contentType: string;
+  assets: Map<string, PreviewMediaFile>;
 }
 
 function handleRequest(request: IncomingMessage, response: ServerResponse, assets: HarnessAssets): void {
@@ -91,7 +93,7 @@ function handleRequest(request: IncomingMessage, response: ServerResponse, asset
       send(response, 404, "text/plain; charset=utf-8", "Not found.\n");
       return;
     }
-    void sendFile(response, asset);
+    void streamPreviewMedia(asset, request, response).catch(() => response.destroy());
     return;
   }
 
@@ -105,20 +107,8 @@ function send(response: ServerResponse, statusCode: number, contentType: string,
   response.end(value);
 }
 
-async function sendFile(response: ServerResponse, asset: ServedAsset): Promise<void> {
-  try {
-    const bytes = await readFile(asset.path);
-    response.statusCode = 200;
-    response.setHeader("content-type", asset.contentType);
-    response.setHeader("cache-control", "no-store");
-    response.end(bytes);
-  } catch {
-    send(response, 404, "text/plain; charset=utf-8", "Not found.\n");
-  }
-}
-
-function prepareHarnessComposition(composition: KavioDocument): { composition: KavioDocument; assets: Map<string, ServedAsset> } {
-  const assets = new Map<string, ServedAsset>();
+async function prepareHarnessComposition(composition: KavioDocument) {
+  const assets = new Map<string, PreviewMediaFile>();
   const clone = JSON.parse(JSON.stringify(composition)) as KavioDocument;
 
   for (const [assetId, asset] of Object.entries(clone.assets)) {
@@ -128,7 +118,10 @@ function prepareHarnessComposition(composition: KavioDocument): { composition: K
     }
 
     const servedId = encodeURIComponent(assetId);
-    assets.set(servedId, { path: localPath, contentType: contentTypeForPath(localPath, asset) });
+    const info = await stat(localPath).catch(() => undefined);
+    if (info?.isFile()) {
+      assets.set(servedId, { file: localPath, mime: contentTypeForPath(localPath, asset), dev: info.dev, ino: info.ino });
+    }
     asset.src = `/assets/${servedId}`;
   }
 

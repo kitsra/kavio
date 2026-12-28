@@ -88,7 +88,7 @@ export interface KavioPropDefinition {
 
 export type KavioPropsDefinition = Record<string, KavioPropDefinition>;
 
-export type KavioAssetType = "video" | "image" | "audio" | "font";
+export type KavioAssetType = "video" | "image" | "audio" | "font" | "subtitle";
 
 export interface KavioAssetBase {
   type: KavioAssetType;
@@ -121,7 +121,9 @@ export interface KavioFontAsset extends KavioAssetBase {
   style?: "normal" | "italic" | "oblique" | string;
 }
 
-export type KavioAssetDefinition = KavioVideoAsset | KavioImageAsset | KavioAudioAsset | KavioFontAsset;
+export interface KavioSubtitleAsset extends KavioAssetBase { type: "subtitle" }
+
+export type KavioAssetDefinition = KavioSubtitleAsset | KavioVideoAsset | KavioImageAsset | KavioAudioAsset | KavioFontAsset;
 export type KavioAssets = Record<string, KavioAssetDefinition>;
 
 export type KavioLayerType = "video" | "image" | "text" | "shape" | "caption";
@@ -135,7 +137,7 @@ export type KavioMaskDirection = "up" | "down" | "left" | "right";
 export type KavioProceduralMaskType = "linearGradient" | "radialGradient" | "scanlines";
 export type KavioMaskSource =
   | { kind: "shape"; shape: KavioMaskShape }
-  | { kind: "asset"; asset: string; mode?: "alpha"; resolution?: KavioMaskResolution }
+  | { kind: "asset"; asset: string; mode?: "alpha" | "luminance"; resolution?: KavioMaskResolution }
   | {
       kind: "procedural";
       type: KavioProceduralMaskType;
@@ -156,6 +158,7 @@ export interface KavioLayerMask {
 }
 export type KavioEasingName =
   | "linear"
+  | "hold"
   | "inQuad"
   | "outQuad"
   | "inOutQuad"
@@ -254,39 +257,45 @@ export type KavioEffect =
   | { type: "saturate"; value: number }
   | { type: "tint"; color: KavioColor };
 
-export type KavioTransitionType =
-  | "fade"
-  | "slide"
-  | "wipe"
-  | "crossfade"
-  | "zoom"
-  | "push"
-  | "spin"
-  | "rotate"
-  | "flip"
-  | "blurDissolve"
-  | "colorDissolve"
-  | "dip"
-  | "iris"
-  | "stretch"
-  | "squeeze"
-  | "clockWipe"
-  | "barWipe"
-  | "gridWipe"
-  | "tileReveal"
-  | "radialBlur"
-  | "zoomBlur"
-  | "bookFlip"
-  | "pageCurlLite"
-  | "skewSlide"
-  | "expandMask"
-  | "letterboxReveal"
-  | "filmFlash"
-  | "cameraWhip"
-  | "cover"
-  | "reveal"
-  | "diagonalWipe"
-  | "grayscaleDissolve";
+export const transitionTypes = [
+  "fade",
+  "slide",
+  "wipe",
+  "crossfade",
+  "zoom",
+  "push",
+  "spin",
+  "rotate",
+  "flip",
+  "blurDissolve",
+  "colorDissolve",
+  "dip",
+  "iris",
+  "stretch",
+  "squeeze",
+  "clockWipe",
+  "barWipe",
+  "gridWipe",
+  "tileReveal",
+  "radialBlur",
+  "zoomBlur",
+  "bookFlip",
+  "pageCurlLite",
+  "skewSlide",
+  "expandMask",
+  "letterboxReveal",
+  "filmFlash",
+  "cameraWhip",
+  "cover",
+  "reveal",
+  "diagonalWipe",
+  "grayscaleDissolve",
+  "none",
+  "pushCut",
+  "zoomInOut",
+  "dreamyZoom"
+] as const;
+export type KavioTransitionType = (typeof transitionTypes)[number];
 export type KavioTransitionDirection = "up" | "down" | "left" | "right";
 export type KavioTransitionAxis = "x" | "y";
 export type KavioTransitionShape = "circle" | "diamond";
@@ -365,7 +374,11 @@ export type KavioVideoCrop =
       source?: string;
     };
 
+export const blendModes = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "difference", "exclusion", "hard-light"] as const;
+export type KavioBlendMode = typeof blendModes[number];
+
 export interface KavioLayerBase {
+  blendMode?: KavioBlendMode;
   id: string;
   type: KavioLayerType;
   startFrame: KavioFrame;
@@ -392,7 +405,12 @@ export interface KavioVideoLayer extends KavioLayerBase {
   crop?: KavioVideoCrop;
   muted?: boolean;
   volume?: number;
+  /** Source frames to skip after the asset's trimStartFrames. */
+  offsetFrames?: KavioFrame;
+  /** Zero freezes the source picture at trimStartFrames + offsetFrames. */
   playbackRate?: number;
+  /** Play the sampled picture sequence backwards. Explicit audio tracks keep their own clocks. */
+  reverse?: boolean;
 }
 
 export interface KavioImageLayer extends KavioLayerBase {
@@ -419,7 +437,9 @@ export interface KavioTextStyle {
   fontWeight?: number | string;
   fontStyle?: "normal" | "italic" | "oblique" | string;
   color?: KavioColor;
+  gradient?: KavioShapeGradient;
   align?: KavioTextAlign;
+  direction?: "ltr" | "rtl";
   lineHeight?: number;
   letterSpacing?: number;
   maxLines?: number;
@@ -463,10 +483,38 @@ export interface KavioShapeStroke {
   width: number;
 }
 
+export interface KavioGradientStop { offset: number; color: string }
+export type KavioShapeGradient =
+  | { kind: "linear"; angle?: number; stops: KavioGradientStop[] }
+  | { kind: "radial"; stops: KavioGradientStop[] };
+
+export function isShapeGradient(value: unknown): value is KavioShapeGradient {
+  if (!isRecord(value) || (value.kind !== "linear" && value.kind !== "radial") ||
+      Object.keys(value).some(key=>key !== "kind" && key !== "stops" && key !== "angle") ||
+      !Array.isArray(value.stops) || value.stops.length < 2 || value.stops.length > 16) return false;
+  if (value.angle !== undefined && (value.kind !== "linear" || typeof value.angle !== "number" ||
+      !Number.isFinite(value.angle) || Math.abs(value.angle) > 360)) return false;
+  let previous = -1;
+  for (const stop of value.stops) {
+    if (!isRecord(stop) || Object.keys(stop).some(key=>key !== "color" && key !== "offset") ||
+        typeof stop.offset !== "number" || !Number.isFinite(stop.offset) || stop.offset < 0 ||
+        stop.offset <= previous || stop.offset > 1 || typeof stop.color !== "string" ||
+        !/^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(stop.color)) return false;
+    previous=stop.offset;
+  }
+  return true;
+}
+
+export function isCircleSize(size: unknown): size is { width: number; height: number } {
+  return isRecord(size) && typeof size.width === "number" && Number.isFinite(size.width)
+    && size.width > 0 && size.width === size.height;
+}
+
 export interface KavioShapeLayer extends KavioLayerBase {
   type: "shape";
-  shape: "rect";
+  shape: "rect" | "circle";
   fill?: KavioColor;
+  gradient?: KavioShapeGradient;
   stroke?: KavioShapeStroke | null;
   radius?: number;
 }
@@ -534,6 +582,10 @@ export interface KavioAudioTrack {
   durationFrames?: KavioFrame;
   offsetFrames?: KavioFrame;
   volume?: number;
+  /** Stereo equal-power panning from full left (-1) to full right (1). */
+  pan?: number;
+  /** Linear track-local gain multipliers. Frame durationFrames is the end boundary. */
+  volumeEnvelope?: Array<{ frame: KavioFrame; value: number }>;
   fadeInFrames?: KavioFrame;
   fadeOutFrames?: KavioFrame;
   loop?: boolean;
@@ -541,7 +593,7 @@ export interface KavioAudioTrack {
 }
 
 export type KavioExportFormat = "mp4" | "webm" | "mov" | "gif" | "png-sequence" | "png";
-export type KavioExportCodec = "h264" | "hevc" | "vp9" | "prores";
+export type KavioExportCodec = "h264" | "hevc" | "av1" | "vp9" | "prores";
 export type KavioAudioCodec = "aac" | "opus" | "mp3" | "pcm";
 
 export function extensionForFormat(format: KavioExportFormat): string {
@@ -553,6 +605,7 @@ export type KavioLayerOverride = Partial<
 > & {
   startFrame?: KavioFrame;
   durationFrames?: KavioFrame;
+  style?: KavioCaptionStyle;
 };
 
 export interface KavioExportPreset {
@@ -582,6 +635,8 @@ export interface KavioDocument {
   layers: KavioLayer[];
   tracks?: KavioTrack[];
   audio?: KavioAudioTrack[];
+  /** Sum at authored gains without automatic loudness or track normalization. */
+  audioMix?: "sum" | "normalized";
   exports: KavioExportPreset[];
 }
 
@@ -597,6 +652,10 @@ export interface MigrateCompositionOptions {
 export type KavioMigration = (document: KavioDocument) => KavioDocument;
 
 export function migrateComposition01To01(document: KavioDocument): KavioDocument {
+  const validation = validateComposition(document);
+  if (!validation.ok) {
+    throw Object.assign(new TypeError("Cannot migrate invalid Kavio composition."), { errors: validation.errors });
+  }
   return document;
 }
 
@@ -610,15 +669,15 @@ export function migrateComposition(document: KavioDocument, options: MigrateComp
   const fromVersion = options.fromVersion ?? document.version;
   const toVersion = options.toVersion ?? schemaVersion;
 
-  const migration = schemaMigrations[fromVersion]?.[toVersion];
-  if (migration === undefined) {
+  if (document.version !== fromVersion || !Object.hasOwn(schemaMigrations, fromVersion) ||
+      !Object.hasOwn(schemaMigrations[fromVersion], toVersion)) {
     throw new RangeError(`Unsupported Kavio schema migration from ${fromVersion} to ${toVersion}.`);
   }
 
-  return migration(document);
+  return schemaMigrations[fromVersion][toVersion](document);
 }
 
-type AssetType = "video" | "image" | "audio" | "font";
+type AssetType = KavioAssetType;
 type LayerType = "video" | "image" | "text" | "shape" | "caption";
 type PropType = "string" | "number" | "boolean" | "color" | "url" | "enum" | "asset";
 type ExportFormat = "mp4" | "webm" | "mov" | "gif" | "png-sequence" | "png";
@@ -628,6 +687,7 @@ interface AssetInfo {
   id: string;
   path: string;
   type: AssetType;
+  loopRange?: {start:number; end:number};
   family?: string;
 }
 
@@ -652,11 +712,12 @@ interface TrackClipInfo {
 }
 
 interface CompositionInfo {
+  background?: string;
   durationFrames?: number;
   fps?: number;
 }
 
-const ASSET_TYPES = new Set<AssetType>(["video", "image", "audio", "font"]);
+const ASSET_TYPES = new Set<AssetType>(["video", "image", "audio", "font", "subtitle"]);
 const LAYER_TYPES = new Set<LayerType>(["video", "image", "text", "shape", "caption"]);
 const PROP_TYPES = new Set<PropType>(["string", "number", "boolean", "color", "url", "enum", "asset"]);
 const EXPORT_FORMATS = new Set<ExportFormat>(["mp4", "webm", "mov", "gif", "png-sequence", "png"]);
@@ -673,43 +734,10 @@ const TEXT_SPLIT_MODES = new Set<KavioTextSplitMode>(["none", "word", "char", "l
 const TEXT_MOTION_ORIGINS = new Set<KavioTextMotionOrigin>(["start", "center", "end"]);
 const MASK_SOURCE_KINDS = new Set(["shape", "asset", "procedural"]);
 const MASK_SHAPES = new Set(["rect", "circle", "diamond"]);
-const MASK_ASSET_MODES = new Set(["alpha"]);
+const MASK_ASSET_MODES = new Set(["alpha", "luminance"]);
 const PROCEDURAL_MASK_TYPES = new Set(["linearGradient", "radialGradient", "scanlines"]);
 const MASK_DIRECTIONS = new Set(["up", "down", "left", "right"]);
-const TRANSITION_TYPES = new Set<KavioTransitionType>([
-  "fade",
-  "slide",
-  "wipe",
-  "crossfade",
-  "zoom",
-  "push",
-  "spin",
-  "rotate",
-  "flip",
-  "blurDissolve",
-  "colorDissolve",
-  "dip",
-  "iris",
-  "stretch",
-  "squeeze",
-  "clockWipe",
-  "barWipe",
-  "gridWipe",
-  "tileReveal",
-  "radialBlur",
-  "zoomBlur",
-  "bookFlip",
-  "pageCurlLite",
-  "skewSlide",
-  "expandMask",
-  "letterboxReveal",
-  "filmFlash",
-  "cameraWhip",
-  "cover",
-  "reveal",
-  "diagonalWipe",
-  "grayscaleDissolve"
-]);
+const TRANSITION_TYPES = new Set<KavioTransitionType>(transitionTypes);
 const TRANSITION_DIRECTIONS = new Set(["up", "down", "left", "right"]);
 const TRANSITION_AXES = new Set(["x", "y"]);
 const TRANSITION_SHAPES = new Set(["circle", "diamond"]);
@@ -728,6 +756,7 @@ const ANCHOR_VALUES = new Set([
 const ANIMATABLE_PROPERTIES = new Set<AnimatableProperty>(["opacity", "x", "y", "scale", "rotation"]);
 const EASING_VALUES = new Set([
   "linear",
+  "hold",
   "inQuad",
   "outQuad",
   "inOutQuad",
@@ -768,6 +797,55 @@ const WEB_SAFE_FONT_FAMILIES = new Set([
   "monospace",
   "inter"
 ]);
+
+/**
+ * Parse the useful, deterministic subset of CSS `font-family` syntax used by
+ * Kavio documents. CSS allows a comma-separated list of either quoted family
+ * names or unquoted names (whose internal whitespace is significant). We
+ * intentionally reject CSS escapes: accepting them would require a full CSS
+ * tokenizer and could make the native face differ from the browser face.
+ */
+export function parseCssFontFamilyStack(value: string): string[] {
+  const families: string[] = [];
+  let index = 0;
+  const skipSpace = () => {
+    while (index < value.length && /\s/.test(value[index]!)) index += 1;
+  };
+  skipSpace();
+  if (index >= value.length) throw new TypeError("fontFamily contains an empty family name.");
+  while (index < value.length) {
+    let family = "";
+    const quote = value[index];
+    if (quote === "\"" || quote === "'") {
+      index += 1;
+      const start = index;
+      while (index < value.length && value[index] !== quote) {
+        if (value[index] === "\\") throw new TypeError("fontFamily CSS escapes are unsupported; use an unescaped declared family name.");
+        index += 1;
+      }
+      if (index >= value.length) throw new TypeError("fontFamily has an unterminated quoted family name.");
+      family = value.slice(start, index);
+      index += 1;
+      skipSpace();
+      if (index < value.length && value[index] !== ",") throw new TypeError("fontFamily must separate family names with commas.");
+    } else {
+      const start = index;
+      while (index < value.length && value[index] !== ",") {
+        const character = value[index]!;
+        if (character === "\"" || character === "'" || character === "\\") throw new TypeError("fontFamily has an invalid unquoted family name.");
+        index += 1;
+      }
+      family = value.slice(start, index).trim();
+    }
+    if (!family) throw new TypeError("fontFamily contains an empty family name.");
+    families.push(family);
+    if (index >= value.length) break;
+    index += 1;
+    skipSpace();
+    if (index >= value.length) throw new TypeError("fontFamily must not end with a comma.");
+  }
+  return families;
+}
 const PLACEHOLDER_PATTERN = /{{\s*([^{}]+?)\s*}}/g;
 const PROP_NAME_PATTERN = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 const CUBIC_BEZIER_PATTERN =
@@ -791,7 +869,8 @@ export function validateComposition(input: unknown): ValidationResult {
 
   validateTracks(input.tracks, layers, composition, errors);
   validateAudio(input.audio, assets, composition, errors);
-  validateExports(input.exports, layers, composition, errors);
+  optionalEnum(input, "audioMix", "audioMix", new Set(["sum", "normalized"]), errors);
+  validateExports(input.exports, layers, assets, composition, errors);
   validateInterpolations(input, props, errors);
 
   return { ok: errors.every((error) => error.severity !== "error"), errors };
@@ -881,6 +960,7 @@ function validateCompositionTiming(value: unknown, errors: KavioError[]): Compos
   }
 
   optionalString(value, "background", "composition.background", errors);
+  if (typeof value.background === "string") info.background = value.background;
   optionalEnum(value, "colorSpace", "composition.colorSpace", new Set(["srgb", "display-p3"]), errors);
 
   return info;
@@ -1000,7 +1080,7 @@ function validateAssets(value: unknown, errors: KavioError[]): Map<string, Asset
             "SCHEMA_INVALID_FIELD",
             propertyPath(path, "type"),
             `asset type "${typeValue}" is not supported.`,
-            "Use video, image, audio, or font."
+            "Use video, image, audio, font, or subtitle."
           )
         );
       }
@@ -1015,8 +1095,10 @@ function validateAssets(value: unknown, errors: KavioError[]): Map<string, Asset
       }
     }
 
-    optionalInteger(asset, "trimStartFrames", propertyPath(path, "trimStartFrames"), 0, undefined, errors);
-    optionalInteger(asset, "trimEndFrames", propertyPath(path, "trimEndFrames"), 0, undefined, errors, true);
+    const start = optionalInteger(asset, "trimStartFrames", propertyPath(path, "trimStartFrames"), 0, undefined, errors);
+    const end = optionalInteger(asset, "trimEndFrames", propertyPath(path, "trimEndFrames"), 0, undefined, errors, true);
+    if (typeValue === "video" && asset.loop === true && end !== undefined)
+      info.loopRange = {start:start ?? 0, end};
     optionalBoolean(asset, "loop", propertyPath(path, "loop"), errors);
     optionalString(asset, "checksum", propertyPath(path, "checksum"), errors);
 
@@ -1114,6 +1196,12 @@ function validateLayerByType(
       validateVideoCrop(layer.crop, propertyPath(path, "crop"), layer.durationFrames, errors);
       optionalBoolean(layer, "muted", propertyPath(path, "muted"), errors);
       optionalNumber(layer, "volume", propertyPath(path, "volume"), 0, 1, errors);
+      const offset = optionalInteger(layer, "offsetFrames", propertyPath(path, "offsetFrames"), 0, undefined, errors);
+      const loop = typeof layer.asset === "string" ? assets.get(layer.asset)?.loopRange : undefined;
+      if (loop && loop.end <= loop.start + (offset ?? 0))
+        errors.push(validationError("SCHEMA_INVALID_FIELD",propertyPath(path,"offsetFrames"),
+          "Video loop trim end must follow the combined asset start and layer offset."));
+      optionalBoolean(layer, "reverse", propertyPath(path, "reverse"), errors);
       optionalNumber(layer, "playbackRate", propertyPath(path, "playbackRate"), 0, undefined, errors);
       break;
     case "image":
@@ -1126,8 +1214,17 @@ function validateLayerByType(
       validateTextMotion(layer.textMotion, propertyPath(path, "textMotion"), errors);
       break;
     case "shape":
-      optionalEnum(layer, "shape", propertyPath(path, "shape"), new Set(["rect"]), errors);
+      optionalEnum(layer, "shape", propertyPath(path, "shape"), new Set(["rect", "circle"]), errors);
+      if (layer.shape === "circle") {
+        if (!isCircleSize(layer.size))
+          errors.push(validationError("SCHEMA_INVALID_FIELD", propertyPath(path, "size"), "A circle needs equal positive pixel width and height."));
+        if (layer.radius !== undefined)
+          errors.push(validationError("SCHEMA_INVALID_FIELD", propertyPath(path, "radius"), "A circle derives its radius from size. Remove radius."));
+      }
       optionalString(layer, "fill", propertyPath(path, "fill"), errors);
+      if (layer.gradient !== undefined && !isShapeGradient(layer.gradient))
+        errors.push(validationError("SCHEMA_INVALID_FIELD",propertyPath(path,"gradient"),
+          "Expected a linear or radial gradient with 2 to 16 strictly increasing hex color stops from 0 to 1."));
       validateStroke(layer.stroke, propertyPath(path, "stroke"), errors);
       optionalNumber(layer, "radius", propertyPath(path, "radius"), 0, undefined, errors);
       break;
@@ -1147,6 +1244,7 @@ function validateCommonLayerFields(
   validatePosition(layer.position, propertyPath(path, "position"), errors);
   validateSize(layer.size, propertyPath(path, "size"), errors);
   validateAnchor(layer.anchor, propertyPath(path, "anchor"), errors);
+  optionalEnum(layer, "blendMode", propertyPath(path, "blendMode"), new Set(blendModes), errors);
   optionalNumber(layer, "opacity", propertyPath(path, "opacity"), 0, 1, errors);
   optionalNumber(layer, "rotation", propertyPath(path, "rotation"), undefined, undefined, errors);
   optionalNumber(layer, "scale", propertyPath(path, "scale"), 0, undefined, errors);
@@ -1162,7 +1260,13 @@ function validateCommonLayerFields(
         errors.push(validationError("SCHEMA_INVALID_FIELD", effectPath, "effect must be an object."));
         return;
       }
-      optionalEnum(effect, "type", propertyPath(effectPath, "type"), new Set(["blur", "brightness", "contrast", "saturate", "tint"]), errors);
+      const type = requireString(effect, "type", propertyPath(effectPath, "type"), errors);
+      if (type === undefined) return;
+      if (type === "blur") requireNumber(effect, "radius", propertyPath(effectPath, "radius"), 0, undefined, errors);
+      else if (type === "tint") requireString(effect, "color", propertyPath(effectPath, "color"), errors);
+      else if (["brightness", "contrast", "saturate"].includes(type))
+        requireNumber(effect, "value", propertyPath(effectPath, "value"), 0, undefined, errors);
+      else errors.push(validationError("SCHEMA_INVALID_FIELD", propertyPath(effectPath, "type"), "Unsupported layer effect."));
     });
   } else if (layer.effects !== undefined) {
     errors.push(validationError("SCHEMA_INVALID_FIELD", propertyPath(path, "effects"), "effects must be an array."));
@@ -1196,16 +1300,6 @@ function validateLayerMask(
   }
 
   validateMaskSource(value.source, propertyPath(path, "source"), assets, errors);
-  if (value.invert === true && value.source.kind === "asset") {
-    errors.push(
-      validationError(
-        "SCHEMA_UNSUPPORTED_MASK_SOURCE",
-        propertyPath(path, "invert"),
-        "inverted asset masks are not supported by the stable browser renderer.",
-        "Use a pre-inverted image asset or omit invert."
-      )
-    );
-  }
 }
 
 function validateMaskSource(
@@ -1296,7 +1390,11 @@ function validateTextStyle(
   optionalNumberOrString(value, "fontWeight", propertyPath(path, "fontWeight"), 1, 1000, errors);
   optionalString(value, "fontStyle", propertyPath(path, "fontStyle"), errors);
   optionalString(value, "color", propertyPath(path, "color"), errors);
+  if (value.gradient !== undefined && !isShapeGradient(value.gradient))
+    errors.push(validationError("SCHEMA_INVALID_FIELD", propertyPath(path, "gradient"),
+      "Expected a linear or radial gradient with 2 to 16 strictly increasing hex color stops from 0 to 1."));
   optionalEnum(value, "align", propertyPath(path, "align"), TEXT_ALIGN_VALUES, errors);
+  optionalEnum(value, "direction", propertyPath(path, "direction"), new Set(["ltr", "rtl"]), errors);
   optionalNumber(value, "lineHeight", propertyPath(path, "lineHeight"), 0, undefined, errors);
   optionalNumber(value, "letterSpacing", propertyPath(path, "letterSpacing"), undefined, undefined, errors);
   optionalInteger(value, "maxLines", propertyPath(path, "maxLines"), 0, undefined, errors);
@@ -1721,6 +1819,7 @@ function validateAudio(
     return;
   }
 
+  let envelopeKeys = 0;
   value.forEach((track, index) => {
     const path = indexPath("audio", index);
     if (!isRecord(track)) {
@@ -1738,6 +1837,34 @@ function validateAudio(
 
     optionalInteger(track, "offsetFrames", propertyPath(path, "offsetFrames"), 0, undefined, errors);
     optionalNumber(track, "volume", propertyPath(path, "volume"), 0, 1, errors);
+    optionalNumber(track, "pan", propertyPath(path, "pan"), -1, 1, errors);
+    if (track.volumeEnvelope !== undefined) {
+      const keys = track.volumeEnvelope;
+      const base = propertyPath(path,"volumeEnvelope");
+      if (!Array.isArray(keys) || keys.length < 1 || keys.length > 64) {
+        errors.push(validationError("SCHEMA_INVALID_FIELD",base,"Expected 1 to 64 local volume keys."));
+      } else {
+        envelopeKeys += keys.length;
+        if (envelopeKeys > 512) {
+          errors.push(validationError("SCHEMA_INVALID_FIELD",base,"Audio volume automation exceeds 512 keys per mix."));
+          return;
+        }
+        let last = -1;
+        keys.forEach((key,i) => {
+          const at = indexPath(base,i);
+          if (!isRecord(key) || Object.keys(key).some(name => name !== "frame" && name !== "value")) {
+            errors.push(validationError("SCHEMA_INVALID_FIELD",at,"Each volume key requires only frame and value."));
+            return;
+          }
+          if (!isInteger(key.frame) || !Number.isSafeInteger(key.frame) || key.frame <= last ||
+              (durationFrames !== undefined && key.frame > durationFrames)) {
+            errors.push(validationError("SCHEMA_INVALID_FIELD",propertyPath(at,"frame"),"Use strictly increasing local frames from zero through the track end."));
+          } else last = key.frame;
+          if (typeof key.value !== "number" || !Number.isFinite(key.value) || key.value < 0 || key.value > 1)
+            errors.push(validationError("SCHEMA_INVALID_FIELD",propertyPath(at,"value"),"Volume gain must be between zero and one."));
+        });
+      }
+    }
     optionalInteger(track, "fadeInFrames", propertyPath(path, "fadeInFrames"), 0, undefined, errors);
     optionalInteger(track, "fadeOutFrames", propertyPath(path, "fadeOutFrames"), 0, undefined, errors);
     optionalBoolean(track, "loop", propertyPath(path, "loop"), errors);
@@ -1747,6 +1874,7 @@ function validateAudio(
 function validateExports(
   value: unknown,
   layers: ReadonlyMap<string, LayerInfo>,
+  assets: ReadonlyMap<string, AssetInfo>,
   composition: CompositionInfo,
   errors: KavioError[]
 ): void {
@@ -1815,8 +1943,14 @@ function validateExports(
     }
 
     validateExportCodec(exportPreset, path, format, errors);
-    validateExportBackground(exportPreset, path, format, errors);
-    validateLayerOverrides(exportPreset.layerOverrides, propertyPath(path, "layerOverrides"), layers, composition, errors);
+    if ((exportPreset.background ?? composition.background) === "transparent" &&
+        (exportPreset.codec === "av1" || exportPreset.codec === "hevc")) {
+      errors.push(validationError("SCHEMA_UNSUPPORTED_EXPORT_BACKGROUND", propertyPath(path, "background"),
+        `Transparent output is unsupported for ${exportPreset.codec}.`, "Use VP9 WebM or ProRes MOV for alpha output."));
+    } else {
+      validateExportBackground(exportPreset, path, format, errors);
+    }
+    validateLayerOverrides(exportPreset.layerOverrides, propertyPath(path, "layerOverrides"), layers, assets, composition, errors);
   });
 }
 
@@ -1841,9 +1975,9 @@ function validateExportCodec(
   }
 
   const allowedCodecsByFormat: Record<ExportFormat, readonly string[]> = {
-    mp4: ["h264", "hevc"],
-    webm: ["vp9"],
-    mov: ["prores"],
+    mp4: ["h264", "hevc", "av1"],
+    webm: ["vp9", "av1"],
+    mov: ["prores", "hevc"],
     gif: [],
     "png-sequence": [],
     png: []
@@ -1887,6 +2021,7 @@ function validateLayerOverrides(
   value: unknown,
   path: string,
   layers: ReadonlyMap<string, LayerInfo>,
+  assets: ReadonlyMap<string, AssetInfo>,
   composition: CompositionInfo,
   errors: KavioError[]
 ): void {
@@ -1929,6 +2064,12 @@ function validateLayerOverrides(
     validatePosition(override.position, propertyPath(overridePath, "position"), errors);
     validateSize(override.size, propertyPath(overridePath, "size"), errors);
     validateAnchor(override.anchor, propertyPath(overridePath, "anchor"), errors);
+    if (override.style !== undefined) {
+      const type = layers.get(layerId)?.type;
+      const stylePath = propertyPath(overridePath, "style");
+      if (type === "text" || type === "caption") validateTextStyle(override.style, stylePath, assets, errors);
+      else errors.push(validationError("SCHEMA_INVALID_FIELD", stylePath, "Only text and caption layers support style overrides."));
+    }
     validateVideoCrop(override.crop, propertyPath(overridePath, "crop"), durationFrames, errors);
   }
 }
@@ -2559,25 +2700,35 @@ function validateRegisteredFont(
   assets: ReadonlyMap<string, AssetInfo>,
   errors: KavioError[]
 ): void {
-  const normalizedFamily = fontFamily.toLowerCase();
-  if (WEB_SAFE_FONT_FAMILIES.has(normalizedFamily)) {
-    return;
-  }
-
-  for (const asset of assets.values()) {
-    if (asset.type === "font" && asset.family?.toLowerCase() === normalizedFamily) {
-      return;
+  const isKnown = (family: string) => {
+    const normalizedFamily = family.toLowerCase();
+    return WEB_SAFE_FONT_FAMILIES.has(normalizedFamily)
+      || [...assets.values()].some(asset => asset.type === "font" && asset.family?.toLowerCase() === normalizedFamily);
+  };
+  // Preserve old documents that used a registered literal family containing
+  // a comma before CSS stacks were accepted by the schema.
+  const families = isKnown(fontFamily) ? [fontFamily] : (() => {
+    try { return parseCssFontFamilyStack(fontFamily); }
+    catch (error) {
+      errors.push(validationError(
+        "SCHEMA_INVALID_FIELD", path,
+        error instanceof Error ? error.message : "fontFamily is invalid.",
+        "Use a comma-separated list of registered family names; quote names containing commas."
+      ));
+      return [];
     }
+  })();
+  for (const family of families) {
+    if (isKnown(family)) continue;
+    errors.push(
+      validationError(
+        "SCHEMA_FONT_NOT_REGISTERED",
+        path,
+        `fontFamily "${family}" does not match a registered font asset or known web-safe family.`,
+        "Add a font asset with the matching family or use a web-safe family."
+      )
+    );
   }
-
-  errors.push(
-    validationError(
-      "SCHEMA_FONT_NOT_REGISTERED",
-      path,
-      `fontFamily "${fontFamily}" does not match a registered font asset or known web-safe family.`,
-      "Add a font asset with the matching family or use a web-safe family."
-    )
-  );
 }
 
 function requireString(

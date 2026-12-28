@@ -24,12 +24,18 @@
     "playwright": "1.50.1"
   },
   "exports": {
+    "./editor": {
+      "types": "./editor/index.d.mts",
+      "default": "./editor/index.mjs"
+    },
+    "./editor/*": "./editor/*.mjs",
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     }
   },
   "files": [
+    "editor",
     "dist",
     "!dist/**/*.tsbuildinfo",
     "!dist/self-check.*"
@@ -40,7 +46,8 @@
     "install:browsers": "playwright install chromium",
     "install:ffmpeg": "corepack pnpm rebuild ffmpeg-static",
     "prepack": "node ../../scripts/verify-render-optional-deps.mjs",
-    "test": "tsc -p tsconfig.json && node dist/self-check.js",
-    "test:e2e": "tsc -p tsconfig.json && node test/e2e.mjs"
+    "test": "tsc -p tsconfig.json && node dist/self-check.js && node --test test/native-scene.test.mjs test/native-metal-command.test.mjs",
+    "test:native": "tsc -p tsconfig.json && node --test test/native-e2e.mjs",
+    "test:e2e": "tsc -p tsconfig.json && node test/e2e.mjs && node --test test/direct-images-e2e.mjs"
   }
 }

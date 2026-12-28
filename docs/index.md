@@ -1,9 +1,38 @@
 # Kavio Documentation
 
-Kavio is a pre-release, JSON-first video engine. The current documentation is
-organized around the same path a new user follows: install the repo, validate a
-composition, preview it locally, author one with the builder SDK, and understand
-which rendering pieces are complete.
+Kavio is a pre-release, agent-first video engine with a versioned JSON
+composition format. Start with [a recording edit](agent-edits.md), connect
+an [MCP host](mcp.md), or inspect a cut in the [local editor](local-editor.md).
+The [agent-first backlog](agentic-video-roadmap.md) tracks priorities.
+
+## Engineering status
+
+- [Media bin](editor-media.md), [waveform zoom](editor-zoom.md) and [shuttle shortcuts](editor-shuttle.md)
+- [OpenTimelineIO cut interchange](otio.md)
+- [Nested local HTML blocks](html-blocks.md)
+- [Shape masks](native-masks.md) and [layer effects](native-effects.md)
+- [Hybrid static graphics](hybrid.md)
+- [Native text motion](native-text-motion.md)
+- [Subtitle conversion](subtitle-conversion.md)
+- [Trusted HTML timelines](html-timelines.md)
+
+- [Editor diagnostics and packed release checks](editor-release.md)
+
+- [Layout, audio and storyboard checks](quality-audit.md)
+
+- [Run 20 editable video recipes and the two-turn demo](../examples/agent-editing/README.md)
+- [Agentic editing engineering and GTM roadmap](agentic-video-roadmap.md)
+- [Revision-safe CLI edits](agent-edits.md)
+- [FilmCraft inventory](filmcraft-parity.md)
+- [Source markers and review notes](editor-markers.md)
+- [Loudness inspection](audio-analysis.md)
+- [Canvas motion controls](editor-canvas.md)
+- [Video scopes](scopes.md)
+- [FilmCraft editor reuse review](filmcraft-editor-reuse.md)
+- [Feature audit](feature-parity.md)
+- [Backend capabilities and internal scene format](render-backend-capabilities.md)
+- [Native rendering milestones](native-rendering-roadmap.md)
+- [Benchmark methods and results](benchmark-results.md)
 
 ## Start Here
 

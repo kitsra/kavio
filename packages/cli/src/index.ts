@@ -1,26 +1,35 @@
 #!/usr/bin/env node
 
+import { previewMedia, streamPreviewMedia } from "./preview-media.js";
 import { readFile } from "node:fs/promises";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
-import { resolve } from "node:path";
+import { resolve, dirname } from "node:path";
 import { socialMediaPresets, type SocialMediaPresetDefinition } from "@kitsra/kavio-builder";
 import { compileTransitionOverlapWindows } from "@kitsra/kavio-core";
 import {
   schemaVersion,
   validateComposition,
   type KavioDocument,
+  type KavioExportCodec,
   type KavioError,
   type ValidationResult
 } from "@kitsra/kavio-schema";
 import {
+  isNativeTimeoutMs,
   getDirectRenderSupport,
+  getNativeRenderSupport,
+  inspectRenderBackends,
+  createLocalHtmlDriver,
+  inspectLocalHtml,
+  loadBrowserRendererSources,
   getDirectTransitionSupport,
+  resolveCaptionFiles,
   renderBatch,
   type RenderBatchInput,
   type RenderBatchOptions,
   type RenderBatchRow
 } from "@kitsra/kavio-render";
-import type { RenderCompositionMode } from "@kitsra/kavio-render";
+import type { RenderCompositionMode, RenderEncoder } from "@kitsra/kavio-render";
 
 declare const process: {
   argv: string[];
@@ -44,6 +53,16 @@ interface ParsedArgs {
   concurrency?: number;
   captureParallelism?: number;
   renderMode?: RenderCompositionMode;
+  hybridStatic?: boolean;
+  nativeCheckpoints?: boolean;
+  encoder?: RenderEncoder;
+  html?: string;
+  htmlAssets?: string;
+  htmlBlocks?: string;
+  nativeTimeoutMs?: number;
+  compositor?: "cpu" | "metal" | "prefer-metal";
+  decoder?: "software" | "software-prefetch" | "videotoolbox";
+  codec?: KavioExportCodec;
   failFast: boolean;
   continueOnFrameError: boolean;
 }
@@ -98,6 +117,8 @@ interface InspectSummary {
     count: number;
     names: string[];
   };
+  renderBackends: ReturnType<typeof inspectRenderBackends>;
+  nativeRender: ReturnType<typeof getNativeRenderSupport>;
   directRender: {
     eligible: boolean;
     recommendedMode: "ffmpeg-direct" | "browser-overlay";
@@ -201,9 +222,18 @@ interface LoadedJson {
 }
 
 const commands = new Set(["validate", "inspect", "migrate", "preview", "render", "presets"]);
-const VALUE_FLAGS = new Set(["--export", "--props", "--batch", "--out", "--concurrency", "--capture-parallelism", "--render-mode"]);
+const VALUE_FLAGS = new Set(["--export", "--props", "--batch", "--out", "--concurrency", "--capture-parallelism", "--render-mode", "--html", "--html-assets", "--html-blocks", "--compositor", "--native-timeout-ms", "--decoder", "--encoder", "--codec"]);
 
 async function main(argv: readonly string[]): Promise<number> {
+  const action = argv[0] === "--json" ? argv[1] : argv[0];
+  if (action === "doctor") {
+    const { doctorMain } = await import("../editor/doctor.mjs");
+    return doctorMain(argv);
+  }
+  if (action && ["otio-export", "otio-import", "subtitles", "storyboard", "audit-media", "audit", "loudness", "scopes", "proxy", "transcribe", "edit", "edit-history", "edit-checkout", "edit-commit", "edit-inspect", "edit-identity", "edit-analyze", "edit-search", "edit-excerpts", "edit-suggest", "edit-reframe", "edit-transcript", "edit-apply", "edit-review", "captions", "edit-cache", "edit-render"].includes(action)) {
+    const { editorMain } = await import("../editor/index.mjs");
+    return editorMain(argv);
+  }
   const parsed = parseArgs(argv);
 
   if ("errors" in parsed) {
@@ -243,7 +273,7 @@ async function main(argv: readonly string[]): Promise<number> {
     case "validate":
       return await runValidate(parsed.file, parsed.json);
     case "inspect":
-      return await runInspect(parsed.file, parsed.json);
+      return await runInspect(parsed.file, parsed.json, parsed);
     case "migrate":
       return await runMigrate(parsed.file, parsed.json);
     case "preview":
@@ -308,6 +338,16 @@ function parseArgs(argv: readonly string[]): ParsedArgs | CliFailure {
   let concurrency: number | undefined;
   let captureParallelism: number | undefined;
   let renderMode: RenderCompositionMode | undefined;
+  let hybridStatic = false;
+  let nativeCheckpoints = false;
+  let encoder: RenderEncoder | undefined;
+  let html: string | undefined;
+  let htmlAssets: string | undefined;
+  let htmlBlocks: string | undefined;
+  let nativeTimeoutMs: number | undefined;
+  let compositor: "cpu" | "metal" | "prefer-metal" | undefined;
+  let decoder: "software" | "software-prefetch" | "videotoolbox" | undefined;
+  let codec: KavioExportCodec | undefined;
   const positional: string[] = [];
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -324,6 +364,8 @@ function parseArgs(argv: readonly string[]): ParsedArgs | CliFailure {
       help = true;
       continue;
     }
+    if (arg === "--native-checkpoints") { nativeCheckpoints = true; continue; }
+    if (arg === "--hybrid-static") { hybridStatic = true; continue; }
     if (arg === "--all-exports") {
       allExports = true;
       continue;
@@ -353,10 +395,36 @@ function parseArgs(argv: readonly string[]): ParsedArgs | CliFailure {
       } else if (arg === "--out") {
         outDir = value;
       } else if (arg === "--render-mode") {
-        if (value !== "auto" && value !== "browser-overlay" && value !== "ffmpeg-direct") {
-          return flagFailure("--render-mode must be auto, browser-overlay, or ffmpeg-direct.");
+        if (value !== "auto" && value !== "browser-overlay" && value !== "ffmpeg-direct" && value !== "native") {
+          return flagFailure("--render-mode must be auto, browser-overlay, ffmpeg-direct, or native.");
         }
         renderMode = value;
+      } else if (arg === "--codec") {
+        const name = value === "h265" ? "hevc" : value;
+        if (name !== "h264" && name !== "hevc" && name !== "av1" && name !== "vp9" && name !== "prores") {
+          return flagFailure("--codec must be h264, hevc (h265), av1, vp9, or prores.");
+        }
+        codec = name;
+      } else if (arg === "--html") {
+        html = value;
+      } else if (arg === "--html-assets") {
+        htmlAssets = value;
+      } else if (arg === "--html-blocks") {
+        htmlBlocks = value;
+      } else if (arg === "--native-timeout-ms") {
+        if (!/^\d+$/.test(value) || !isNativeTimeoutMs(Number(value))) return flagFailure("--native-timeout-ms requires an integer from 1 through 2147483647.");
+        nativeTimeoutMs = Number(value);
+      } else if (arg === "--compositor") {
+        if (value !== "cpu" && value !== "metal" && value !== "prefer-metal") return flagFailure("--compositor must be cpu or metal, or prefer-metal to allow fallback.");
+        compositor = value;
+      } else if (arg === "--decoder") {
+        if (value !== "software" && value !== "software-prefetch" && value !== "videotoolbox") return flagFailure("--decoder must be software, software-prefetch or videotoolbox.");
+        decoder = value;
+      } else if (arg === "--encoder") {
+        if (value !== "software" && value !== "videotoolbox") {
+          return flagFailure("--encoder must be software or videotoolbox.");
+        }
+        encoder = value;
       } else {
         const parsed = Number(value);
         if (!Number.isInteger(parsed) || parsed < 1) {
@@ -415,6 +483,10 @@ function parseArgs(argv: readonly string[]): ParsedArgs | CliFailure {
   }
 
   const parsed: ParsedArgs = { command: command as CliCommand, json, allExports, failFast, continueOnFrameError };
+  if (codec !== undefined) {
+    if (command !== "render") return flagFailure("--codec applies only to render.");
+    parsed.codec = codec;
+  }
   if (file !== undefined) {
     parsed.file = file;
   }
@@ -438,6 +510,34 @@ function parseArgs(argv: readonly string[]): ParsedArgs | CliFailure {
   }
   if (renderMode !== undefined) {
     parsed.renderMode = renderMode;
+  }
+  if (nativeCheckpoints) {
+    if (command !== "render" || renderMode !== "native") return flagFailure("--native-checkpoints requires render --render-mode native.");
+    parsed.nativeCheckpoints = true;
+  }
+  if (hybridStatic) {
+    if (command !== "render" || renderMode !== "native") return flagFailure("--hybrid-static requires render --render-mode native.");
+    parsed.hybridStatic = true;
+  }
+  if (htmlBlocks !== undefined && !html) return flagFailure("--html-blocks requires --html.");
+  if (htmlAssets !== undefined && !html) return flagFailure("--html-assets requires --html.");
+  if (html !== undefined) {
+    if ((command !== "render" && command !== "inspect") || (renderMode && renderMode !== "browser-overlay")) return flagFailure("--html requires browser-overlay rendering.");
+    parsed.html = html;
+    if (htmlAssets !== undefined) parsed.htmlAssets = htmlAssets;
+    if (htmlBlocks !== undefined) parsed.htmlBlocks = htmlBlocks;
+  }
+  if (nativeTimeoutMs !== undefined) {
+    if (command !== "render" || html !== undefined || (renderMode !== "native" && renderMode !== "auto")) return flagFailure("--native-timeout-ms requires render --render-mode native or auto.");
+    parsed.nativeTimeoutMs = nativeTimeoutMs;
+  }
+  if (compositor !== undefined) {
+    if (command !== "render" || renderMode !== "native") return flagFailure("--compositor requires render --render-mode native.");
+    parsed.compositor = compositor;
+  }
+  if (decoder !== undefined) parsed.decoder = decoder;
+  if (encoder !== undefined) {
+    parsed.encoder = encoder;
   }
   return parsed;
 }
@@ -482,7 +582,22 @@ async function runValidate(file: string, json: boolean): Promise<number> {
   return validation.ok ? 0 : 1;
 }
 
-async function runInspect(file: string, json: boolean): Promise<number> {
+async function readHtmlMap(flag: "--html-assets" | "--html-blocks", file?: string): Promise<Record<string, string>> {
+  const assets: unknown = file ? JSON.parse(await readFile(resolve(file), "utf8")) : {};
+  if (!isRecord(assets) || !Object.values(assets).every(value => typeof value === "string")) {
+    throw new Error(`${flag} expects a JSON object mapping names to local file paths.`);
+  }
+  return assets as Record<string, string>;
+}
+
+async function htmlFileOptions(parsed: ParsedArgs) {
+  return {
+    assets: await readHtmlMap("--html-assets", parsed.htmlAssets),
+    ...(parsed.htmlBlocks && {blocks: await readHtmlMap("--html-blocks", parsed.htmlBlocks)})
+  };
+}
+
+async function runInspect(file: string, json: boolean, parsed: ParsedArgs): Promise<number> {
   const loaded = await loadJson(file);
 
   if (!loaded.ok) {
@@ -507,7 +622,32 @@ async function runInspect(file: string, json: boolean): Promise<number> {
     return 1;
   }
 
-  const summary = inspectDocument(loaded.filePath, loaded.document as KavioDocument);
+  if (parsed.html !== undefined) {
+    try {
+      const report = await inspectLocalHtml(loaded.document as KavioDocument, parsed.html, {
+        ...await htmlFileOptions(parsed),
+        ...(parsed.exportName && { preset: parsed.exportName })
+      });
+      if (json) writeJson({ command: "inspect", ok: true, html: report });
+      else {
+        writeStdout(`Checked HTML at frames ${report.frames.join(", ")}. ${report.findings.length} findings.\n`);
+        for (const f of report.findings) writeStdout(`Frame ${f.frame} · ${f.target} · ${f.code} · ${f.hint}\n`);
+      }
+      return 0;
+    } catch (error) {
+      emitFailure({ command: "inspect", ok: false, errors: [cliError("HTML_INSPECTION_FAILED", "html", errorMessage(error), "Check the HTML and declared assets.")] }, json);
+      return 1;
+    }
+  }
+  let document: KavioDocument;
+  try {
+    document = await resolveCaptionFiles(loaded.document as KavioDocument, dirname(loaded.filePath));
+  } catch (error) {
+    emitFailure({command:"inspect", ok:false, errors:[cliError("CLI_FILE_READ_FAILED", loaded.filePath,
+      errorMessage(error), "Check the local subtitle path, format and cue timestamps.")]}, json);
+    return 1;
+  }
+  const summary = inspectDocument(loaded.filePath, document);
   const output: InspectOutput = { command: "inspect", ok: true, summary };
 
   if (json) {
@@ -631,11 +771,28 @@ async function runPreview(file: string, json: boolean): Promise<number> {
     return 1;
   }
 
-  const document = loaded.document as KavioDocument;
+  let document: KavioDocument;
+  try {
+    document = await resolveCaptionFiles(loaded.document as KavioDocument, dirname(loaded.filePath));
+  } catch (error) {
+    emitFailure({command:"preview", ok:false, errors:[cliError("CLI_FILE_READ_FAILED", loaded.filePath,
+      errorMessage(error), "Check the local subtitle path, format and cue timestamps.")]}, json);
+    return 1;
+  }
   const summary = inspectDocument(loaded.filePath, document);
   const assets = await loadPreviewAssets();
+  const media = await previewMedia(document, loaded.filePath);
   const server = createServer((request, response) => {
-    void servePreviewRequest(request, response, document, summary, assets).catch((error: unknown) => {
+    const address = server.address();
+    if (!address || typeof address === "string" || request.headers.host !== "127.0.0.1:" + address.port) {
+      sendText(response,403,"Invalid preview host."); return;
+    }
+    response.setHeader("content-security-policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' data:; font-src 'self' data:; frame-ancestors 'none'");
+    const route = media.routes.get(normalizeRequestPath(request.url));
+    const task = route && (request.method === "GET" || request.method === "HEAD")
+      ? streamPreviewMedia(route, request, response)
+      : servePreviewRequest(request, response, media.document, summary, assets);
+    void task.catch((error: unknown) => {
       response.statusCode = 500;
       response.setHeader("content-type", "text/plain; charset=utf-8");
       response.end(`Preview server error: ${errorMessage(error)}\n`);
@@ -691,17 +848,34 @@ async function runRender(parsed: ParsedArgs): Promise<number> {
   }
 
   const input: RenderBatchInput = { template: loaded.document as KavioDocument, rows: rows.rows };
+  const codec = parsed.codec;
+  if (codec !== undefined && Array.isArray(input.template?.exports)) {
+    input.template = {
+      ...input.template,
+      exports: input.template.exports.map(preset =>
+        parsed.exportName === undefined || parsed.exportName === preset?.name ? { ...preset, codec } : preset)
+    };
+  }
   if (parsed.exportName !== undefined) {
     input.presets = [parsed.exportName];
   }
 
   const options: RenderBatchOptions = {
+    subtitleRoot: dirname(loaded.filePath),
     outDir: parsed.outDir ?? "renders",
     failFast: parsed.failFast,
     continueOnFrameError: parsed.continueOnFrameError
   };
+  if (parsed.hybridStatic) options.hybridStatic = true;
+  if (parsed.nativeCheckpoints) options.nativeCheckpoints = true;
   if (parsed.renderMode !== undefined) {
     options.renderMode = parsed.renderMode;
+  }
+  if (parsed.nativeTimeoutMs !== undefined) options.nativeTimeoutMs = parsed.nativeTimeoutMs;
+  if (parsed.compositor !== undefined) options.compositor = parsed.compositor;
+  if (parsed.decoder !== undefined) options.decoder = parsed.decoder;
+  if (parsed.encoder !== undefined) {
+    options.encoder = parsed.encoder;
   }
   if (parsed.concurrency !== undefined) {
     options.concurrency = parsed.concurrency;
@@ -712,6 +886,9 @@ async function runRender(parsed: ParsedArgs): Promise<number> {
 
   let results;
   try {
+    if (parsed.html !== undefined) {
+      options.driver = await createLocalHtmlDriver(parsed.html, await htmlFileOptions(parsed));
+    }
     results = await renderBatch(input, options);
   } catch (error) {
     emitFailure(
@@ -741,7 +918,8 @@ async function runRender(parsed: ParsedArgs): Promise<number> {
               outputName: item.outputName,
               ok: true,
               outputPath: item.result.outputPath,
-              renderMode: item.result.timings.renderMode
+              renderMode: item.result.timings.renderMode,
+              ...(item.result.native && { native: item.result.native })
             }
           : { id: item.id, outputName: item.outputName, ok: false, errors: item.result.errors }
       )
@@ -832,14 +1010,8 @@ async function loadJson(file: string): Promise<{ ok: true } & LoadedJson | { ok:
 }
 
 async function loadPreviewAssets(): Promise<PreviewAssets> {
-  const browserRendererUrl = new URL("../../browser-renderer/dist/index.js", import.meta.url);
-  const coreUrl = new URL("../../core/dist/index.js", import.meta.url);
-
   try {
-    const [browserRendererSource, coreSource] = await Promise.all([
-      readFile(browserRendererUrl, "utf8"),
-      readFile(coreUrl, "utf8")
-    ]);
+    const { browserRendererSource, coreSource } = await loadBrowserRendererSources();
 
     return {
       browserRendererSource,
@@ -994,6 +1166,8 @@ function inspectDocument(filePath: string, document: KavioDocument): InspectSumm
       count: document.exports.length,
       names: document.exports.map((entry, index) => readName(entry) ?? `export-${index + 1}`)
     },
+    renderBackends: inspectRenderBackends(document),
+    nativeRender: getNativeRenderSupport(document),
     directRender: directSupport.ok
       ? {
           eligible: true,
@@ -1182,7 +1356,7 @@ function renderPreviewHtml(summary: InspectSummary, renderer: PreviewRendererSta
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kavio Preview</title>
-  ${renderer.available ? `<script type="importmap">${escapeHtml(JSON.stringify({ imports: { "@kitsra/kavio-core": "/vendor/core/index.js" } }))}</script>` : ""}
+  ${renderer.available ? `<script type="importmap">{"imports":{"@kitsra/kavio-core":"/vendor/core/index.js"}}</script>` : ""}
   <style>
     :root {
       color-scheme: dark;
@@ -1292,6 +1466,7 @@ function renderPreviewHtml(summary: InspectSummary, renderer: PreviewRendererSta
     <div class="status" id="status">${escapeHtml(formatPreviewRendererStatus(renderer))}</div>
   </aside>
   <main>
+    <div id="transport"></div>
     <div class="viewport">
       <div id="stage">
         <div id="placeholder">
@@ -1309,11 +1484,14 @@ const status = document.getElementById("status");
 const stage = document.getElementById("stage");
 try {
   const composition = await fetch("/composition.json").then((response) => response.json());
-  const { installBrowserRendererRuntime } = await import("/vendor/browser-renderer/index.js");
-  const runtime = installBrowserRendererRuntime({ root: stage });
-  await runtime.loadComposition(composition);
-  const rendered = await runtime.renderFrame(0);
-  status.textContent = "Browser renderer loaded. Showing frame 0 with " + rendered.layers.length + " active layer(s).";
+  const { createBrowserPreviewController } = await import("/vendor/browser-renderer/index.js");
+  const player = createBrowserPreviewController({ root: stage, controlsRoot: document.getElementById("transport"),
+    onAudioError: (id, message) => { status.textContent = "Audio " + id + " · " + message; } });
+  await player.loadComposition(composition);
+  window.addEventListener("pagehide", () => player.destroy(), { once:true });
+  status.textContent = Object.values(composition.assets).some(asset => asset.src === "/media/unavailable")
+    ? "Some media is unavailable. Use declared local files inside the composition folder."
+    : "Browser preview ready.";
 } catch (error) {
   status.textContent = "Preview placeholder active. Browser renderer package output was found, but could not run in this shell: " + String(error instanceof Error ? error.message : error);
 }
@@ -1443,6 +1621,36 @@ Usage:
   kavio [--json] preview <file>
   kavio [--json] render <file> [render options]
   kavio [--json] presets [preset-id]
+  kavio transcribe <video> [--out words.json] [--bind-source]
+  kavio edit <video> [more videos...] --out <new-folder> [--help]
+  kavio edit-history <edit.json> [--before 20] [--limit 20]
+  kavio edit-commit <edit.json> --ops <commit.json>
+  kavio edit-checkout <edit.json> --generation 1 --out <revision.json>
+  kavio edit-inspect <edit.json> [--at <frame-or-timecode> | --cut-after <scene-id> [--delta-frames N]]
+  kavio edit-identity <edit.json>
+  kavio edit-analyze <edit.json> [--threshold 0.3] [--rttm turns.rttm | --channels host,guest] [--out analysis.json]
+  kavio edit-reframe <edit.json> --revision <token> --out <portrait.json> [--vision] [--analysis analysis.json] [--config framing.json]
+  kavio edit-suggest <edit.json> --revision <token> [--min-pause 0.8] [--padding 0.15] [--fillers um,uh] [--limit 50]
+  kavio edit-excerpts <edit.json> --revision <token> --request-stdin [--analysis <report.json>]
+  kavio edit-search <edit.json> --revision <token> --query <phrase> [--analysis analysis.json] [--speaker label] [--offset 0] [--limit 20]
+  kavio edit-transcript <edit.json> --revision <token> [--offset 0] [--limit 50]
+  kavio edit-apply <edit.json> --ops <request.json> (--dry-run [--audit-changes] | --out <revision.json>)
+  kavio edit-review <edit.json> --serve [--proxy 0=preview.webm ...]
+  kavio edit-review <edit.json> --out <review.html>
+  kavio captions <edit.json> --out <composition.json>
+  kavio edit-cache <edit.json> [--max-mb 512 [--apply]]
+  kavio doctor [--require edit|render-video|render|transcribe|native] [--json]
+  kavio storyboard <video> [--expected-sha256 digest] --out <new-folder> (--frames 0,15,30 | --project <edit.json> [--revision token]) [--max-edge 640]
+  kavio audit-media <video> [--expected-sha256 digest]
+  kavio audit <composition.json> [--export name] [--frames 0,15,30] [--inset 24]
+  kavio otio-export <edit.json> --urls <urls.json> --out <new.otio>
+  kavio otio-import <timeline.otio> --catalog <recordings.json> --out <new.json>
+  kavio subtitles <file.srt|file.vtt|file.ass|cues.json> --fps 30 --out <new-file>
+  kavio loudness <media>
+  kavio scopes <video> [--frame 0] [--out <report.html>]
+  kavio proxy <video> --out <proxy.mp4|proxy.webm> [--max-edge 960] [--input-color srgb-bt601|srgb-bt709]
+  kavio proxy <video> --out <new-folder> --edges 640,960,1280 [--format mp4|webm] [--input-color srgb-bt601|srgb-bt709]
+  kavio edit-render <edit.json> --out <cut.mp4> [--revision <token>] [--source-digest <digest>] [--private-cache] [--refresh] [--encoder software|videotoolbox] [--target-lufs -16] [--join-fade-ms 5] [--scene-renderer auto|browser-overlay]
 
 Options:
   --json       Emit machine-readable JSON for CI and repair loops.
@@ -1456,7 +1664,17 @@ Render options:
   --out <dir>                Output directory (default: renders).
   --concurrency <n>          Parallel jobs (default: 1).
   --capture-parallelism <n>  Parallel browser capture pages per job.
-  --render-mode <mode>       auto, browser-overlay, or ffmpeg-direct.
+  --render-mode <mode>       auto, browser-overlay, ffmpeg-direct, or native.
+  --codec <name>             Override selected exports with h264, hevc (h265), av1, vp9, or prores.
+  --html <file>              Import an offline static HTML graphics plane.
+  --html-assets <file>       JSON map from browser URLs to local asset paths.
+  --html-blocks <file>       JSON map from reusable block names to local HTML paths.
+  --native-checkpoints       Reuse verified native CPU ranges in the output directory (512 MiB raw limit).
+  --hybrid-static            Capture browser-only static graphics once in native mode.
+  --native-timeout-ms <ms>   Native frame generation deadline per job (default 120000, native or auto).
+  --compositor <name>        cpu (default), metal (required) or prefer-metal (allow CPU) (--render-mode native).
+  --decoder <name>           software (default), software-prefetch or videotoolbox (native macOS, H.264 or eligible HEVC, standalone HEVC requires tagged SDR Main).
+  --encoder <name>           software (default) or videotoolbox (macOS h264 or hevc).
   --fail-fast                Abort the batch on first job failure.
   --continue-on-frame-error  Tolerate per-frame capture failures.
 

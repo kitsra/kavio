@@ -1,0 +1,20 @@
+[package]
+name = "kavio-native"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Elastic-2.0"
+publish = false
+
+[workspace]
+members = ["."]
+exclude = ["vendor/filmcraft", "vendor/filmcraft/crates/color", "vendor/filmcraft/crates/text"]
+
+[dependencies]
+filmcraft-text = { path = "vendor/filmcraft/crates/text" }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+unicode-segmentation = "=1.13.3"
+
+[lints.rust]
+unsafe_code = "forbid"

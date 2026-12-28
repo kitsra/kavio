@@ -1,0 +1,194 @@
+[
+  {
+    "pairedMetal": {
+      "reference": "SHA256=fbc819551f02addad42d44b5f060bc723cca276672352d68e1944d06db142fdb",
+      "candidate": "SHA256=fbc819551f02addad42d44b5f060bc723cca276672352d68e1944d06db142fdb",
+      "decodedMatch": true,
+      "changePercent": 0.6982768329766742
+    },
+    "input": {
+      "codec_name": "h264",
+      "profile": "High",
+      "width": 3840,
+      "height": 2160,
+      "has_b_frames": 0,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1"
+    },
+    "outputCodec": "h264",
+    "width": 3840,
+    "height": 2160,
+    "frames": 45,
+    "seconds": {
+      "referenceMetal": [
+        0.8903,
+        0.8879,
+        0.8695
+      ],
+      "zeroCopy": [
+        0.9112,
+        0.8941,
+        0.8559
+      ]
+    },
+    "fixtureSha256": "794576e2d765eb24623cffd976ad036da7b3452ad193ec8fe508d14fb06e3142",
+    "binaryHashes": {
+      "zeroCopy": "451c79144b26017eaba075f8ac7774ca4c985e694f61c601c51c74a0ec26c1e4",
+      "referenceMetal": "451c79144b26017eaba075f8ac7774ca4c985e694f61c601c51c74a0ec26c1e4"
+    },
+    "helperHashes": {
+      "zeroCopy": {
+        "kavio-metal": "01572bd5fabba3a09434c901f53939404498ddc15c4c3cd045e46cb9dc351cc2",
+        "composite.metal": "dca3af60d20021a83fc733f20106314cb5585550f0eb76d87dc8e9a754fcd5e4"
+      },
+      "referenceMetal": {
+        "kavio-metal": "6a72802f20cca5f6166df66fc25351b5479f3ebb3edea43d39a6a6903cc9311f",
+        "composite.metal": "dca3af60d20021a83fc733f20106314cb5585550f0eb76d87dc8e9a754fcd5e4"
+      }
+    },
+    "cpu": "Apple M1 Max",
+    "crop": false,
+    "isolated": true,
+    "excluded": [
+      {
+        "pass": 0,
+        "mode": "zeroCopy",
+        "elapsed": 1.0769029580000007,
+        "interference": [
+          "node-test-or-build",
+          "media"
+        ]
+      }
+    ],
+    "warmups": {
+      "zeroCopy": 0.8883987910000001,
+      "referenceMetal": 0.8685022910000002
+    },
+    "samples": [
+      {
+        "pass": -1,
+        "mode": "zeroCopy",
+        "elapsed": 0.8883987910000001,
+        "throughputFps": 50.652928004716294,
+        "outputBytes": 1605085,
+        "firstFrameMs": 215.4683339999999,
+        "gpuMs": 181.558,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      },
+      {
+        "pass": -1,
+        "mode": "referenceMetal",
+        "elapsed": 0.8685022910000002,
+        "throughputFps": 51.81333482515821,
+        "outputBytes": 1605085,
+        "firstFrameMs": 212.93524999999954,
+        "gpuMs": 197.871,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      },
+      {
+        "pass": 0,
+        "mode": "referenceMetal",
+        "elapsed": 0.8902894579999993,
+        "throughputFps": 50.54535869838418,
+        "outputBytes": 1605085,
+        "firstFrameMs": 196.68637500000023,
+        "gpuMs": 216.899,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      },
+      {
+        "pass": 0,
+        "mode": "zeroCopy",
+        "elapsed": 0.9112350420000003,
+        "throughputFps": 49.383526670827905,
+        "outputBytes": 1605085,
+        "firstFrameMs": 215.1232500000042,
+        "gpuMs": 184.573,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      },
+      {
+        "pass": 1,
+        "mode": "zeroCopy",
+        "elapsed": 0.8940945000000066,
+        "throughputFps": 50.330250325888,
+        "outputBytes": 1605085,
+        "firstFrameMs": 198.25958299999184,
+        "gpuMs": 195.307,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      },
+      {
+        "pass": 1,
+        "mode": "referenceMetal",
+        "elapsed": 0.8878842919999879,
+        "throughputFps": 50.682279668036536,
+        "outputBytes": 1605085,
+        "firstFrameMs": 197.16787499999919,
+        "gpuMs": 189.71,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      },
+      {
+        "pass": 2,
+        "mode": "referenceMetal",
+        "elapsed": 0.8694695839999913,
+        "throughputFps": 51.75569200819847,
+        "outputBytes": 1605085,
+        "firstFrameMs": 201.57479099999182,
+        "gpuMs": 190.299,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      },
+      {
+        "pass": 2,
+        "mode": "zeroCopy",
+        "elapsed": 0.8559393750000017,
+        "throughputFps": 52.573816924825906,
+        "outputBytes": 1605085,
+        "firstFrameMs": 206.29145800000697,
+        "gpuMs": 176,
+        "composites": 45,
+        "startDeltaMs": 0,
+        "durationDriftMs": 0,
+        "decodedFrames": 45,
+        "bitrate": 8351813
+      }
+    ],
+    "madSeconds": {
+      "referenceMetal": 0.0023999999999999577,
+      "zeroCopy": 0.017100000000000004
+    },
+    "medianSeconds": {
+      "referenceMetal": 0.8879,
+      "zeroCopy": 0.8941
+    },
+    "meanFrameSSIM": {
+      "referenceMetal": 1
+    },
+    "decodedAudioMatches": true
+  }
+]

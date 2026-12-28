@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { resolveFfmpegDiagnostics, resolveFfmpegPath } from "../dist/binaries.js";
@@ -33,6 +33,15 @@ try {
   });
 
   delete process.env.KAVIO_FFMPEG_PATH;
+  // A minimal agent PATH may have FFmpeg and no external locator command.
+  if (process.platform !== "win32") {
+    const unusable = join(dir, "not executable");
+    const directory = join(dir, "directory");
+    await mkdir(unusable);
+    await writeFile(join(unusable, "ffmpeg"), "invalid");
+    await mkdir(join(directory, "ffmpeg"), { recursive: true });
+    process.env.PATH = [unusable, directory, dir].join(":");
+  }
   assert.deepEqual(await resolveFfmpegDiagnostics(), {
     path: system,
     source: "system",

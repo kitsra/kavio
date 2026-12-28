@@ -1,0 +1,418 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local development archives on macOS and a pre-provisioned offline Linux container. Extended host tasks used the built workspace and scripted requests. No provider inference.",
+  "commands": [
+    "KAVIO_TEST_LINUX_IMAGE=kitsra/render:node24-audit KAVIO_TEST_LINUX_CHROMIUM=/ms-playwright/chromium_headless_shell-1194/chrome-linux/headless_shell KAVIO_TEST_HOSTS=1 KAVIO_TEST_PYTHON=1 KAVIO_TEST_BENCHMARK=1 node scripts/verify-editor-packages.mjs",
+    "node scripts/verify-editor-mcp-hosts.mjs --benchmark"
+  ],
+  "pnpm": "11.0.9",
+  "minimumReleaseAge": 4320,
+  "inventory": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "32836e7e0948be9af9c79403061c235246fd1648e98f03d939588d801031f400"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "ac72e8450f16957684e8033ea2970608e76bb0c4fd687ca1e69e8cacccae4a6d"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "a0478dffc865d054febf4b30c619512399b0ac383c7425a68f950b912a1b9753"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "1b30dd4909ecca4df4a5194b282e350c9d2a5e03767576f033ae4a63992d5113"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "090ff1d10079a5546102a1b0d19fe19f677ba6dbe29d9087b72a898801bb16ad"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 116,
+      "sha256": "428a7d7c6a2efcef2fa22f0d706cb76be85bab9906e6a4ef1da7e7f7acc5f186"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 27,
+      "sha256": "9eede6ada8d6640dd8a6579c501b1123d1b32fddb985bfd22a744e83a8358b1d"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "9b2b015110beaadb19dca5f2acebbc103efeaab8b4bd08d499b218dfc973f44b"
+    }
+  ],
+  "pythonSha256": "271197bc3537ad146b0cf85bbe408446f4920ced53085dd8b184b449550bd6a9",
+  "consumers": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v25.2.1",
+      "python": {
+        "version": "3.9.6",
+        "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+        "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f"
+      },
+      "toolCount": 33,
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+      "excerptFrames": 21,
+      "benchmark": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "node": "v24.15.0",
+      "python": {
+        "version": "3.12.3",
+        "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+        "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f"
+      },
+      "toolCount": 33,
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+      "excerptFrames": 21,
+      "benchmark": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "frames": 30,
+    "worstFrameMeanLumaError": 0.22609375,
+    "samples": 48000,
+    "relativeAudioRmsError": 0.008779118216485096
+  },
+  "installedHosts": [
+    {
+      "name": "codex",
+      "version": "codex-cli 0.174.0",
+      "toolCount": 33,
+      "shortSmokeCalls": 24,
+      "extendedCalls": 55,
+      "decodedFrames": 873,
+      "tasks": [
+        {
+          "id": "01",
+          "status": "passed",
+          "elapsedMs": 1267
+        },
+        {
+          "id": "02",
+          "status": "passed",
+          "elapsedMs": 1237
+        },
+        {
+          "id": "03",
+          "status": "passed",
+          "elapsedMs": 1172
+        },
+        {
+          "id": "04",
+          "status": "passed",
+          "elapsedMs": 1182
+        },
+        {
+          "id": "05",
+          "status": "pending",
+          "elapsedMs": 1374
+        },
+        {
+          "id": "06",
+          "status": "passed",
+          "elapsedMs": 461
+        },
+        {
+          "id": "07",
+          "status": "passed",
+          "elapsedMs": 5
+        },
+        {
+          "id": "08",
+          "status": "passed",
+          "elapsedMs": 2
+        },
+        {
+          "id": "09",
+          "status": "passed",
+          "elapsedMs": 1786
+        },
+        {
+          "id": "10",
+          "status": "passed",
+          "elapsedMs": 2587
+        }
+      ],
+      "selection": {
+        "id": "01",
+        "prompt": "Ingest two recordings with supplied words.",
+        "calls": [
+          {
+            "tool": "ingest_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "select_excerpts",
+            "code": "ok"
+          },
+          {
+            "tool": "select_excerpts",
+            "code": "INVALID_EDIT"
+          },
+          {
+            "tool": "select_excerpts",
+            "code": "ok"
+          },
+          {
+            "tool": "plan_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "apply_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "inspect_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "render_edit",
+            "code": "ok"
+          }
+        ],
+        "status": "passed",
+        "retries": 0,
+        "outputs": [
+          {
+            "filename": "excerpt.mp4",
+            "frames": 57,
+            "rendered": [
+              "s0-scene-001"
+            ],
+            "reused": []
+          }
+        ],
+        "elapsedMs": 1267
+      }
+    },
+    {
+      "name": "claude",
+      "version": "2.1.295 (Claude Code)",
+      "toolCount": 33,
+      "shortSmokeCalls": 24,
+      "extendedCalls": 55,
+      "decodedFrames": 873,
+      "tasks": [
+        {
+          "id": "01",
+          "status": "passed",
+          "elapsedMs": 1296
+        },
+        {
+          "id": "02",
+          "status": "passed",
+          "elapsedMs": 1313
+        },
+        {
+          "id": "03",
+          "status": "passed",
+          "elapsedMs": 1179
+        },
+        {
+          "id": "04",
+          "status": "passed",
+          "elapsedMs": 1131
+        },
+        {
+          "id": "05",
+          "status": "pending",
+          "elapsedMs": 1364
+        },
+        {
+          "id": "06",
+          "status": "passed",
+          "elapsedMs": 505
+        },
+        {
+          "id": "07",
+          "status": "passed",
+          "elapsedMs": 40
+        },
+        {
+          "id": "08",
+          "status": "passed",
+          "elapsedMs": 19
+        },
+        {
+          "id": "09",
+          "status": "passed",
+          "elapsedMs": 1993
+        },
+        {
+          "id": "10",
+          "status": "passed",
+          "elapsedMs": 2903
+        }
+      ],
+      "selection": {
+        "id": "01",
+        "prompt": "Ingest two recordings with supplied words.",
+        "calls": [
+          {
+            "tool": "ingest_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "select_excerpts",
+            "code": "ok"
+          },
+          {
+            "tool": "select_excerpts",
+            "code": "INVALID_EDIT"
+          },
+          {
+            "tool": "select_excerpts",
+            "code": "ok"
+          },
+          {
+            "tool": "plan_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "apply_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "inspect_edit",
+            "code": "ok"
+          },
+          {
+            "tool": "render_edit",
+            "code": "ok"
+          }
+        ],
+        "status": "passed",
+        "retries": 0,
+        "outputs": [
+          {
+            "filename": "excerpt.mp4",
+            "frames": 57,
+            "rendered": [
+              "s0-scene-001"
+            ],
+            "reused": []
+          }
+        ],
+        "elapsedMs": 1296
+      }
+    }
+  ]
+}

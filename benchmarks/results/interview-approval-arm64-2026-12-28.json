@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-28",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "scope": "Generated 30-minute test pattern and tone. A local model selected three quotes. The operator supplied the queries, titles, brand, framing and revision requests. No partner material or human acceptance.",
+  "selection": {
+    "version": 1,
+    "status": "passed",
+    "stage": "reference",
+    "requests": 1,
+    "retries": 0,
+    "kind": "generated",
+    "briefSha256": "0c849cf11cc9c4fa199f9f1434e68e1d4414988992097123a2c656063d8e1539",
+    "sourceSha256": "90ce58c92f7b6ba657adcd1058d84f83fd3cab5faf12fdc04ff5eb9af7afce59",
+    "modelDigest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+    "choiceCount": 12,
+    "inputTokens": 256,
+    "outputTokens": 14,
+    "selected": [
+      1,
+      7,
+      12
+    ],
+    "missedTopics": [],
+    "elapsedMs": 2208
+  },
+  "verified": {
+    "fixture": "Generated 640x360 color regions and gated tone, supplied boxes, turns and words",
+    "durationSeconds": 1800,
+    "output": "360x640 at 24 fps",
+    "checks": [
+      {
+        "label": "clip1",
+        "frames": 96,
+        "firstFrame": 0,
+        "lastFrame": 95,
+        "speakerSwitch": 48,
+        "pauseFrames": 12
+      },
+      {
+        "label": "clip2",
+        "frames": 96,
+        "firstFrame": 21600,
+        "lastFrame": 21695,
+        "speakerSwitch": 48,
+        "pauseFrames": 12
+      },
+      {
+        "label": "clip3",
+        "frames": 96,
+        "firstFrame": 43104,
+        "lastFrame": 43199,
+        "speakerSwitch": 48,
+        "pauseFrames": 12
+      },
+      {
+        "label": "short",
+        "frames": 72,
+        "firstFrame": 21612,
+        "lastFrame": 21683,
+        "speakerSwitch": 36,
+        "pauseFrames": 12
+      },
+      {
+        "label": "final",
+        "frames": 84,
+        "firstFrame": 21612,
+        "lastFrame": 21695,
+        "speakerSwitch": 36,
+        "pauseFrames": 12
+      }
+    ],
+    "changedCaptionPixels": 1262,
+    "correctionAudioIdentical": true,
+    "originalArtifactsVerified": 9,
+    "reviewIssues": [],
+    "humanReview": "pending"
+  },
+  "sourceDigest": "2b46b5eba016654b3ca63154a1934de1a48a6a016885436f10fe4453a3cbd19e",
+  "exports": [
+    {
+      "label": "clip1",
+      "frames": 96,
+      "revision": "6ca73f69d0cbd50c9c2c77857c2469300af2962cf8712b03307913ba7f87fc94",
+      "sha256": "3a9d9eb75f5e33f56e1ceed1991dcafc76383d373936b8b9b4d4c5bbd2682797",
+      "reviewIssues": []
+    },
+    {
+      "label": "clip2",
+      "frames": 96,
+      "revision": "57238fb6d72150e91a075b78a16b4c89994e241403ef7b287b0c1ce38fdc9060",
+      "sha256": "4f6b34ccde89d74613d877405c384278ecc8176be7aaddb70652cfa0cae9e6f8",
+      "reviewIssues": []
+    },
+    {
+      "label": "clip3",
+      "frames": 96,
+      "revision": "7f57c7fafce95828a12e6b7d86db4fff6f06d548d4d54a1aca36fa57f7bfd87f",
+      "sha256": "334f324546f0662a1652f53fb1c89679a7ff6f266f13cdb38913d58c571e3136",
+      "reviewIssues": []
+    },
+    {
+      "label": "short",
+      "frames": 72,
+      "revision": "f011036cc3cb074f746fe947bbbe704f6f51d02765e0f38dee97b549f5999f9f",
+      "sha256": "1e91100bf24c350902717035814cc2331cb1c2b6faa982348bf3371324ee2aca",
+      "reviewIssues": []
+    },
+    {
+      "label": "final",
+      "frames": 84,
+      "revision": "a01ac8cba0868793d64491ac3e4dad1bd0ca909625654eb9a4a4ecff3bce5eae",
+      "sha256": "01850bacbbca958e747fb71797b7c9c39a246704cc41927448d23cfa975f3c7f",
+      "reviewIssues": []
+    }
+  ],
+  "focused": {
+    "tests": 12,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "integrated": {
+    "tests": 93,
+    "pass": 93,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "checks": [
+    "The focused checks are a subset of the integrated tests.",
+    "Changing the supplied brand while retaining the original approval stopped the runner before analysis or export.",
+    "Review rejected modified MP4, project and selection records in a disposable copy. The unmodified review remains pending.",
+    "The original synthetic search-and-revision agent also passed all five independent playback checks with pinned exports."
+  ]
+}

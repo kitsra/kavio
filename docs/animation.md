@@ -40,7 +40,7 @@ Frames are local to the layer. If a layer starts at frame `30`, a keyframe at
 
 Supported easing values include:
 
-- `linear`
+- `linear`, `hold`
 - `inQuad`, `outQuad`, `inOutQuad`
 - `inCubic`, `outCubic`, `inOutCubic`
 - `inCirc`, `outCirc`, `inOutCirc`
@@ -49,6 +49,12 @@ Supported easing values include:
 - `inElastic`, `outElastic`, `inOutElastic`
 - `inBounce`, `outBounce`, `inOutBounce`
 - `cubic-bezier(x1,y1,x2,y2)`
+
+Use `"easing": "hold"` on the outgoing key to keep its value until
+the exact frame of the next key. For example, an X position of 12 at
+frame 0 with a hold followed by 80 at frame 10 stays at 12 through frame
+9. Frame 10 uses 80 and starts the next segment. This is equivalent to
+`"timing": {"type":"steps","steps":1}`. The builder exposes `easing.hold`.
 
 Use `outCubic` for entrances, `inCubic` for exits, and `outBack` sparingly for
 CTA or badge motion.
@@ -85,7 +91,15 @@ evaluated layer properties as keyframes, so preview and render stay aligned.
 }
 ```
 
+See the [shared transition catalog](transitions.md) for browser/Rust parity,
+comparison clips, and the new cut/zoom recipes.
+
 Supported transition types:
+
+- `none`: no visual effect; overlapping layers cut when the incoming clip starts.
+- `pushCut`: a midpoint cut with a short scale punch and optional color flash.
+- `zoomInOut`: crossfade with a zoom toward the hidden end of each clip.
+- `dreamyZoom`: crossfade, zoom, slight rotation, blur and a white wash.
 
 - `fade`: animates opacity.
 - `slide`: offsets `x` or `y` from the resting position. `direction` is the
@@ -364,7 +378,7 @@ transitions for supported motion effects and check the MCP
 Layer `mask` is stable for the simplest deterministic Phase 8 sources:
 
 - `shape` masks: `rect`, `circle`, and `diamond`
-- `asset` masks: declared image assets sampled as `alpha`
+- `asset` masks: declared image assets sampled as `alpha` or experimental `luminance`
 - `procedural` masks: seeded `linearGradient`, `radialGradient`, and `scanlines`
 
 The browser renderer applies these with CSS masks. Procedural masks always
@@ -372,7 +386,7 @@ require `seed` so future noise and dither reveals can stay frame-addressable.
 Optional `resolution` metadata declares the intended sampling size for budget
 checks; it does not generate raster data in the current renderer.
 
-The shared mask/source model reserves asset luma masks, video masks, noise,
+The shared mask/source model reserves video masks, noise,
 threshold, dither, light leak, film burn, grain, vignette, and chromatic offset
 families for later phases. Those reserved families are experimental or
 unsupported in `kavio://motion-support.json` and should not be authored as
@@ -391,8 +405,8 @@ expansion:
 
 Some cinematic transitions need more than per-layer deterministic transforms:
 
-- `lumaWipe` needs luma asset masks or procedural luminance maps beyond the
-  stable alpha/gradient subset.
+- `lumaWipe` needs a time-varying threshold over the luminance map. Static
+  luminance masks alone do not animate that threshold.
 - `glitch` needs deterministic artifact generation or channel-split rendering.
 - True `lightLeak` overlays need procedural or asset-backed overlay layers;
   `cinematic.lightLeak` is currently a stable color-wash/drift recipe.

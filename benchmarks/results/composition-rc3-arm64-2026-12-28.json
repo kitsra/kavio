@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-28",
+  "candidate": "1.0-rc.3",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "focusedSnapshotSha256": "282a21cf7fda907c2330391bec55b600a3d6e4fa2023487bd985cb45df7f9fee",
+  "runs": [
+    {
+      "platform": "macOS ARM64",
+      "scope": "full before pan and subtitle assets",
+      "pass": 58,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "platform": "Linux ARM64",
+      "scope": "full before pan and subtitle assets",
+      "pass": 57,
+      "fail": 0,
+      "skipped": 5,
+      "cancelled": 0
+    },
+    {
+      "platform": "macOS ARM64",
+      "scope": "focused with pan and subtitle assets",
+      "pass": 37,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "platform": "Linux ARM64",
+      "scope": "focused with pan and subtitle assets",
+      "pass": 38,
+      "fail": 0,
+      "skipped": 4,
+      "cancelled": 0
+    }
+  ],
+  "notes": [
+    "Both full runs covered twenty declared browser presets and one poster. Focused runs omitted preset renders and included migration, playback and semantic tests. Linux runs also included nine subtitle interchange tests. Counts overlap.",
+    "The first paint oracle used the corner radius and failed on all three macOS backends. Corrected the oracle to the specified 50 percent horizontal and vertical radii. All three passed against independently calculated pixel centers.",
+    "Concurrent schema changes introduced pan and subtitle assets while the full runs were in progress. Both were added to the draft before recording the focused fingerprint. Rerun the full matrix on a consolidated release commit.",
+    "The Linux image lacked a native renderer. Metal coverage is macOS only."
+  ]
+}

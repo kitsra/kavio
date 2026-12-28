@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local synthetic controls, provisioned ARM64 consumers. No held-out interviews.",
+  "skillSha256": "249f08f86d3a8ec55ec8327e425cf34b2c946be67c37bd59499389795723fec6",
+  "pythonSha256": "e99eb94c691a62088bc5b814d1dc8f01764a086659d8a9fef0d6a111c36f0577",
+  "inventory": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "77e1dffd415df6be0d2d32b0f4b99b59f7a24c42ff645ca4af69cb32657f495d"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "5f93650bc7ef1f4e293aa243341813724323fc31911d6fd51dd948cf2e58afac"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "a45878ddf58a77c4f5be79927b5c698ec99ca65c5f556c7fa7599f2d0047bc5e"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "c1ce86c19d25a8f77f4b4d0f0e4d59e41fc4df2ac833772b4cfb085ba1cabed8"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "982fe5ef2ad43227bbb02b128ce0560020886ab9a027e03d0fb5d2574f55a26e"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 116,
+      "sha256": "50e4b1a3d03e35d3101b1992d0937bff5a93812caaba1f13c999038900e0fe78"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 27,
+      "sha256": "854e2a4b57af80931b2df796727026268d9a84394065ee436b1bfb19c527d19a"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "f0983a35ac578ece3594a2003e28cfcdb6b975e08e62b589ed5e352c4d27f251"
+    }
+  ],
+  "platforms": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v25.2.1",
+      "tools": 33,
+      "python": "3.9.6",
+      "speakerShortlistId": "81860fe3429649c0bea30e9fa0aa074404b62e968b7a54615cb16ebe9971b3bd",
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+      "frames": 21
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "node": "v24.15.0",
+      "tools": 33,
+      "python": "3.12.3",
+      "speakerShortlistId": "81860fe3429649c0bea30e9fa0aa074404b62e968b7a54615cb16ebe9971b3bd",
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+      "frames": 21
+    }
+  ],
+  "hostSmokeCalls": {
+    "codex": 24,
+    "claude": 24
+  },
+  "integrated": {
+    "pass": 506,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "pythonTests": 13,
+  "isolatedChannelControl": {
+    "test": "packages/python/test_editor.py#test_speaker_selection_export",
+    "inputSeconds": 3,
+    "sourceFps": 30,
+    "sourceOccurrences": 3,
+    "overlapExcluded": true,
+    "framesPerExport": 18,
+    "outputs": 2,
+    "windowSamplesPerChannel": 1200,
+    "sampleRate": 48000,
+    "selectedChannelRmsMin": 0.02,
+    "otherChannelRmsMax": 0.001
+  },
+  "notes": [
+    "The packed consumers analyze one synthetic channel, reject an unknown speaker and compare results with the unfiltered cut.",
+    "The separate Python test analyzes two isolated channels with repeated words, checks every decoded frame and measures both channels after rendering.",
+    "The integrated run includes CLI, MCP, render, benchmark, release, migration and job controls. Full preset comparisons run separately."
+  ]
+}

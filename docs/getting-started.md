@@ -21,6 +21,8 @@ Build all packages:
 corepack pnpm run build
 ```
 
+For recording edits, check the [local toolchain](editor-release.md) with `node bin/kavio.js doctor --json`.
+
 Run the full local verification suite:
 
 ```bash

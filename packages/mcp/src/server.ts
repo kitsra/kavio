@@ -74,6 +74,12 @@ export function createServer(catalog: Catalog): Server {
       throw new McpError(ErrorCode.InvalidParams, `Unknown prompt: ${request.params.name}`);
     }
     const args = (request.params.arguments ?? {}) as Record<string, string>;
+    for (const arg of prompt.arguments) {
+      if (arg.required && !args[arg.name]?.trim())
+        throw new McpError(ErrorCode.InvalidParams, `Missing prompt argument: ${arg.name}`);
+    }
+    if (prompt.name === "revise_recording" && args.sourceDigest !== undefined && !/^[a-f0-9]{64}$/.test(args.sourceDigest))
+      throw new McpError(ErrorCode.InvalidParams, "Expected sourceDigest from identify_edit.");
     return { messages: [{ role: "user", content: { type: "text", text: prompt.render(args) } }] };
   });
 

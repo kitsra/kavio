@@ -1,0 +1,128 @@
+{
+  "cpu": "Apple M1 Max",
+  "frames": 12,
+  "width": 1920,
+  "height": 1080,
+  "scene": "33b03eb0b3cb68ca123632355375bf8ca5836480b7e953c55c9b79e25411d6c5",
+  "binaries": {
+    "cpu": "2fedcae85859f6460713f60b0c632e1841b160c9ed84b8719f466edce6adcf52",
+    "metal": "2fedcae85859f6460713f60b0c632e1841b160c9ed84b8719f466edce6adcf52",
+    "kavio-metal": "8696c2f61fbe5511c8be64b3d83ccae9c3dbde17608ccf43b5dce4c6826e85b6",
+    "composite.metal": "7fdd19875ae07910cbef57ca39534c539b26bea2d8c87a0a4d48ee46a5082315"
+  },
+  "samples": [
+    {
+      "name": "cpu",
+      "round": 0,
+      "warmup": true,
+      "ms": 315.94575000000003,
+      "firstFrameMs": 27.550250000000002,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "metal",
+      "round": 0,
+      "warmup": true,
+      "ms": 219.12500000000006,
+      "firstFrameMs": 65.596,
+      "sha256": "655f9372396f2e019414c45d5285eae2308dad1425530d0f8b23cb58fb116341"
+    },
+    {
+      "name": "metal",
+      "round": 1,
+      "warmup": false,
+      "ms": 186.28641700000003,
+      "firstFrameMs": 61.40995799999996,
+      "sha256": "655f9372396f2e019414c45d5285eae2308dad1425530d0f8b23cb58fb116341"
+    },
+    {
+      "name": "cpu",
+      "round": 1,
+      "warmup": false,
+      "ms": 310.68549999999993,
+      "firstFrameMs": 27.09179199999994,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "cpu",
+      "round": 2,
+      "warmup": false,
+      "ms": 297.98454200000015,
+      "firstFrameMs": 25.282791999999972,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "metal",
+      "round": 2,
+      "warmup": false,
+      "ms": 186.2210829999999,
+      "firstFrameMs": 61.574916999999914,
+      "sha256": "655f9372396f2e019414c45d5285eae2308dad1425530d0f8b23cb58fb116341"
+    },
+    {
+      "name": "metal",
+      "round": 3,
+      "warmup": false,
+      "ms": 190.88504199999988,
+      "firstFrameMs": 64.08104200000002,
+      "sha256": "655f9372396f2e019414c45d5285eae2308dad1425530d0f8b23cb58fb116341"
+    },
+    {
+      "name": "cpu",
+      "round": 3,
+      "warmup": false,
+      "ms": 298.6189169999998,
+      "firstFrameMs": 26.204958000000033,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "cpu",
+      "round": 4,
+      "warmup": false,
+      "ms": 304.71516699999984,
+      "firstFrameMs": 25.299958999999944,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "metal",
+      "round": 4,
+      "warmup": false,
+      "ms": 226.63524999999981,
+      "firstFrameMs": 66.33741699999973,
+      "sha256": "655f9372396f2e019414c45d5285eae2308dad1425530d0f8b23cb58fb116341"
+    },
+    {
+      "name": "metal",
+      "round": 5,
+      "warmup": false,
+      "ms": 191.09983300000022,
+      "firstFrameMs": 68.4558750000001,
+      "sha256": "655f9372396f2e019414c45d5285eae2308dad1425530d0f8b23cb58fb116341"
+    },
+    {
+      "name": "cpu",
+      "round": 5,
+      "warmup": false,
+      "ms": 308.61441700000023,
+      "firstFrameMs": 26.886709000000337,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    }
+  ],
+  "summary": {
+    "cpu": {
+      "medianMs": 304.71516699999984,
+      "madMs": 5.970333000000096,
+      "fps": 39.38103940851755
+    },
+    "metal": {
+      "medianMs": 190.88504199999988,
+      "madMs": 4.598624999999856,
+      "fps": 62.86506199893864
+    }
+  },
+  "rawRgb": {
+    "mean": 0.007237989218964335,
+    "peak": 1,
+    "psnrDb": 69.53462428979923
+  }
+}

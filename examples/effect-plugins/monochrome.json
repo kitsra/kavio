@@ -1,0 +1,9 @@
+{
+  "apiVersion": 1,
+  "id": "kavio.monochrome",
+  "revision": 1,
+  "effects": [
+    { "type": "saturate", "value": 0 },
+    { "type": "contrast", "value": 1.2 }
+  ]
+}

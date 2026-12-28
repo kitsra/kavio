@@ -1,0 +1,92 @@
+{
+  "cpu": "Apple M1 Max",
+  "platform": "darwin",
+  "node": "v25.2.1",
+  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "nativeSha256": "74db36b9db72a9e8f2b1598a6d75730d4b92b0935a07cd2075329c2e21ba946d",
+  "metalSha256": "1638eb8f4a59e4cf109db88bded31a73c3e1cb52451c036e677a114f5ac742c4",
+  "shaderSha256": "2f713c5c4ac289daee7e7c7090da6a8d43d2fb4d4555fb84f300cf964ea038c9",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationFrames": 90,
+  "encoder": "software",
+  "decoder": "software",
+  "medianMs": {
+    "cpu": 1091,
+    "metal": 1526
+  },
+  "runs": [
+    {
+      "round": 0,
+      "warmup": true,
+      "compositor": "cpu",
+      "ms": 1669
+    },
+    {
+      "round": 0,
+      "warmup": true,
+      "compositor": "metal",
+      "ms": 2530
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "compositor": "metal",
+      "ms": 1857
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "compositor": "cpu",
+      "ms": 1091
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "compositor": "cpu",
+      "ms": 1204
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "compositor": "metal",
+      "ms": 1526
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "compositor": "metal",
+      "ms": 1320
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "compositor": "cpu",
+      "ms": 969
+    }
+  ],
+  "parity": [
+    {
+      "round": 0,
+      "mean": 1,
+      "min": 1
+    },
+    {
+      "round": 1,
+      "mean": 1,
+      "min": 1
+    },
+    {
+      "round": 2,
+      "mean": 1,
+      "min": 1
+    },
+    {
+      "round": 3,
+      "mean": 1,
+      "min": 1
+    }
+  ],
+  "decodedAudioSha256": "SHA256=7caaf2f2b69eae7d6c92708791c4bd7e6e0bddf64c7e6655701aa6040d153ca1"
+}

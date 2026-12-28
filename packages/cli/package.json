@@ -28,6 +28,7 @@
   },
   "files": [
     "dist",
+    "editor",
     "!dist/**/*.tsbuildinfo"
   ],
   "scripts": {

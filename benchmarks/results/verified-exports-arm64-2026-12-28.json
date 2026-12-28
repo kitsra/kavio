@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local development snapshots. No external model inference or release.",
+  "integratedMacOS": [
+    {
+      "attempt": 1,
+      "pass": 541,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "attempt": 2,
+      "pass": 543,
+      "fail": 1,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "attempt": 3,
+      "pass": 544,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "pythonTests": 15,
+  "clients": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v25.2.1",
+      "python": "3.9.6",
+      "tools": 33,
+      "cliPassed": 9,
+      "pending": [
+        "05"
+      ]
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "node": "v24.15.0",
+      "python": "3.12.3",
+      "tools": 33,
+      "cliPassed": 9,
+      "pending": [
+        "05"
+      ]
+    }
+  ],
+  "hosts": [
+    {
+      "version": "codex-cli 0.174.0",
+      "calls": 24,
+      "verifiedReviews": 4,
+      "inputsPreserved": true
+    },
+    {
+      "version": "2.1.295 (Claude Code)",
+      "calls": 24,
+      "verifiedReviews": 4,
+      "inputsPreserved": true
+    }
+  ],
+  "inference": "none",
+  "packed": {
+    "archives": 9,
+    "pythonSha256": "d8a8395bec3aa3fc863e40c5fdfa5d847fb1ee97881c78595343535c84722bb0",
+    "workflows": [
+      "no-speech",
+      "supplied-words",
+      "MCP stdio ingest",
+      "MCP excerpt selection and independent preview",
+      "MCP follow-up and decoded playback",
+      "verified export audit and storyboard",
+      "rejected equal-duration MP4 substitution",
+      "portable skill",
+      "Python zipimport revision",
+      "Codex and Claude Code scripted MCP revisions"
+    ],
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    }
+  },
+  "fingerprints": {
+    "scripts/editor-host-loop.mjs": "02910a9d929b6108d08dbdfb13f893ba4ae59c06db3aa9f38bb20a8a06e43ea0",
+    "scripts/verify-editor-consumer.mjs": "6a7ec1824e5dbe38ae67afcc7925bb652077f717aa14f927dc381644bbdabcb7",
+    "scripts/verify-editor-python.py": "dc887b3ad950e1b7495c81dc365b4eadd356b580ce895a1d0503a372a21de7b6",
+    "packages/render/editor/verified-media.mjs": "940210e1ac3eadecdb9d15a326df9956a2c0bef712833912c8ca909d19fd8f9a"
+  },
+  "notes": [
+    "The first integrated run exposed an undefined layer list and a stale native binary missing line limits. The next snapshot caught duplicate browser test helpers during concurrent editing. The corrected snapshot passed after the offline native rebuild.",
+    "Packed CLI, SDK, MCP and Python workflows used generated media. Both MCP consumers rejected an equal-length sibling with the original soundtrack but different picture in both post-export tools. No wrong-board directory was published.",
+    "A digest confirms equality with the trusted render response. It does not authenticate a caller-provided digest or identify the editor. Task 05 requires listening review on permissioned speech.",
+    "Integrated tests exclude the long composition preset corpus. Repeat all checks on the final release revision."
+  ]
+}

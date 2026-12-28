@@ -1,0 +1,481 @@
+{
+  "skillSha256": "6e2ad46eb45408eaff0a1e9f02ee4a6208b73842e8d4cc2bb56ba223cc238d52",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841",
+  "boundSourceSha256": "c993c56f809ffde1d748dc3a99dd21c8318eea96873887326bb83198682e714b",
+  "journal": {
+    "generations": 1,
+    "bytes": 2278,
+    "maxGenerations": 256,
+    "maxHistoryBytes": 134217728
+  },
+  "audioGap": {
+    "code": "AUDIO_GAP",
+    "severity": "error",
+    "element": "audio:0",
+    "startFrame": 15,
+    "endFrame": 25,
+    "hint": "Restore missing audio or insert timed silence, then render again.",
+    "occurrences": 1,
+    "deltaSeconds": 0.29866666666666675
+  },
+  "otioMix": {
+    "revision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+    "frames": 90,
+    "sampleRate": 48000,
+    "samplesPerChannel": 144384,
+    "identicalPCM": true,
+    "stereoRms": {
+      "1": [
+        0.00886143740569161,
+        0
+      ],
+      "15": [
+        0.08528115508140141,
+        0
+      ],
+      "28": [
+        0.008877418276903179,
+        0
+      ],
+      "32": [
+        0,
+        0
+      ],
+      "45": [
+        0,
+        0.07098729648174282
+      ],
+      "57": [
+        0,
+        0
+      ],
+      "75": [
+        0,
+        0.1331035867123829
+      ]
+    }
+  },
+  "excerptClock": {
+    "id": "tie",
+    "startFrame": 5,
+    "endFrame": 17,
+    "audioOffset": 6,
+    "revision": "a8a972445dd7dba29b5db0918627412ac033a21a5b5a03de91159b23a5d9c3b7"
+  },
+  "speakerShortlistId": "fae4d5b84c4b1821c02b0f3ca52334af9602f9f747a9e65a4286f5685dcff693",
+  "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+  "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+  "followUp": "64e4adf70c31e4c2f7a5828fc90188dbacf7f24ba835b87ed8277ded23b5846a",
+  "decoded": [
+    "0,v,SHA256=0226b32c924dd8aa8a5a75660adbe80af883f0c21c978348ef749ee07b7e7c89",
+    "1,a,SHA256=edc6f822d6a51499860ce8faa23cc1aadf2eb3e5c1370ea1da991dbc83ea8b66"
+  ],
+  "linux": {
+    "journal": {
+      "generations": 1,
+      "bytes": 2278,
+      "maxGenerations": 256,
+      "maxHistoryBytes": 134217728
+    },
+    "audioGap": {
+      "code": "AUDIO_GAP",
+      "severity": "error",
+      "element": "audio:0",
+      "startFrame": 15,
+      "endFrame": 25,
+      "hint": "Restore missing audio or insert timed silence, then render again.",
+      "occurrences": 1,
+      "deltaSeconds": 0.29866666666666675
+    },
+    "otioMix": {
+      "revision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+      "frames": 90,
+      "sampleRate": 48000,
+      "samplesPerChannel": 144384,
+      "identicalPCM": true,
+      "stereoRms": {
+        "1": [
+          0.00886143740569161,
+          0
+        ],
+        "15": [
+          0.08613008767313865,
+          0
+        ],
+        "28": [
+          0.008960425516863936,
+          0
+        ],
+        "32": [
+          0,
+          0
+        ],
+        "45": [
+          0,
+          0.07098734016168692
+        ],
+        "57": [
+          0,
+          0
+        ],
+        "75": [
+          0,
+          0.1331035708686049
+        ]
+      }
+    },
+    "platform": "linux",
+    "arch": "arm64",
+    "node": "v24.15.0",
+    "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841",
+    "boundSourceSha256": "c993c56f809ffde1d748dc3a99dd21c8318eea96873887326bb83198682e714b",
+    "checks": [
+      {
+        "id": "node",
+        "available": true,
+        "version": "24.15.0"
+      },
+      {
+        "id": "ffmpeg",
+        "available": true,
+        "version": "8.1.2",
+        "source": "PATH"
+      },
+      {
+        "id": "ffprobe",
+        "available": true,
+        "version": "8.1.2",
+        "source": "PATH"
+      },
+      {
+        "id": "renderer",
+        "available": true,
+        "source": "system",
+        "version": "8.1.2"
+      },
+      {
+        "id": "chromium",
+        "available": true,
+        "version": "141.0.7390.37",
+        "source": "environment",
+        "evidence": "captured-frame"
+      },
+      {
+        "id": "editor",
+        "available": true,
+        "evidence": "files"
+      },
+      {
+        "id": "python",
+        "available": false,
+        "code": "ENOENT",
+        "hint": "Set KAVIO_WHISPER_PYTHON to an existing Faster Whisper interpreter or pass --words or --no-speech."
+      },
+      {
+        "id": "model",
+        "available": false,
+        "code": "ENOENT",
+        "hint": "Set KAVIO_WHISPER_MODEL to a local CTranslate2 model folder or pass --words or --no-speech."
+      },
+      {
+        "id": "worker",
+        "available": true,
+        "evidence": "files"
+      },
+      {
+        "id": "native",
+        "available": false,
+        "code": "ENOENT",
+        "hint": "Set KAVIO_NATIVE_BINARY to a compiled renderer or use the browser backend."
+      },
+      {
+        "id": "mp4",
+        "available": true,
+        "evidence": "decoded-h264-aac"
+      }
+    ],
+    "excerptClock": {
+      "id": "tie",
+      "startFrame": 5,
+      "endFrame": 17,
+      "audioOffset": 6,
+      "revision": "a8a972445dd7dba29b5db0918627412ac033a21a5b5a03de91159b23a5d9c3b7"
+    },
+    "speakerShortlistId": "fae4d5b84c4b1821c02b0f3ca52334af9602f9f747a9e65a4286f5685dcff693",
+    "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+    "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+    "followUp": "64e4adf70c31e4c2f7a5828fc90188dbacf7f24ba835b87ed8277ded23b5846a",
+    "decoded": [
+      "0,v,SHA256=008186d3b85c86427afde3d52e67acd3bc987e4874a2470ad8f8ac17d60236b4",
+      "1,a,SHA256=b4a62239de6c06b9b1939eafc8ad3d1c1c09d8f5d963286af6be6acfac053c87"
+    ],
+    "ingestRevision": "5db355383529d25e605b55a011606f22bcf86000889fd717ccb8787cbc3383d8",
+    "tools": [
+      "doctor_edit",
+      "ingest_edit",
+      "edit_history",
+      "commit_edit",
+      "checkout_edit",
+      "inspect_edit",
+      "read_analysis",
+      "identify_edit",
+      "analyze_edit",
+      "reframe_edit",
+      "suggest_edits",
+      "select_excerpts",
+      "search_transcript",
+      "read_transcript",
+      "plan_edit",
+      "apply_edit",
+      "audit_edit",
+      "storyboard_edit",
+      "audit_edit_export",
+      "render_edit",
+      "validate_composition",
+      "inspect_composition",
+      "migrate_composition",
+      "resolve_props",
+      "list_export_presets",
+      "inspect_html",
+      "convert_otio",
+      "convert_subtitles",
+      "inspect_audio_loudness",
+      "inspect_video_frame",
+      "create_video_proxy",
+      "plan_render",
+      "render"
+    ],
+    "python": {
+      "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841",
+      "mixRevision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+      "version": "3.12.3",
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+      "speakerShortlistId": "fae4d5b84c4b1821c02b0f3ca52334af9602f9f747a9e65a4286f5685dcff693",
+      "wheel": {
+        "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841",
+        "mixRevision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+        "version": "3.12.3",
+        "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+        "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+        "speakerShortlistId": "fae4d5b84c4b1821c02b0f3ca52334af9602f9f747a9e65a4286f5685dcff693"
+      }
+    },
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    }
+  },
+  "pnpm": "11.0.9",
+  "minimumReleaseAge": 4320,
+  "inventory": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "38b33d8c2888047b87d0ee9cc5e1b5f25d91df2d3821dcda4be5e8f2ec012795"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "8edfa43cd0a871b635baeccd61e0214a64767184b729e928041aa871e93527c0"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "064f21dc97cd4923949265feb892d62e197b8d33d8776ad693375e2600d87db8"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "272b8ff08cfd6d3a0591b9c3431f7340483d51f352ecfc607d36c47649936db0"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "c731da55df62dbb43f46beb3016c8edf61f962fda06c6832b3e991ab3b24ad95"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 125,
+      "sha256": "0de7b858256d744408fe8edb65767e2afe8641c72053d91b043d3160f6e704bc"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 31,
+      "sha256": "a6f48328aa7206c8b8b528d98c3b510f67fe09ea6c3ced479c2523affa60011b"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "4f440e3e34c8da76261fb7ce2cdf2c800d63da1a3d9a7e8bc9adaad5e46b0ddc"
+    }
+  ],
+  "checks": [
+    {
+      "id": "node",
+      "available": true,
+      "version": "25.2.1"
+    },
+    {
+      "id": "ffmpeg",
+      "available": true,
+      "version": "8.1.1",
+      "source": "PATH"
+    },
+    {
+      "id": "ffprobe",
+      "available": true,
+      "version": "8.1.1",
+      "source": "PATH"
+    },
+    {
+      "id": "renderer",
+      "available": true,
+      "source": "system",
+      "version": "8.1.1"
+    },
+    {
+      "id": "chromium",
+      "available": true,
+      "version": "133.0.6943.16",
+      "source": "playwright",
+      "evidence": "captured-frame"
+    },
+    {
+      "id": "editor",
+      "available": true,
+      "evidence": "files"
+    },
+    {
+      "id": "python",
+      "available": false,
+      "code": "ENOENT",
+      "hint": "Set KAVIO_WHISPER_PYTHON to an existing Faster Whisper interpreter or pass --words or --no-speech."
+    },
+    {
+      "id": "model",
+      "available": false,
+      "code": "ENOENT",
+      "hint": "Set KAVIO_WHISPER_MODEL to a local CTranslate2 model folder or pass --words or --no-speech."
+    },
+    {
+      "id": "worker",
+      "available": true,
+      "evidence": "files"
+    },
+    {
+      "id": "native",
+      "available": false,
+      "code": "ENOENT",
+      "hint": "Set KAVIO_NATIVE_BINARY to a compiled renderer or use the browser backend."
+    },
+    {
+      "id": "mp4",
+      "available": true,
+      "evidence": "decoded-h264-aac"
+    }
+  ],
+  "tools": [
+    "doctor_edit",
+    "ingest_edit",
+    "edit_history",
+    "commit_edit",
+    "checkout_edit",
+    "inspect_edit",
+    "read_analysis",
+    "identify_edit",
+    "analyze_edit",
+    "reframe_edit",
+    "suggest_edits",
+    "select_excerpts",
+    "search_transcript",
+    "read_transcript",
+    "plan_edit",
+    "apply_edit",
+    "audit_edit",
+    "storyboard_edit",
+    "audit_edit_export",
+    "render_edit",
+    "validate_composition",
+    "inspect_composition",
+    "migrate_composition",
+    "resolve_props",
+    "list_export_presets",
+    "inspect_html",
+    "convert_otio",
+    "convert_subtitles",
+    "inspect_audio_loudness",
+    "inspect_video_frame",
+    "create_video_proxy",
+    "plan_render",
+    "render"
+  ],
+  "python": {
+    "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841",
+    "mixRevision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+    "version": "3.9.6",
+    "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+    "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+    "speakerShortlistId": "fae4d5b84c4b1821c02b0f3ca52334af9602f9f747a9e65a4286f5685dcff693",
+    "wheel": {
+      "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841",
+      "mixRevision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+      "version": "3.9.6",
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+      "speakerShortlistId": "fae4d5b84c4b1821c02b0f3ca52334af9602f9f747a9e65a4286f5685dcff693"
+    }
+  },
+  "pythonSha256": "641b1d458daf29d8a339f1933ce9529419d13657433d0e83571c45345a841dd4",
+  "pythonWheel": {
+    "file": "kitsra_kavio_editor-0.4.1.dev0-py3-none-any.whl",
+    "version": "0.4.1.dev0",
+    "sha256": "99645db10876b346b68bf246d4d92cfd9f367fa8c009026af2886961404b015a"
+  },
+  "workflows": [
+    "bounded history and exact replay",
+    "scene audio planning and application",
+    "internal audio gap on CLI and MCP",
+    "OTIO picture and independent audio playback",
+    "no-speech",
+    "supplied-words",
+    "source-bound transcript reuse and mismatch rejection",
+    "source-pinned renders and mismatch rejection",
+    "MCP stdio ingest",
+    "MCP excerpt selection and independent preview",
+    "MCP follow-up and decoded playback",
+    "verified export audit and storyboard",
+    "rejected equal-duration MP4 substitution",
+    "portable skill",
+    "Python zipimport revision",
+    "Python extracted wheel parity"
+  ]
+}

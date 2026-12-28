@@ -1,0 +1,413 @@
+{
+  "beforeByteRanges": {
+    "summary": {
+      "fixture": "multitrack-video",
+      "fixtureSha256": "93655d70b5cf1fa56dd0b66d546bd4906c23e241904f15d46ff4f0101637f927",
+      "isolated": true,
+      "cpu": "Apple M1 Max",
+      "chromium": "133.0.6943.16",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "durationFrames": 120,
+      "medianFps": 59.701492537313435,
+      "madFps": 0.12448925493660568
+    },
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "elapsedMs": 2007.0999999046326,
+        "video": [
+          {
+            "presentedTimestamps": 1,
+            "lastMediaTime": 0
+          },
+          {
+            "presentedTimestamps": 1,
+            "lastMediaTime": 0
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.787753478003985,
+        "p95GapMs": 18.800000190734863
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "elapsedMs": 2014.1999998092651,
+        "video": [
+          {
+            "presentedTimestamps": 0,
+            "lastMediaTime": null
+          },
+          {
+            "presentedTimestamps": 0,
+            "lastMediaTime": null
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.57700328237683,
+        "p95GapMs": 18.699999809265137
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "elapsedMs": 2010,
+        "video": [
+          {
+            "presentedTimestamps": 0,
+            "lastMediaTime": null
+          },
+          {
+            "presentedTimestamps": 0,
+            "lastMediaTime": null
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.701492537313435,
+        "p95GapMs": 18.800000190734863
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "elapsedMs": 2002,
+        "video": [
+          {
+            "presentedTimestamps": 0,
+            "lastMediaTime": null
+          },
+          {
+            "presentedTimestamps": 0,
+            "lastMediaTime": null
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.94005994005994,
+        "p95GapMs": 18.5
+      }
+    ],
+    "quality": [
+      {
+        "frame": 0,
+        "ssim": 0.956366,
+        "psnrDb": 23.77
+      },
+      {
+        "frame": 23,
+        "ssim": 0.89037,
+        "psnrDb": 20.08
+      },
+      {
+        "frame": 59,
+        "ssim": 0.894524,
+        "psnrDb": 20.01
+      },
+      {
+        "frame": 80,
+        "ssim": 0.884884,
+        "psnrDb": 19.61
+      },
+      {
+        "frame": 119,
+        "ssim": 0.886953,
+        "psnrDb": 19.53
+      }
+    ],
+    "excluded": []
+  },
+  "afterByteRanges": {
+    "summary": {
+      "fixture": "multitrack-video",
+      "fixtureSha256": "e4aac0d8623724c1ee4ae61e19f5e6fa1c33a107e69e983bdd1b836435f00000",
+      "isolated": true,
+      "cpu": "Apple M1 Max",
+      "chromium": "133.0.6943.16",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "durationFrames": 120,
+      "medianFps": 59.808612437348586,
+      "madFps": 0.08059252490402713
+    },
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "elapsedMs": 2004.7999997138977,
+        "video": [
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.856344781087905,
+        "p95GapMs": 18.40000009536743
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "elapsedMs": 2003.7000002861023,
+        "video": [
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.88920496225261,
+        "p95GapMs": 18.40000009536743
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "elapsedMs": 2015.1999998092651,
+        "video": [
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.54743946573927,
+        "p95GapMs": 18.299999713897705
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "elapsedMs": 2006.4000000953674,
+        "video": [
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.808612437348586,
+        "p95GapMs": 18.300000190734863
+      }
+    ],
+    "quality": [
+      {
+        "frame": 0,
+        "ssim": 0.956366,
+        "psnrDb": 23.77
+      },
+      {
+        "frame": 23,
+        "ssim": 0.955161,
+        "psnrDb": 23.78
+      },
+      {
+        "frame": 59,
+        "ssim": 0.95214,
+        "psnrDb": 23.47
+      },
+      {
+        "frame": 80,
+        "ssim": 0.949384,
+        "psnrDb": 23.46
+      },
+      {
+        "frame": 119,
+        "ssim": 0.95161,
+        "psnrDb": 23.51
+      }
+    ],
+    "excluded": [
+      {
+        "round": 2,
+        "interference": [
+          "node-test-or-build",
+          "media"
+        ],
+        "elapsedMs": 2009.4000000953674,
+        "video": [
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 80,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.719319196926804,
+        "p95GapMs": 18.40000009536743
+      }
+    ]
+  },
+  "flooredTimestamps": {
+    "summary": {
+      "distinctSourcePictures": 120,
+      "timestampRounding": "floor",
+      "fixture": "multitrack-video",
+      "fixtureSha256": "60094fcef7d51fd43fccb14bd46b764ed4e4991e21618ea0b3adcd6e4e00cfc3",
+      "isolated": true,
+      "cpu": "Apple M1 Max",
+      "chromium": "133.0.6943.16",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "durationFrames": 120,
+      "medianFps": 59.90415334607692,
+      "madFps": 0.04488997281920604
+    },
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "elapsedMs": 2006.6999998092651,
+        "video": [
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.79967110749284,
+        "p95GapMs": 18.299999713897705
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "elapsedMs": 2005,
+        "video": [
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.85037406483791,
+        "p95GapMs": 18.59999990463257
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "elapsedMs": 2001.6999998092651,
+        "video": [
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.94904331889612,
+        "p95GapMs": 18.5
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "elapsedMs": 2003.2000002861023,
+        "video": [
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.90415334607692,
+        "p95GapMs": 18.300000190734863
+      }
+    ],
+    "quality": [
+      {
+        "frame": 0,
+        "ssim": 0.956021,
+        "psnrDb": 23.77
+      },
+      {
+        "frame": 23,
+        "ssim": 0.955021,
+        "psnrDb": 23.78
+      },
+      {
+        "frame": 59,
+        "ssim": 0.952046,
+        "psnrDb": 23.48
+      },
+      {
+        "frame": 80,
+        "ssim": 0.949493,
+        "psnrDb": 23.46
+      },
+      {
+        "frame": 119,
+        "ssim": 0.951474,
+        "psnrDb": 23.51
+      }
+    ],
+    "excluded": [
+      {
+        "round": 1,
+        "interference": [
+          "node-test-or-build",
+          "media"
+        ],
+        "elapsedMs": 2001.5,
+        "video": [
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          },
+          {
+            "presentedTimestamps": 119,
+            "lastMediaTime": 1.983
+          }
+        ],
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.95503372470647,
+        "p95GapMs": 18.200000286102295
+      }
+    ]
+  }
+}

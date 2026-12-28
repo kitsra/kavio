@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-28",
+  "fixture": "packages/render/test/audio-envelope.test.mjs",
+  "before": {
+    "ffmpeg": "8.1.1",
+    "platform": "macOS ARM64",
+    "sampleRate": 48000,
+    "expected": 43200,
+    "ordinaryReadFailures": [
+      1,
+      197,
+      249
+    ],
+    "observed": 35200,
+    "diagnostic": {
+      "method": "ashowinfo before and after sidechaincompress and after final amix. WAV voice inputs limited to 1024 bytes per packet. Stereo sample pairs, first and last packets shown as [pts, length].",
+      "attempt": 55,
+      "attempts": 100,
+      "failures": 1,
+      "stages": {
+        "input": {
+          "packets": 11,
+          "samplesPerChannel": 43200,
+          "first": [
+            0,
+            4096
+          ],
+          "last": [
+            40960,
+            2240
+          ]
+        },
+        "ducked": {
+          "packets": 4,
+          "samplesPerChannel": 512,
+          "first": [
+            0,
+            128
+          ],
+          "last": [
+            384,
+            128
+          ]
+        },
+        "mixed": {
+          "packets": 253,
+          "samplesPerChannel": 35200,
+          "first": [
+            0,
+            128
+          ],
+          "last": [
+            35072,
+            128
+          ]
+        }
+      }
+    }
+  },
+  "fix": "Pad the compressor signal and detectors. Limit the compressed output to the duration of a muted, unpadded split of the signal with duration=first and normalization disabled.",
+  "after": {
+    "method": "Alternate normal WAV reads and 1024-byte voice packets. Verify lengths, finite samples, both active voices, the silent gap and every stereo pair from frame 23 until the end. Separate cases check shorter sources and undeclared duration.",
+    "macOSArm64": {
+      "ffmpeg": "8.1.1",
+      "attempts": 2000,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "linuxArm64": {
+      "ffmpeg": "8.1.2",
+      "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+      "attempts": 500,
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "integratedMacOS": {
+      "tests": 633,
+      "pass": 633,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  }
+}

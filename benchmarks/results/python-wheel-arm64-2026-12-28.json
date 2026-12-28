@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local development candidate from a shared working tree. No package installation, production signature or publication.",
+  "source": {
+    "commit": "a4cb922310f8711b18cdfe883bae36611d286349",
+    "dirty": true,
+    "lockSha256": "ac0978ff10524f71cd043e2b6eb9c30b94673e3d1296d3bbb47267831537ce90"
+  },
+  "cli": {
+    "name": "cli",
+    "file": "kitsra-kavio-cli-0.4.1.tgz",
+    "version": "0.4.1",
+    "files": 31,
+    "sha256": "995bc744e788c5c4ec5fa65fb29f4e5bae13a913a26db3bbf1ac990b6bf9892b"
+  },
+  "wheel": {
+    "file": "kitsra_kavio_editor-0.4.1.dev0-py3-none-any.whl",
+    "version": "0.4.1.dev0",
+    "sha256": "d3b79f488d3f7a57823d8ca289dcd709b6cbd4e21b116c5725b5461b8ea35ae1"
+  },
+  "zipSha256": "1f258ede085afa2544d9d0268beec3c622deece11da91a60f12545f00e07b4e3",
+  "manifestSha256": "af03399ecf91542823ad61d420ba78c82481c908481c0a8a4358d47bec7accb6",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "runs": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v25.2.1",
+      "python": {
+        "mixRevision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+        "version": "3.9.6",
+        "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+        "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+        "speakerShortlistId": "81860fe3429649c0bea30e9fa0aa074404b62e968b7a54615cb16ebe9971b3bd"
+      },
+      "decoded": [
+        "0,v,SHA256=0226b32c924dd8aa8a5a75660adbe80af883f0c21c978348ef749ee07b7e7c89",
+        "1,a,SHA256=edc6f822d6a51499860ce8faa23cc1aadf2eb3e5c1370ea1da991dbc83ea8b66"
+      ]
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "node": "v24.15.0",
+      "python": {
+        "mixRevision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+        "version": "3.12.3",
+        "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+        "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f",
+        "speakerShortlistId": "81860fe3429649c0bea30e9fa0aa074404b62e968b7a54615cb16ebe9971b3bd"
+      },
+      "decoded": [
+        "0,v,SHA256=008186d3b85c86427afde3d52e67acd3bc987e4874a2470ad8f8ac17d60236b4",
+        "1,a,SHA256=b4a62239de6c06b9b1939eafc8ad3d1c1c09d8f5d963286af6be6acfac053c87"
+      ]
+    }
+  ],
+  "checks": [
+    "Identical independent ZIP and wheel builds on both systems",
+    "macOS wheel 0.37.0 unpack and source comparison",
+    "Wheel RECORD, license, typed source and metadata checks",
+    "Isolated ZIP and extracted wheel edits with the packed CLI on each system",
+    "Matching decoded video and audio within each platform, stale revision refusal and export review",
+    "Ephemeral Ed25519 verification of nine tarballs and both Python archives"
+  ],
+  "open": [
+    "Independent installer and partner hardware",
+    "Distribution name and version approval",
+    "Clean release build and authorized signing"
+  ]
+}

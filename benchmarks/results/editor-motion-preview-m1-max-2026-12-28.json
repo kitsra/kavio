@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "fixture": "editor-motion",
+    "fixtureSha256": "84020a27698804ac2e38b269012dc75bb48e4ac48152046604bb293b761b3eeb",
+    "isolated": true,
+    "cpu": "Apple M1 Max",
+    "chromium": "133.0.6943.16",
+    "width": 1280,
+    "height": 720,
+    "fps": 60,
+    "durationFrames": 120,
+    "medianFps": 59.719319196926804,
+    "madFps": 0.14527362842302693
+  },
+  "rows": [
+    {
+      "round": 0,
+      "warmup": true,
+      "elapsedMs": 2013.1999998092651,
+      "observedFrames": 120,
+      "lastFrame": 119,
+      "observedFps": 59.6065964689892,
+      "p95GapMs": 18.59999990463257
+    },
+    {
+      "round": 1,
+      "warmup": false,
+      "elapsedMs": 2003.8000001907349,
+      "observedFrames": 120,
+      "lastFrame": 119,
+      "observedFps": 59.88621618354008,
+      "p95GapMs": 18.40000009536743
+    },
+    {
+      "round": 2,
+      "warmup": false,
+      "elapsedMs": 2009.4000000953674,
+      "observedFrames": 120,
+      "lastFrame": 119,
+      "observedFps": 59.719319196926804,
+      "p95GapMs": 18.59999990463257
+    },
+    {
+      "round": 3,
+      "warmup": false,
+      "elapsedMs": 2014.3000001907349,
+      "observedFrames": 120,
+      "lastFrame": 119,
+      "observedFps": 59.57404556850378,
+      "p95GapMs": 19.299999713897705
+    }
+  ],
+  "quality": [
+    {
+      "frame": 0,
+      "ssim": 0.998074,
+      "psnrDb": 38.36
+    },
+    {
+      "frame": 23,
+      "ssim": 0.995586,
+      "psnrDb": 35.21
+    },
+    {
+      "frame": 59,
+      "ssim": 0.995805,
+      "psnrDb": 34.2
+    },
+    {
+      "frame": 80,
+      "ssim": 0.995682,
+      "psnrDb": 34.4
+    },
+    {
+      "frame": 119,
+      "ssim": 0.995692,
+      "psnrDb": 34.3
+    }
+  ],
+  "excluded": []
+}

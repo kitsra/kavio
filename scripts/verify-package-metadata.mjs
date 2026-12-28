@@ -10,6 +10,11 @@ const failures = [];
 const packagePaths = ["package.json"];
 for (const entry of await readdir(join(root, "packages"), { withFileTypes: true })) {
   if (entry.isDirectory()) {
+    // The dependency-free Python client ships as source without an npm manifest.
+    if (entry.name === "python") {
+      const files = await readdir(join(root,"packages",entry.name));
+      if (files.includes("kavio_editor.py") && !files.includes("package.json")) continue;
+    }
     packagePaths.push(join("packages", entry.name, "package.json"));
   }
 }

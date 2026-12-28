@@ -1,0 +1,76 @@
+{
+  "cpu": "Apple M1 Max",
+  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "results": [
+    {
+      "height": 1080,
+      "name": "baseline",
+      "encoder": "software",
+      "bitrate": "8M",
+      "frames": 900,
+      "seconds": 13.512109125,
+      "fps": 66.60692210772831,
+      "bytes": 15851655,
+      "sha256": "883b008a6bb99713f469f0c26966728d5c4a0d10da842df8a3b6512b667ae9e9"
+    },
+    {
+      "height": 1080,
+      "name": "native",
+      "encoder": "software",
+      "bitrate": "8M",
+      "frames": 900,
+      "seconds": 8.2089035,
+      "fps": 109.63705444947672,
+      "bytes": 15851655,
+      "sha256": "0933230cf2e6a8d7bc762b37f1bb2c00e3df3a18f308c15330d5f69e7abc84b6",
+      "ssim": 1
+    },
+    {
+      "height": 1080,
+      "name": "hardware",
+      "encoder": "videotoolbox",
+      "bitrate": "8M",
+      "frames": 900,
+      "seconds": 7.624018916000001,
+      "fps": 118.0479757351116,
+      "bytes": 18558772,
+      "sha256": "0933230cf2e6a8d7bc762b37f1bb2c00e3df3a18f308c15330d5f69e7abc84b6",
+      "ssim": 0.999944
+    },
+    {
+      "height": 2160,
+      "name": "baseline",
+      "encoder": "software",
+      "bitrate": "32M",
+      "frames": 300,
+      "seconds": 18.328415333,
+      "fps": 16.368027161620194,
+      "bytes": 9900425,
+      "sha256": "883b008a6bb99713f469f0c26966728d5c4a0d10da842df8a3b6512b667ae9e9"
+    },
+    {
+      "height": 2160,
+      "name": "native",
+      "encoder": "software",
+      "bitrate": "32M",
+      "frames": 300,
+      "seconds": 8.577572249999998,
+      "fps": 34.97493128081784,
+      "bytes": 9900425,
+      "sha256": "0933230cf2e6a8d7bc762b37f1bb2c00e3df3a18f308c15330d5f69e7abc84b6",
+      "ssim": 1
+    },
+    {
+      "height": 2160,
+      "name": "hardware",
+      "encoder": "videotoolbox",
+      "bitrate": "32M",
+      "frames": 300,
+      "seconds": 7.1632275000000085,
+      "fps": 41.88056291664611,
+      "bytes": 5820649,
+      "sha256": "0933230cf2e6a8d7bc762b37f1bb2c00e3df3a18f308c15330d5f69e7abc84b6",
+      "ssim": 0.999879
+    }
+  ]
+}

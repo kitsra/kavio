@@ -72,7 +72,7 @@ export interface FfmpegFilterChain {
 
 export interface FfmpegBaseVideoPlanOptions {
   asset: Pick<KavioVideoAsset, "src" | "trimStartFrames" | "trimEndFrames" | "loop">;
-  layer: Pick<KavioVideoLayer, "id" | "asset" | "durationFrames" | "fit" | "crop" | "playbackRate">;
+  layer: Pick<KavioVideoLayer, "id" | "asset" | "durationFrames" | "fit" | "crop" | "offsetFrames" | "playbackRate" | "reverse">;
   output: FfmpegDimensions | Pick<CompositionTiming, "width" | "height"> | Pick<KavioExportPreset, "width" | "height">;
   fps: number;
   inputIndex?: number;
@@ -85,6 +85,26 @@ export interface FfmpegBaseVideoSequencePlanOptions {
   segments: FfmpegBaseVideoPlanOptions[];
   outputLabel?: string;
 }
+
+interface ResolvedBaseVideoLoop {
+  /** One source-clock interval retained by FFmpeg's loop filter. */
+  segmentFrames: number;
+  /** Source-clock frames required before playback-rate conversion. */
+  outputFrames: number;
+}
+
+interface ResolvedBaseVideoRange {
+  trimStartFrames: number;
+  durationFrames: number;
+  availableInputFrames?: number;
+  requestedInputFrames: number;
+  /** A finite trimmed interval must be repeated in the filter graph. */
+  loop?: ResolvedBaseVideoLoop;
+  /** A whole, untrimmed asset can be repeated at input without buffering. */
+  streamLoop: boolean;
+}
+
+const MAX_LOOP_INTERVAL_BYTES = 128 * 1024 * 1024;
 
 export interface FfmpegInputTrimOptions {
   source: string;
@@ -110,6 +130,8 @@ export interface FfmpegOverlayCompositingOptions {
   durationFrames?: number;
   fps?: number;
   shortest?: boolean;
+  /** Gate a normalized video plane on exact zero-based presentation frames. */
+  frameWindow?: boolean;
 }
 
 export interface FfmpegOverlayFrameInputOptions {
@@ -136,6 +158,8 @@ export interface FfmpegOverlayCompositingPlanOptions {
 export interface FfmpegConcatFilterOptions {
   segmentLabels: string[];
   outputLabel?: string;
+  /** Common frame rate of already normalized segments. */
+  fps?: number;
 }
 
 export interface FfmpegAudioTrackPlanOptions {
@@ -149,6 +173,8 @@ export interface FfmpegAudioTrackPlanOptions {
     | "durationFrames"
     | "offsetFrames"
     | "volume"
+    | "pan"
+    | "volumeEnvelope"
     | "fadeInFrames"
     | "fadeOutFrames"
     | "loop"
@@ -161,6 +187,7 @@ export interface FfmpegAudioTrackPlanOptions {
 
 export interface FfmpegAudioMixPlanOptions {
   tracks: FfmpegAudioTrackPlanOptions[];
+  mixMode?: "sum" | "normalized";
   fps: number;
   outputLabel?: string;
   normalizeLoudness?: boolean | FfmpegLoudnessNormalizationOptions;
@@ -233,13 +260,21 @@ export function buildFitVideoFilters(options: FfmpegFitFilterOptions): string[] 
     case "contain":
       return [
         `scale=${width}:${height}:force_original_aspect_ratio=decrease`,
-        `pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2:color=${background}`,
+        ...(options.background === "transparent" ? ["format=rgba"] : []),
+        `pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2:color=${options.background === "transparent" ? "black@0" : background}`,
         "setsar=1"
       ];
     case "fill":
       return [`scale=${width}:${height}`, "setsar=1"];
     case "none":
-      return ["setsar=1"];
+      // Crop before padding so a wide, short source can use both operations.
+      // RGBA allows placement on odd pixels and keeps inset padding transparent.
+      return [
+        "format=rgba",
+        `crop='min(iw,${width})':'min(ih,${height})':floor((iw-ow)/2):floor((ih-oh)/2)`,
+        `pad=${width}:${height}:floor((ow-iw)/2):floor((oh-ih)/2):color=${options.background === "transparent" ? "black@0" : background}`,
+        "setsar=1"
+      ];
     default:
       throw new Error(`Unsupported video fit "${fit}".`);
   }
@@ -252,7 +287,7 @@ export function buildBaseVideoFilterChain(options: FfmpegBaseVideoPlanOptions): 
   const inputLabel = options.inputLabel ?? streamLabel(inputIndex, "v");
   const outputLabel = options.outputLabel ?? `${sanitizeLabelPart(options.layer.id)}_base`;
   const playbackRate = options.layer.playbackRate ?? 1;
-  assertPositiveFiniteNumber(playbackRate, "layer.playbackRate");
+  assertNonNegativeFiniteNumber(playbackRate, "layer.playbackRate");
 
   const fitOptions: FfmpegFitFilterOptions = {
     dimensions: normalizeDimensions(options.output)
@@ -267,13 +302,121 @@ export function buildBaseVideoFilterChain(options: FfmpegBaseVideoPlanOptions): 
     fitOptions.background = options.background;
   }
 
-  const filters = [
-    `setpts=${playbackRate === 1 ? "PTS-STARTPTS" : `(PTS-STARTPTS)/${formatDecimal(playbackRate)}`}`,
-    `fps=${formatDecimal(options.fps)}`,
-    ...buildFitVideoFilters(fitOptions)
-  ];
+  const range = baseVideoRange(options);
+  const { trimStartFrames, durationFrames } = range;
+  // Crop before buffering reversed frames to keep memory bounded by the output
+  // dimensions. Mirror the keyframe times so the crop follows the output clock.
+  const crop = fitOptions.crop;
+  if (range.loop !== undefined && crop?.mode === "subject" && crop.keyframes?.length) {
+    throw new Error("Looped video with animated subject crop is unsupported because crop keys follow the program clock.");
+  }
+  if (options.layer.reverse && playbackRate !== 0 && crop?.mode === "subject" && crop.keyframes?.length) {
+    const last = options.layer.durationFrames - 1;
+    fitOptions.crop = { ...crop, keyframes: crop.keyframes.map(key => ({ ...key, frame: last - key.frame })).reverse() };
+  }
+  // A cut can start between two source frames, even after the last frame's
+  // timestamp. A seek rebases timestamps around zero. Keep the preceding
+  // picture until fps selects the picture for output frame zero.
+  const outputFps = `fps=${formatDecimal(options.fps)}:start_time=0:round=up:eof_action=pass`;
+  const exactFiniteLoopRange = options.asset.loop === true && range.availableInputFrames !== undefined;
+  const filters = range.loop === undefined
+    ? exactFiniteLoopRange
+      ? buildFiniteVideoFilters(options, fitOptions, range, outputFps)
+      : [
+      ...(trimStartFrames > 0 ? [`trim=end=${formatFfmpegTimestamp(framesToSeconds(durationFrames, options.fps))}`] : []),
+      `setpts=${playbackRate === 0 || playbackRate === 1
+        ? (trimStartFrames > 0 ? "PTS" : "PTS-STARTPTS")
+        : `(${trimStartFrames > 0 ? "PTS" : "PTS-STARTPTS"})/${formatDecimal(playbackRate)}`}`,
+      // A picture becomes eligible at the first output tick on or after its PTS.
+      // Nearest rounding can display a future source frame before it starts.
+      outputFps,
+      ...(playbackRate === 0 ? ["trim=end_frame=1"] : []),
+      // Seeking and source time-base rounding can leave a clip a frame short or long.
+      // Normalize each segment before concat so the next cut stays on its frame.
+      `tpad=stop_mode=clone:stop=${options.layer.durationFrames}`,
+      `trim=end_frame=${options.layer.durationFrames}`,
+      ...buildFitVideoFilters(fitOptions),
+      ...(options.layer.reverse && playbackRate !== 0 ? [options.background === "transparent" ? "format=rgba" : "format=yuv420p", "reverse", "setpts=PTS-STARTPTS"] : [])
+      ]
+    : buildLoopedVideoFilters(options, fitOptions, range.loop, range.trimStartFrames, outputFps);
 
   return createFilterChain([inputLabel], filters, outputLabel);
+}
+
+function buildFiniteVideoFilters(
+  options: FfmpegBaseVideoPlanOptions,
+  fitOptions: FfmpegFitFilterOptions,
+  range: ResolvedBaseVideoRange,
+  outputFps: string
+): string[] {
+  const playbackRate = options.layer.playbackRate ?? 1;
+  const end = range.trimStartFrames + Math.min(range.availableInputFrames!, range.requestedInputFrames);
+  const reverse = options.layer.reverse && playbackRate !== 0
+    ? [options.background === "transparent" ? "format=rgba" : "format=yuv420p", "reverse", "setpts=PTS-STARTPTS"]
+    : [];
+  const origin = [
+    // A keyframe seek can expose a preroll picture. Normalize from source
+    // origin and select source frame numbers before any rate conversion.
+    outputFps,
+    `trim=start_frame=${range.trimStartFrames}:end_frame=${end}`,
+    "setpts=N"
+  ];
+  if (playbackRate === 0) {
+    return [
+      ...origin,
+      "trim=end_frame=1",
+      `tpad=stop_mode=clone:stop=${options.layer.durationFrames}`,
+      `trim=end_frame=${options.layer.durationFrames}`,
+      ...buildFitVideoFilters(fitOptions)
+    ];
+  }
+  return [
+    ...origin,
+    "settb=expr=intb/10000",
+    `setpts=floor(N*10000/${formatDecimal(playbackRate)})`,
+    outputFps,
+    `tpad=stop_mode=clone:stop=${options.layer.durationFrames}`,
+    `trim=end_frame=${options.layer.durationFrames}`,
+    ...buildFitVideoFilters(fitOptions),
+    ...reverse
+  ];
+}
+
+function buildLoopedVideoFilters(
+  options: FfmpegBaseVideoPlanOptions,
+  fitOptions: FfmpegFitFilterOptions,
+  loop: ResolvedBaseVideoLoop,
+  trimStartFrames: number,
+  outputFps: string
+): string[] {
+  const dimensions = normalizeDimensions(options.output);
+  const estimatedBytes = loop.segmentFrames * dimensions.width * dimensions.height * 4;
+  if (!Number.isSafeInteger(estimatedBytes) || estimatedBytes > MAX_LOOP_INTERVAL_BYTES) {
+    throw new RangeError("Video loop interval exceeds the 128 MiB bounded-memory limit. Shorten trimEndFrames or reduce dimensions.");
+  }
+  const playbackRate = options.layer.playbackRate ?? 1;
+  return [
+    // Decode from the source origin, then select an exact normalized source
+    // frame interval. Seeking before normalization can retain a keyframe
+    // preroll picture and shift loop frame zero.
+    outputFps,
+    `trim=start_frame=${trimStartFrames}:end_frame=${trimStartFrames + loop.segmentFrames}`,
+    "setpts=N",
+    ...buildFitVideoFilters(fitOptions),
+    `loop=loop=-1:size=${loop.segmentFrames}:start=0`,
+    `trim=end_frame=${loop.outputFrames}`,
+    // Keep source samples on exact integer output ticks. AVTB alone rounds
+    // repeating VFR intervals and can make a later source sample eligible one
+    // output frame too late.
+    "settb=expr=intb/10000",
+    `setpts=floor(N*10000/${formatDecimal(playbackRate)})`,
+    outputFps,
+    `tpad=stop_mode=clone:stop=${options.layer.durationFrames}`,
+    `trim=end_frame=${options.layer.durationFrames}`,
+    ...(options.layer.reverse && playbackRate !== 0
+      ? [options.background === "transparent" ? "format=rgba" : "format=yuv420p", "reverse", "setpts=PTS-STARTPTS"]
+      : [])
+  ];
 }
 
 function buildCoverCropFilter(width: string, height: string, crop: KavioVideoCrop | undefined): string {
@@ -283,6 +426,7 @@ function buildCoverCropFilter(width: string, height: string, crop: KavioVideoCro
 
   const x = escapeFilterExpression(buildSubjectCropExpression(crop, "x"));
   const y = escapeFilterExpression(buildSubjectCropExpression(crop, "y"));
+  if (x.length + y.length > 80000) throw new RangeError("Subject crop expression exceeds the FFmpeg command budget. Reduce the number of tracking keys.");
   return `crop=${width}:${height}:${x}:${y}`;
 }
 
@@ -318,21 +462,24 @@ function buildSubjectFocusExpression(crop: Extract<KavioVideoCrop, { mode: "subj
     return formatDecimal(sorted[0]![axis]);
   }
 
-  let expression = formatDecimal(sorted[sorted.length - 1]![axis]);
-  for (let index = sorted.length - 2; index >= 0; index -= 1) {
-    const current = sorted[index]!;
-    const next = sorted[index + 1]!;
-    const currentValue = formatDecimal(current[axis]);
-    const nextValue = formatDecimal(next[axis]);
-    const segment =
-      next.frame === current.frame
-        ? currentValue
-        : `${currentValue}+(${nextValue}-${currentValue})*(n-${current.frame})/${next.frame - current.frame}`;
-    expression = `if(lte(n,${next.frame}),${segment},${expression})`;
+  // Keep the expression parser stack logarithmic for tracked subjects.
+  // Interval i ends at key i. The two outside intervals hold the endpoints.
+  function interval(lo: number, hi: number): string {
+    if (lo === hi) {
+      if (lo === 0) return formatDecimal(sorted[0]![axis]);
+      const current = sorted[lo-1]!;
+      const next = sorted[lo];
+      const from = formatDecimal(current[axis]);
+      if (!next || next.frame === current.frame || current[axis] === next[axis]) return from;
+      const to = formatDecimal(next[axis]);
+      if (next.frame === current.frame + 1) return to;
+      return `${from}+(${to}-${from})*(n-${current.frame})/${next.frame-current.frame}`;
+    }
+    const mid = Math.floor((lo+hi)/2);
+    return `if(lte(n,${sorted[mid]!.frame}),${interval(lo,mid)},${interval(mid+1,hi)})`;
   }
-
-  const first = sorted[0]!;
-  return `if(lte(n,${first.frame}),${formatDecimal(first[axis])},${expression})`;
+  if (sorted.every(key=>key[axis] === sorted[0]![axis])) return formatDecimal(sorted[0]![axis]);
+  return interval(0,sorted.length);
 }
 
 export function planBaseVideo(options: FfmpegBaseVideoPlanOptions): FfmpegPlan {
@@ -381,6 +528,7 @@ export function planVideoPipOverlay(options: FfmpegVideoPipOverlayPlanOptions): 
   const compositeOptions: FfmpegOverlayCompositingOptions = {
     baseLabel: options.baseLabel,
     overlayLabel: pipLabel,
+    frameWindow: true,
     outputLabel: options.outputLabel,
     fps: options.fps,
     ...(options.x !== undefined && { x: options.x }),
@@ -389,13 +537,18 @@ export function planVideoPipOverlay(options: FfmpegVideoPipOverlayPlanOptions): 
     ...(options.durationFrames !== undefined && { durationFrames: options.durationFrames })
   };
 
+  const source = buildBaseVideoFilterChain(segment);
+  // Enabling overlay alone lets framesync consume a delayed clip before its
+  // first visible frame. Place the normalized samples on the composition clock.
+  const timed = options.startFrame ? createFilterChain(source.inputLabels,
+    [...source.filters, "settb=expr=1/" + formatDecimal(options.fps), "setpts=N+" + options.startFrame], pipLabel) : source;
   return {
     steps: [
       buildBaseVideoInputStep(segment, inputIndex),
       createFilterStep({
         id: `${sanitizeLabelPart(options.segment.layer.id)}:pip-composite`,
         description: `Composite video layer "${options.segment.layer.id}" as a picture-in-picture plane over "${options.baseLabel}".`,
-        chains: [buildBaseVideoFilterChain(segment), buildOverlayCompositingFilterChain(compositeOptions)]
+        chains: [timed, buildOverlayCompositingFilterChain(compositeOptions)]
       })
     ]
   };
@@ -423,7 +576,12 @@ export function planBaseVideoSequence(options: FfmpegBaseVideoSequencePlanOption
   });
 
   if (options.segments.length > 1) {
-    chains.push(buildConcatFilterChain({ segmentLabels, outputLabel: options.outputLabel ?? "base_concat" }));
+    const fps = options.segments[0]!.fps;
+    chains.push(buildConcatFilterChain({
+      segmentLabels,
+      outputLabel: options.outputLabel ?? "base_concat",
+      ...(options.segments.every(segment => segment.fps === fps) ? { fps } : {})
+    }));
   }
 
   return {
@@ -514,11 +672,14 @@ export function buildConcatFilterChain(options: FfmpegConcatFilterOptions): Ffmp
     throw new Error("At least one segment label is required for concat planning.");
   }
 
-  return createFilterChain(
-    options.segmentLabels,
-    [`concat=n=${options.segmentLabels.length}:v=1:a=0`],
-    options.outputLabel ?? "base_concat"
-  );
+  const filters = [`concat=n=${options.segmentLabels.length}:v=1:a=0`];
+  if (options.fps !== undefined) {
+    assertPositiveFiniteNumber(options.fps, "fps");
+    // concat cannot infer a duration from a single frame's timestamp.
+    // Assign one tick per frame so consecutive one-frame cuts stay distinct.
+    filters.push(`settb=expr=1/${formatDecimal(options.fps)}`, "setpts=N");
+  }
+  return createFilterChain(options.segmentLabels, filters, options.outputLabel ?? "base_concat");
 }
 
 export function buildAudioMixFilterChains(options: FfmpegAudioMixPlanOptions): FfmpegFilterChain[] {
@@ -662,36 +823,81 @@ function withBaseVideoLabels(options: FfmpegBaseVideoPlanOptions, inputIndex: nu
   };
 }
 
-function buildBaseVideoInputStep(options: FfmpegBaseVideoPlanOptions, inputIndex: number): FfmpegInputPlanStep {
-  const trimStartFrames = options.asset.trimStartFrames ?? 0;
-  assertNonNegativeFrame(trimStartFrames, "asset.trimStartFrames");
+function baseVideoRange(options: FfmpegBaseVideoPlanOptions): ResolvedBaseVideoRange {
+  const assetStart = options.asset.trimStartFrames ?? 0;
+  const offset = options.layer.offsetFrames ?? 0;
+  assertNonNegativeFrame(assetStart, "asset.trimStartFrames");
+  assertNonNegativeFrame(offset, "layer.offsetFrames");
+  const trimStartFrames = assetStart + offset;
   const playbackRate = options.layer.playbackRate ?? 1;
-  assertPositiveFiniteNumber(playbackRate, "layer.playbackRate");
-  const requestedInputFrames = Math.ceil(options.layer.durationFrames * playbackRate);
+  assertNonNegativeFiniteNumber(playbackRate, "layer.playbackRate");
+  // The final source index is floor((duration - 1) * rate), not
+  // ceil(duration * rate) - 1. This keeps fractional rates from allocating a
+  // loop cache when all requested samples already fit inside the interval.
+  const requestedInputFrames = playbackRate === 0
+    ? 1
+    : Math.floor((options.layer.durationFrames - 1) * playbackRate) + 1;
+  const hasTrimEnd = options.asset.trimEndFrames !== null && options.asset.trimEndFrames !== undefined;
   const availableInputFrames =
-    options.asset.trimEndFrames === null || options.asset.trimEndFrames === undefined
+    !hasTrimEnd
       ? undefined
-      : Math.max(0, options.asset.trimEndFrames - trimStartFrames);
-  const durationFrames =
-    availableInputFrames === undefined || options.asset.loop ? requestedInputFrames : Math.min(requestedInputFrames, availableInputFrames);
+      : Math.max(0, options.asset.trimEndFrames! - trimStartFrames);
+  if (hasTrimEnd && availableInputFrames! < 1) {
+    throw new RangeError("asset.trimEndFrames must be greater than trimStartFrames plus layer.offsetFrames.");
+  }
+  const loopRequested = options.asset.loop === true && playbackRate !== 0;
+  const loop = loopRequested && availableInputFrames !== undefined && requestedInputFrames > availableInputFrames
+    ? { segmentFrames: availableInputFrames!, outputFrames: requestedInputFrames }
+    : undefined;
+  const streamLoop = loopRequested && availableInputFrames === undefined && requestedInputFrames > 1;
+  if (streamLoop && trimStartFrames > 0) {
+    throw new Error("Whole-file video looping with trimStartFrames or layer.offsetFrames requires trimEndFrames to define the repeat interval.");
+  }
+  const durationFrames = availableInputFrames === undefined || loopRequested
+    ? requestedInputFrames
+    : Math.min(requestedInputFrames, availableInputFrames);
+  assertPositiveFrame(durationFrames, "durationFrames");
+  return {
+    trimStartFrames,
+    durationFrames,
+    ...(availableInputFrames === undefined ? {} : { availableInputFrames }),
+    requestedInputFrames,
+    ...(loop === undefined ? {} : { loop }),
+    streamLoop
+  };
+}
+
+function buildBaseVideoInputStep(options: FfmpegBaseVideoPlanOptions, inputIndex: number): FfmpegInputPlanStep {
+  const range = baseVideoRange(options);
+  const { trimStartFrames, durationFrames, availableInputFrames, requestedInputFrames } = range;
   const notes: string[] = [];
 
   if (availableInputFrames !== undefined && availableInputFrames < requestedInputFrames && !options.asset.loop) {
     notes.push("asset trimEndFrames is shorter than the requested layer duration at the configured playback rate");
   }
-  if (options.asset.loop) {
-    notes.push("asset.loop is recorded for inspection; loop expansion is not emitted by this primitive yet");
+  if (range.loop !== undefined) {
+    notes.push(`repeat the explicit ${range.loop.segmentFrames}-frame trimmed interval before playback-rate conversion`);
+  } else if (range.streamLoop) {
+    notes.push("repeat the whole untrimmed source with FFmpeg input stream looping before playback-rate conversion");
   }
 
   return createInputStep({
     id: `${sanitizeLabelPart(options.layer.id)}:input`,
     description: `Read video asset "${options.layer.asset}" for layer "${options.layer.id}".`,
-    args: buildInputTrimArgs({
-      source: options.asset.src,
-      startFrame: trimStartFrames,
-      durationFrames,
-      fps: options.fps
-    }),
+    // With keyframe preroll, an input -t can expire before the requested
+    // start. Bound that segment in the timestamp-aware filter instead.
+    args: [
+      ...(range.streamLoop ? ["-stream_loop", "-1"] : []),
+      ...(trimStartFrames > 0 && !(options.asset.loop === true && range.availableInputFrames !== undefined) ? ["-noaccurate_seek"] : []),
+      ...buildInputTrimArgs({
+        source: options.asset.src,
+        // A finite loop is frame-trimmed after normalized source fps so a
+        // keyframe seek cannot introduce a preceding picture into iteration 0.
+        ...(options.asset.loop === true && range.availableInputFrames !== undefined ? {} : { startFrame: trimStartFrames }),
+        ...(trimStartFrames === 0 && !(options.asset.loop === true && range.availableInputFrames !== undefined) ? { durationFrames } : {}),
+        fps: options.fps
+      })
+    ],
     inputIndex,
     source: options.asset.src,
     notes
@@ -741,17 +947,22 @@ function buildOverlayCompositingPlanFilterOptions(
 }
 
 function buildAudioMixPlanParts(options: FfmpegAudioMixPlanOptions): AudioMixPlanParts {
+  if (options.mixMode !== undefined && options.mixMode !== "normalized" && options.mixMode !== "sum") {
+    throw new Error("Audio mixMode must be normalized or sum.");
+  }
   assertPositiveFiniteNumber(options.fps, "fps");
   if (options.tracks.length === 0) {
     throw new Error("At least one audio track is required for mix planning.");
   }
 
-  const voiceoverCount = options.tracks.filter((track) => track.track.role === "voiceover").length;
-  if (voiceoverCount > 1) {
-    throw new Error("MVP audio mix planning supports at most one voiceover track.");
-  }
+  const ids = new Set(options.tracks.map(({track}) => track.id));
+  if (ids.size !== options.tracks.length) throw new Error("Audio track IDs must be unique.");
+  const automationKeys = options.tracks.reduce((n, {track}) => n + (track.volumeEnvelope?.length ?? 0), 0);
+  if (automationKeys > 512) throw new Error("Audio volume automation exceeds 512 keys per mix.");
 
   const resolvedTracks = options.tracks.map((track, index) => resolveAudioTrackPlan(track, index));
+  if (new Set(resolvedTracks.map(track => track.outputLabel)).size !== resolvedTracks.length)
+    throw new Error("Audio track names produce duplicate filter labels. Choose distinct alphanumeric IDs.");
   const chains: FfmpegFilterChain[] = [];
   const notes: string[] = [];
   const inputSteps = resolvedTracks.map((resolved) => {
@@ -790,11 +1001,12 @@ function buildAudioMixPlanParts(options: FfmpegAudioMixPlanOptions): AudioMixPla
     if (duck === undefined) {
       return [];
     }
-    return [{ resolved, duck, sidechain: findAudioTrackByRole(resolvedTracks, duck.against, resolved.option.track.id) }];
+    return [{ resolved, duck, sidechains: findAudioTracksByRole(resolvedTracks, duck.against, resolved.option.track.id) }];
   });
   const sidechainUses = new Map<string, number>();
   for (const plan of duckingPlans) {
-    sidechainUses.set(plan.sidechain.option.track.id, (sidechainUses.get(plan.sidechain.option.track.id) ?? 0) + 1);
+    for (const {option:{track}} of plan.sidechains)
+      sidechainUses.set(track.id, (sidechainUses.get(track.id) ?? 0) + 1);
   }
 
   for (const resolved of resolvedTracks) {
@@ -811,27 +1023,46 @@ function buildAudioMixPlanParts(options: FfmpegAudioMixPlanOptions): AudioMixPla
   }
 
   const sidechainIndexes = new Map<string, number>();
-  for (const { resolved, duck, sidechain } of duckingPlans) {
-    const sidechainIndex = sidechainIndexes.get(sidechain.option.track.id) ?? 0;
-    sidechainIndexes.set(sidechain.option.track.id, sidechainIndex + 1);
-    const sidechainLabel = `${sidechain.outputLabel}_sidechain_${sidechainIndex}`;
-    const paddedSidechainLabel = `${sidechainLabel}_padded`;
+  for (const { resolved, duck, sidechains } of duckingPlans) {
+    const labels = sidechains.map(sidechain => {
+      const id = sidechain.option.track.id;
+      const index = sidechainIndexes.get(id) ?? 0;
+      sidechainIndexes.set(id,index+1);
+      const label = `${sidechain.outputLabel}_sidechain_${index}`;
+      // Keep every detector input alive until the main track ends. Padding
+      // only after amix can lose the tail when the last voice reaches EOF.
+      const padded = `${label}_padded`;
+      chains.push(createFilterChain([label], ["apad"], padded));
+      return padded;
+    });
+    const sidechainLabel = labels.length === 1 ? labels[0]! : `${resolved.outputLabel}_detector`;
+    if (labels.length > 1) {
+      // Preserve the original detector level when only one speaker is active.
+      chains.push(createFilterChain(labels,[`amix=inputs=${labels.length}:duration=longest:normalize=0`],sidechainLabel));
+    }
     const duckedLabel = `${sanitizeLabelPart(resolved.option.track.id)}_ducked`;
-    chains.push(createFilterChain([sidechainLabel], ["apad"], paddedSidechainLabel));
+    // FFmpeg can stop sidechaincompress at main-input EOF while it still
+    // has buffered samples waiting for slower detector packets. Pad both
+    // inputs, then use an inaudible copy of the real track as the clock.
+    // This also respects short sources and tracks with no declared end.
+    const main = mixLabels.get(resolved.option.track.id) ?? resolved.outputLabel;
+    const clock = `${duckedLabel}_clock`;
+    const signal = `${duckedLabel}_signal`;
+    const padded = `${duckedLabel}_padded`;
+    const compressed = `${duckedLabel}_compressed`;
     chains.push(
-      createFilterChain(
-        [mixLabels.get(resolved.option.track.id) ?? resolved.outputLabel, paddedSidechainLabel],
-        [buildAudioDuckingFilter(duck, options.fps)],
-        duckedLabel
-      )
+      buildAudioSplitFilterChain(main, [clock, signal]),
+      createFilterChain([signal], ["apad"], padded),
+      createFilterChain([padded, sidechainLabel], [buildAudioDuckingFilter(duck, options.fps)], compressed),
+      createFilterChain([clock, compressed], ["amix=inputs=2:duration=first:weights='0 1':normalize=0"], duckedLabel)
     );
     mixLabels.set(resolved.option.track.id, duckedLabel);
     notes.push(`${resolved.option.track.id}: sidechain compression emitted against ${duck.against}`);
   }
 
   const finalTrackLabels = resolvedTracks.map((resolved) => mixLabels.get(resolved.option.track.id) ?? resolved.outputLabel);
-  const mixFilters = [`amix=inputs=${finalTrackLabels.length}:duration=longest:dropout_transition=0`];
-  if (options.normalizeLoudness !== false) {
+  const mixFilters = [`amix=inputs=${finalTrackLabels.length}:duration=longest:dropout_transition=0${options.mixMode === "sum" ? ":normalize=0" : ""}`];
+  if (options.normalizeLoudness !== false && (options.mixMode !== "sum" || options.normalizeLoudness !== undefined)) {
     mixFilters.push(buildLoudnessNormalizationFilter(options.normalizeLoudness));
   }
   chains.push(createFilterChain(finalTrackLabels, mixFilters, options.outputLabel ?? "audio_mix"));
@@ -905,18 +1136,63 @@ function resolveAudioTrackPlan(option: FfmpegAudioTrackPlanOptions, index: numbe
   return resolved;
 }
 
+/** Web Audio StereoPannerNode with an explicit two-channel input. */
+export function buildPanFilter(pan: number): string {
+  if (!Number.isFinite(pan) || pan < -1 || pan > 1)
+    throw new Error("track.pan must be a finite number between -1 and 1.");
+  if (pan === 0) return "anull";
+  const angle = Math.abs(pan) * Math.PI / 2;
+  const cross = Math.sin(angle).toFixed(12);
+  const own = Math.cos(angle).toFixed(12);
+  // Web Audio duplicates mono at unity. FFmpeg normally attenuates mono
+  // by 3 dB on stereo upmix, so use the same center coefficient explicitly.
+  const stereo = "pan=stereo|FL=FL+FC+0.707107*SL+0.707107*BL|FR=FR+FC+0.707107*SR+0.707107*BR,pan=stereo|";
+  return stereo + (pan < 0
+    ? `c0=c0+${cross}*c1|c1=${own}*c1`
+    : `c0=${own}*c0|c1=c1+${cross}*c0`);
+}
+
+/** Sample-accurate, channel-preserving local gain for mix and editor PCM extraction. */
+export function buildVolumeEnvelopeFilter(
+  keys: NonNullable<KavioAudioTrack["volumeEnvelope"]>, fps: number, durationFrames?: number
+): string {
+  assertPositiveFiniteNumber(fps,"fps");
+  if (durationFrames !== undefined) assertNonNegativeFrame(durationFrames,"durationFrames");
+  if (!Array.isArray(keys) || keys.length < 1 || keys.length > 64)
+    throw new Error("Expected 1 to 64 volumeEnvelope keys.");
+  const terms: string[] = [];
+  for (const [index,key] of keys.entries()) {
+    const previous = keys[index-1];
+    if (!key || !Number.isSafeInteger(key.frame) || key.frame < 0 || (previous && key.frame <= previous.frame) ||
+        (durationFrames !== undefined && key.frame > durationFrames) ||
+        !Number.isFinite(key.value) || key.value < 0 || key.value > 1 ||
+        Object.keys(key).some(k => k !== "frame" && k !== "value"))
+      throw new Error("Invalid volumeEnvelope key at index " + index);
+    if (!previous) terms.push(String(key.value));
+    else if (previous.value !== key.value) {
+      const delta = key.value - previous.value;
+      terms.push(`(${delta})*clip((t*${fps}-${previous.frame})/${key.frame-previous.frame},0,1)`);
+    }
+  }
+  // Explicit conversion avoids a mono aeval -> stereo PCM negotiation crash
+  // with FFmpeg 8.1.1 while preserving the original channel layout.
+  return `aeval=exprs='val(ch)*clip(${terms.join("+")},0,1)':c=same,aresample=osf=fltp`;
+}
+
 function buildAudioTrackFilterChain(
   resolved: ResolvedAudioTrackPlan,
   options: FfmpegAudioMixPlanOptions,
   outputLabel: string
 ): FfmpegFilterChain {
   const track = resolved.option.track;
-  const filters = ["asetpts=PTS-STARTPTS", "aresample=async=1"];
+  // Input seeking already rebases PTS. Keep the leading gap of a delayed
+  // soundtrack instead of moving its first sample to the start of the clip.
+  const filters = [options.mixMode === "sum" ? "aresample=48000:async=1:first_pts=0" : "aresample=async=1:first_pts=0"];
 
   if (resolved.loop !== undefined) {
     const sampleRate = 48_000;
     const loopSamples = Math.max(1, Math.round(framesToSeconds(resolved.loop.segmentFrames, options.fps) * sampleRate));
-    filters[1] = `aresample=${sampleRate}:async=1`;
+    filters[0] = `aresample=${sampleRate}:async=1:first_pts=0`;
     filters.push(
       `aloop=loop=-1:size=${loopSamples}`,
       `atrim=duration=${formatFfmpegTimestamp(framesToSeconds(resolved.loop.outputFrames, options.fps))}`
@@ -929,6 +1205,14 @@ function buildAudioTrackFilterChain(
       filters.push(`volume=${formatDecimal(track.volume)}`);
     }
   }
+
+  // Apply after looping and before timeline delay. The envelope follows
+  // elapsed track samples even when the source has wrapped or been trimmed.
+  if (track.volumeEnvelope !== undefined) {
+    filters.push(buildVolumeEnvelopeFilter(track.volumeEnvelope,options.fps,track.durationFrames));
+  }
+
+  if (track.pan !== undefined && track.pan !== 0) filters.push(buildPanFilter(track.pan));
 
   if (track.fadeInFrames !== undefined) {
     assertNonNegativeFrame(track.fadeInFrames, "track.fadeInFrames");
@@ -951,23 +1235,28 @@ function buildAudioTrackFilterChain(
     }
   }
 
-  if (track.startFrame > 0) {
+  if (options.mixMode === "sum") {
+    // All tracks have an explicit stereo clock before summing. Prevent
+    // FFmpeg from dropping the right channel when the first input is mono.
+    filters.push("aformat=sample_fmts=fltp:channel_layouts=stereo");
+    if (track.startFrame > 0) filters.push(`adelay=${Math.round(track.startFrame * 48000 / options.fps)}S:all=1`);
+  } else if (track.startFrame > 0) {
     filters.push(`adelay=${formatFfmpegTimestamp(framesToSeconds(track.startFrame, options.fps) * 1000)}:all=1`);
   }
 
   return createFilterChain([resolved.inputLabel], filters, outputLabel);
 }
 
-function findAudioTrackByRole(
+function findAudioTracksByRole(
   tracks: ResolvedAudioTrackPlan[],
   role: KavioAudioRole,
   excludingTrackId: string
-): ResolvedAudioTrackPlan {
-  const track = tracks.find((candidate) => candidate.option.track.id !== excludingTrackId && candidate.option.track.role === role);
-  if (track === undefined) {
+): ResolvedAudioTrackPlan[] {
+  const matching = tracks.filter((candidate) => candidate.option.track.id !== excludingTrackId && candidate.option.track.role === role);
+  if (!matching.length) {
     throw new Error(`Audio ducking requires a track with role "${role}".`);
   }
-  return track;
+  return matching;
 }
 
 function buildAudioSplitFilterChain(inputLabel: string, outputLabels: string[]): FfmpegFilterChain {
@@ -1031,6 +1320,11 @@ function buildOverlayEnableExpression(options: FfmpegOverlayCompositingOptions):
 
   const startFrame = options.startFrame ?? 0;
   assertNonNegativeFrame(startFrame, "startFrame");
+  if (options.frameWindow) {
+    if (options.durationFrames === undefined) return `gte(n,${startFrame})`;
+    assertPositiveFrame(options.durationFrames, "durationFrames");
+    return `between(n,${startFrame},${startFrame + options.durationFrames - 1})`;
+  }
   const startSeconds = formatFfmpegTimestamp(framesToSeconds(startFrame, options.fps));
 
   if (options.durationFrames === undefined) {
@@ -1051,7 +1345,7 @@ function formatOverlayCoordinate(value: string | number): string {
   if (value.length === 0) {
     throw new Error("Overlay coordinate expression must not be empty.");
   }
-  return escapeFilterValue(value);
+  return escapeFilterExpression(value);
 }
 
 function streamLabel(inputIndex: number, stream: "v" | "a"): string {

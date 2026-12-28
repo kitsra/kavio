@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-28",
+  "candidate": "1.0-rc.8",
+  "arch": "arm64",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "fingerprintFileSha256": "e516b8a5fda3690e72c518e91145b445b088e0692ec06b0a38d6a2fa0ac4b8f2",
+  "runs": [
+    {
+      "scope": "macOS private snapshot including picture audio controls before history limits and mask inversion",
+      "tests": 577,
+      "pass": 577,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "macOS private snapshot including the complete preset corpus and candidate eight before journal quotas",
+      "tests": 608,
+      "pass": 608,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "macOS focused journal, scene audio, trim, CLI, MCP and provider schemas with history limits",
+      "tests": 60,
+      "pass": 60,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "macOS current snapshot including history limits and short migration tests, excluding separately run preset corpus",
+      "tests": 585,
+      "pass": 585,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "Linux portable migration, playback, subtitle checks and full preset corpus",
+      "tests": 86,
+      "pass": 76,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 10
+    }
+  ],
+  "pythonTests": 16,
+  "coverage": {
+    "documents": 12,
+    "browserPresets": 20,
+    "browserFramesPerDirection": 3465,
+    "additionalPosterFrame": 29,
+    "previousSchemasChecked": 7
+  },
+  "changes": "Asset mask inversion passed through serialized migration and decoded swatch checks. The first seven candidates reject it on input and downgrade. Shape inversion remains supported.",
+  "packed": {
+    "scope": "Stable packages. CLI, MCP and Python preview and apply the same three-scene edit. OTIO comparisons use independent renders within each OS. Replay accepted at byte cap and restore rejected by a host-bound catalog. Host checks scripted.",
+    "archives": 9,
+    "consumers": [
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v25.2.1",
+        "python": "3.9.6",
+        "cliPassed": 9,
+        "pending": [
+          "05"
+        ],
+        "tools": 33,
+        "history": {
+          "generations": 1,
+          "bytes": 2278,
+          "maxGenerations": 256,
+          "maxHistoryBytes": 134217728
+        },
+        "mix": {
+          "revision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+          "frames": 90,
+          "sampleRate": 48000,
+          "samplesPerChannel": 144384,
+          "identicalPCM": true,
+          "stereoRms": {
+            "1": [
+              0.00886143740569161,
+              0
+            ],
+            "15": [
+              0.08528115508140141,
+              0
+            ],
+            "28": [
+              0.008877418276903179,
+              0
+            ],
+            "32": [
+              0,
+              0
+            ],
+            "45": [
+              0,
+              0.07098729648174282
+            ],
+            "57": [
+              0,
+              0
+            ],
+            "75": [
+              0,
+              0.1331035867123829
+            ]
+          }
+        }
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "node": "v24.15.0",
+        "python": "3.12.3",
+        "cliPassed": 9,
+        "pending": [
+          "05"
+        ],
+        "tools": 33,
+        "history": {
+          "generations": 1,
+          "bytes": 2278,
+          "maxGenerations": 256,
+          "maxHistoryBytes": 134217728
+        },
+        "mix": {
+          "revision": "d6108569f1902c6292ccf38f1c52b68020d8988c9eb00d9b97d6e914672f570a",
+          "frames": 90,
+          "sampleRate": 48000,
+          "samplesPerChannel": 144384,
+          "identicalPCM": true,
+          "stereoRms": {
+            "1": [
+              0.00886143740569161,
+              0
+            ],
+            "15": [
+              0.08613008767313865,
+              0
+            ],
+            "28": [
+              0.008960425516863936,
+              0
+            ],
+            "32": [
+              0,
+              0
+            ],
+            "45": [
+              0,
+              0.07098734016168692
+            ],
+            "57": [
+              0,
+              0
+            ],
+            "75": [
+              0,
+              0.1331035708686049
+            ]
+          }
+        }
+      }
+    ],
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    },
+    "hosts": [
+      "codex-cli 0.174.0",
+      "2.1.295 (Claude Code)"
+    ],
+    "inference": "none"
+  },
+  "limitations": [
+    "Test counts overlap",
+    "Per-journal logical storage only",
+    "Linux native CPU unavailable",
+    "No third-party review or release",
+    "Human listening review pending on task 05"
+  ]
+}

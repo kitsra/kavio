@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "workload": "Two parallel 320x180 synthetic 24 fps MP4 jobs. Both outputs verified frame by frame and tone by tone.",
+  "assumptions": "Illustrative rates per worker second, retained GiB-hour and GiB read. No currency, egress or CPU utilization measurement.",
+  "policy": {
+    "microsPerSecond": 10,
+    "microsPerGiBHour": 100,
+    "microsPerGiBRead": 200
+  },
+  "capacity": {
+    "empty": {
+      "incrementalReclaim": true,
+      "databaseBytes": 28672,
+      "reusableBytes": 0,
+      "databaseLimitBytes": 1342177280,
+      "jobs": 0,
+      "reservedBytes": 0,
+      "retainedBytes": 0,
+      "maxRetainedBytes": 1073741824,
+      "maxJobs": 256,
+      "active": 0
+    },
+    "submitted": {
+      "incrementalReclaim": true,
+      "databaseBytes": 77824,
+      "reusableBytes": 0,
+      "databaseLimitBytes": 1342177280,
+      "jobs": 2,
+      "reservedBytes": 67108864,
+      "retainedBytes": 47413,
+      "maxRetainedBytes": 1073741824,
+      "maxJobs": 256,
+      "active": 0
+    },
+    "running": {
+      "incrementalReclaim": true,
+      "databaseBytes": 98304,
+      "reusableBytes": 20480,
+      "databaseLimitBytes": 1342177280,
+      "jobs": 2,
+      "reservedBytes": 67108864,
+      "retainedBytes": 47413,
+      "maxRetainedBytes": 1073741824,
+      "maxJobs": 256,
+      "active": 2
+    },
+    "completed": {
+      "incrementalReclaim": true,
+      "databaseBytes": 106496,
+      "reusableBytes": 20480,
+      "databaseLimitBytes": 1342177280,
+      "jobs": 2,
+      "reservedBytes": 52215,
+      "retainedBytes": 52215,
+      "maxRetainedBytes": 1073741824,
+      "maxJobs": 256,
+      "active": 0
+    },
+    "purged": {
+      "incrementalReclaim": true,
+      "databaseBytes": 106496,
+      "reusableBytes": 77824,
+      "databaseLimitBytes": 1342177280,
+      "jobs": 0,
+      "reservedBytes": 0,
+      "retainedBytes": 0,
+      "maxRetainedBytes": 1073741824,
+      "maxJobs": 256,
+      "active": 0
+    },
+    "reclaimed": {
+      "incrementalReclaim": true,
+      "databaseBytes": 28672,
+      "reusableBytes": 0,
+      "databaseLimitBytes": 1342177280,
+      "jobs": 0,
+      "reservedBytes": 0,
+      "retainedBytes": 0,
+      "maxRetainedBytes": 1073741824,
+      "maxJobs": 256,
+      "active": 0
+    },
+    "reopened": {
+      "incrementalReclaim": true,
+      "databaseBytes": 28672,
+      "reusableBytes": 0,
+      "databaseLimitBytes": 1342177280,
+      "jobs": 0,
+      "reservedBytes": 0,
+      "retainedBytes": 0,
+      "maxRetainedBytes": 1073741824,
+      "maxJobs": 256,
+      "active": 0
+    }
+  },
+  "usage": [
+    {
+      "frames": 21,
+      "workerMs": 948,
+      "outputBytes": 26078,
+      "partial": false,
+      "inputBytes": 23679,
+      "retainedByteMs": 26693608,
+      "outputReads": 1,
+      "outputReadBytes": 26078,
+      "microsPerGiBHour": 100,
+      "microsPerGiBRead": 200,
+      "costMicros": {
+        "worker": 10,
+        "storage": 1,
+        "outputReads": 1
+      },
+      "estimatedMicros": 12
+    },
+    {
+      "frames": 21,
+      "workerMs": 992,
+      "outputBytes": 26137,
+      "partial": false,
+      "inputBytes": 23734,
+      "retainedByteMs": 30021298,
+      "outputReads": 1,
+      "outputReadBytes": 26137,
+      "microsPerGiBHour": 100,
+      "microsPerGiBRead": 200,
+      "costMicros": {
+        "worker": 10,
+        "storage": 1,
+        "outputReads": 1
+      },
+      "estimatedMicros": 12
+    }
+  ]
+}

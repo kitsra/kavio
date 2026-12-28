@@ -1,11 +1,17 @@
 import {
+  parsePaintColor, renderTextMotionFragmentText, defaultTextMotionSplit, splitTextMotionFragments, textMotionFragmentPaint, textMotionFragmentProgress, textMotionDelayFrame, textMotionOrderIndex,
+  resolveProceduralMask, type ProceduralMaskPlan,
+  captionWordGaps, wrapCaptionText,
+  evaluateAudioFrame,
+  videoSourceFrame,
+  evaluateSubjectCropFocus,
   compileTransitionOverlapWindows,
-  evaluateEasing,
+  textMotionSweep,
   evaluateLayer,
   evaluateTransitionSeries,
   getCanvasDimensions,
   isLayerActive,
-  resolvePoint
+  resolveDocumentProps
 } from "@kitsra/kavio-core";
 import type { CanvasDimensions, EvaluatedCaptionState, EvaluatedLayer, EvaluatedTransitionOverlap, Size } from "@kitsra/kavio-core";
 import type {
@@ -20,6 +26,7 @@ import type {
   KavioLayerMask,
   KavioTextLayer,
   KavioTextMotion,
+  KavioShapeGradient,
   KavioTextStyle,
   KavioVideoCrop
 } from "@kitsra/kavio-schema";
@@ -72,13 +79,18 @@ export interface RenderedLayer {
 
 export type BrowserPreviewExportSelection = string | number | null | undefined;
 
+export type BrowserPlaybackEvent = "play" | "pause" | "ended" | "loop" | "seeked";
 export interface BrowserPreviewControllerOptions {
+  onPlaybackEvent?: (event: BrowserPlaybackEvent, state: Readonly<BrowserPreviewState>) => void;
   document?: Document;
   root?: HTMLElement;
   controlsRoot?: HTMLElement;
   runtime?: BrowserRendererRuntime;
   loop?: boolean;
   frameStep?: number;
+  onAudioError?: (trackId: string, message: string) => void;
+  /** Preview-only video URLs indexed by asset ID. */
+  videoProxies?: Readonly<Record<string, string>>;
 }
 
 export interface BrowserPreviewLoadOptions {
@@ -86,6 +98,10 @@ export interface BrowserPreviewLoadOptions {
 }
 
 export interface BrowserPreviewState {
+  loop: boolean;
+  playbackRate: number;
+  volume: number;
+  muted: boolean;
   frame: number;
   playing: boolean;
   safeZonesVisible: boolean;
@@ -103,10 +119,19 @@ export interface BrowserPreviewController {
   loadComposition(composition: KavioDocument, options?: BrowserPreviewLoadOptions): Promise<LoadedComposition>;
   renderFrame(frame?: number): Promise<RenderedFrame>;
   setFrame(frame: number): Promise<RenderedFrame>;
+  seekAndWait(frame: number, timeoutMs?: number): Promise<RenderedFrame>;
   step(delta?: number): Promise<RenderedFrame>;
   play(): void;
   pause(): void;
   togglePlayback(force?: boolean): void;
+  setLoop(loop: boolean): void;
+  setPlaybackRate(rate: number): void;
+  setMuted(muted: boolean): void;
+  setVolume(volume: number): void;
+  requestFullscreen(): Promise<void>;
+  subscribe(listener: (state: Readonly<BrowserPreviewState>) => void): () => void;
+  setVideoProxies(proxies: Readonly<Record<string, string>>): Promise<LoadedComposition>;
+  updateProps(values: Record<string, unknown>): Promise<LoadedComposition>;
   setSafeZonesVisible(visible: boolean): void;
   setPreviewExport(selection: BrowserPreviewExportSelection): Promise<LoadedComposition>;
   destroy(): void;
@@ -137,13 +162,8 @@ interface TransitionRenderState {
 
 interface BrowserRenderState {
   readonly staticLayers: Map<string, RenderedLayer>;
+  readonly videos: Map<string, HTMLVideoElement>;
   readonly transitionLayerIds: Set<string>;
-}
-
-interface TextMotionFragment {
-  text: string;
-  animatable: boolean;
-  breakAfter?: boolean;
 }
 
 declare global {
@@ -198,6 +218,8 @@ export function installBrowserRendererRuntime(options: BrowserRendererOptions = 
           controlsRoot: controllerOptions?.controlsRoot,
           loop: controllerOptions?.loop,
           frameStep: controllerOptions?.frameStep,
+          videoProxies: controllerOptions?.videoProxies,
+          onAudioError: controllerOptions?.onAudioError,
           runtime
         })
       )
@@ -259,13 +281,119 @@ export function createBrowserPreviewController(options: BrowserPreviewController
   const runtime =
     options.runtime ??
     installBrowserRendererRuntime(withDefinedOptions<BrowserRendererOptions>({ document: options.document, root: options.root }));
-  const loop = options.loop ?? true;
+  const listeners = new Set<(state: Readonly<BrowserPreviewState>) => void>();
+  let videoProxies = { ...options.videoProxies };
+  function withProxies(doc: KavioDocument): KavioDocument {
+    if (!Object.keys(videoProxies).length) return doc;
+    const copy = cloneComposition(doc);
+    for (const [id, url] of Object.entries(videoProxies)) {
+      const asset = copy.assets[id];
+      if (asset?.type === "video" && url.trim()) asset.src = url;
+    }
+    return copy;
+  }
+  let template: KavioDocument | undefined;
+  let stepping = false;
+  let destroyed = false;
+  let seekGeneration = 0;
+  let cancelSeek: (() => void) | undefined;
+  function supersedeSeek() {
+    seekGeneration++;
+    cancelSeek?.();
+    cancelSeek = undefined;
+  }
+  function emit(event: BrowserPlaybackEvent) {
+    if (!destroyed) options.onPlaybackEvent?.(event,Object.freeze({...state}));
+  }
+  const audio = new Map<string, HTMLAudioElement>();
+  let audioContext: AudioContext | undefined;
+  const routes = new Map<string, {source: MediaElementAudioSourceNode; panner: StereoPannerNode}>();
+  const failed = new Set<string>();
+  const reportAudio = (id: string, message: string) => {
+    if (failed.has(id)) return;
+    failed.add(id);
+    options.onAudioError?.(id, message);
+  };
+  function releaseAudio(id: string) {
+    const media = audio.get(id);
+    if (!media) return;
+    audio.delete(id);
+    const route = routes.get(id);
+    route?.source.disconnect();
+    route?.panner.disconnect();
+    routes.delete(id);
+    media.onerror = null;
+    media.pause();
+    media.removeAttribute("src");
+    media.load();
+  }
+  function clearAudio() {
+    for (const id of audio.keys()) releaseAudio(id);
+    failed.clear();
+  }
+  function syncAudio(seek = false) {
+    if (!previewComposition) return;
+    const samples = evaluateAudioFrame(previewComposition, state.frame);
+    const active = new Set(samples.map(sample => sample.id));
+    for (const id of audio.keys()) if (!active.has(id)) releaseAudio(id);
+    for (const sample of samples) {
+      const { id } = sample;
+      let media = audio.get(id);
+      if (!media && (!state.playing || failed.has(id))) continue;
+      const fresh = !media;
+      if (!media) {
+        media = getPreviewRoot(options).ownerDocument.createElement("audio");
+        audio.set(id, media);
+        media.onerror = () => reportAudio(id, "Could not decode this audio asset.");
+        media.src = sample.src;
+      }
+      const node = media;
+      try {
+        if (fresh && sample.pan) {
+          const context = audioContext ??= new AudioContext();
+          const panner = context.createStereoPanner();
+          panner.channelCountMode = "explicit";
+          panner.channelCount = 2;
+          panner.pan.value = sample.pan;
+          const source = context.createMediaElementSource(node);
+          routes.set(id, {source, panner});
+          source.connect(panner).connect(context.destination);
+          if (context.state === "suspended") void context.resume().catch(() => {
+            if (audio.get(id) === node) reportAudio(id, "Could not start stereo playback.");
+          });
+        }
+        node.muted = state.muted;
+        node.loop = sample.loop;
+        node.volume = Math.min(1, sample.volume * state.volume);
+        // The picture advances frameStep frames on each clock tick.
+        node.playbackRate = state.playbackRate * frameStep;
+        let time = sample.sourceFrame / state.fps;
+        if (sample.loop && Number.isFinite(node.duration) && node.duration > 0) time %= node.duration;
+        if (fresh || seek || Math.abs(node.currentTime-time) > Math.max(0.08, 2/state.fps))
+          node.currentTime = time;
+        if (state.playing && node.paused && !node.ended && !failed.has(id)) {
+          void node.play().catch((error: unknown) => {
+            if (audio.get(id) === node && state.playing && (error as Error)?.name !== "AbortError")
+              reportAudio(id, error instanceof Error ? error.message : "Audio playback was blocked.");
+          });
+        }
+      } catch (error) {
+        releaseAudio(id);
+        reportAudio(id, error instanceof Error ? error.message : "Unsupported audio playback settings.");
+      }
+    }
+  }
   const frameStep = Math.max(1, Math.trunc(options.frameStep ?? 1));
+  if (!Number.isSafeInteger(frameStep)) throw new RangeError("Frame step must be finite and safe.");
   let sourceComposition: KavioDocument | undefined;
   let previewComposition: KavioDocument | undefined;
-  let playTimer: ReturnType<typeof setInterval> | undefined;
+  let cancelPlayback: (() => void) | undefined;
 
   const state: BrowserPreviewState = {
+    loop: options.loop ?? true,
+    playbackRate: 1,
+    volume: 1,
+    muted: false,
     frame: 0,
     playing: false,
     safeZonesVisible: false,
@@ -285,6 +413,11 @@ export function createBrowserPreviewController(options: BrowserPreviewController
         void setFrame(frame);
       },
       onPlayToggle: () => togglePlayback(),
+      onMute: () => { state.muted = !state.muted; syncMute(); syncAudio(); updateControls(); },
+      onLoop: () => setLoop(!state.loop),
+      onVolume: setVolume,
+      onSpeed: rate => { state.playbackRate = rate; syncAudio(true); if (state.playing) schedule(); updateControls(); },
+      onFullscreen: () => { void getPreviewRoot(options).requestFullscreen?.().catch(() => {}); },
       onSafeZoneToggle: (visible) => setSafeZonesVisible(visible),
       onExportChange: (selection) => {
         void setPreviewExport(selection);
@@ -296,10 +429,13 @@ export function createBrowserPreviewController(options: BrowserPreviewController
     composition: KavioDocument,
     loadOptions: BrowserPreviewLoadOptions = {}
   ): Promise<LoadedComposition> {
+    supersedeSeek();
     pause();
+    template = cloneComposition(composition);
     sourceComposition = cloneComposition(composition);
     const preview = createExportPreviewComposition(sourceComposition, loadOptions.export ?? 0);
-    previewComposition = preview.composition;
+    clearAudio();
+    previewComposition = withProxies(preview.composition);
     state.exportIndex = preview.exportIndex;
     state.exportName = preview.exportPreset?.name ?? null;
     const loaded = await runtime.loadComposition(previewComposition);
@@ -315,23 +451,31 @@ export function createBrowserPreviewController(options: BrowserPreviewController
     const nextFrame = clampFrame(frame, state.durationFrames);
     const rendered = await runtime.renderFrame(nextFrame);
     state.frame = rendered.frame;
+    syncMute();
+    syncAudio();
     applyPreviewSafeZones(getPreviewRoot(options), state.safeZonesVisible, rendered);
     updateControls();
     return rendered;
   }
 
   async function setFrame(frame: number): Promise<RenderedFrame> {
-    return renderFrame(frame);
+    supersedeSeek();
+    const rendered = await renderFrame(frame);
+    syncAudio(true);
+    if (state.playing) schedule();
+    return rendered;
   }
 
   async function step(delta = frameStep): Promise<RenderedFrame> {
-    const next = nextPreviewFrame(state.frame, delta, state.durationFrames, loop);
+    const next = nextPreviewFrame(state.frame, delta, state.durationFrames, state.loop);
     if (next === null) {
       pause();
-      return renderFrame(state.frame);
+      return setFrame(state.frame);
     }
 
-    return renderFrame(next);
+    // Rebase playback and all live audio at the requested frame. Otherwise
+    // the next animation callback returns to the pre-step clock.
+    return setFrame(next);
   }
 
   function play(): void {
@@ -340,21 +484,77 @@ export function createBrowserPreviewController(options: BrowserPreviewController
       return;
     }
 
+    supersedeSeek();
     state.playing = true;
+    failed.clear();
+    syncAudio(true);
     updateControls();
-    const delay = Math.max(1, Math.round(1000 / Math.max(1, state.fps)));
-    playTimer = setInterval(() => {
-      void step(frameStep).catch(() => pause());
-    }, delay);
+    schedule();
+    emit("play");
+  }
+
+  function setVolume(volume:number) {
+    if (!Number.isFinite(volume) || volume < 0 || volume > 1) throw new RangeError("Volume must be between 0 and 1.");
+    state.volume = volume;
+    syncMute();
+    syncAudio();
+    updateControls();
+  }
+
+  function setLoop(loop:boolean) {
+    if (state.loop !== loop && state.playing) schedule();
+    state.loop = loop;
+    updateControls();
+  }
+
+  function schedule(): void {
+    cancelPlayback?.();
+    const delay = 1000 / (state.fps * state.playbackRate);
+    const origin = performance.now(), initial = state.frame;
+    let iteration = 0;
+    const advance = (now: number) => {
+      if (stepping || !state.playing) return;
+      const ticks = Math.max(0,Math.floor((now - origin) / delay));
+      const target = initial + ticks * frameStep;
+      const next = state.loop ? target % state.durationFrames : Math.min(target, state.durationFrames - 1);
+      const ended = !state.loop && target >= state.durationFrames;
+      const cycle = Math.floor(target / state.durationFrames);
+      const wrapped = state.loop && cycle !== iteration;
+      iteration = cycle;
+      const notify = () => {
+        if (ended) emit("ended");
+        else if (wrapped && state.playing) emit("loop");
+      };
+      if (ended) pause();
+      if (next === state.frame) { notify(); return; }
+      stepping = true;
+      void renderFrame(next).then(notify).catch(() => pause()).finally(() => { stepping = false; });
+    };
+    const host = getPreviewRoot(options).ownerDocument.defaultView;
+    if (host?.requestAnimationFrame) {
+      // Sample at presentation time. Using setInterval at 16 ms for a 60 Hz
+      // display periodically skips a picture even when the renderer is idle.
+      let handle: number;
+      const tick = (time: number) => {
+        handle = host.requestAnimationFrame(tick);
+        advance(time);
+      };
+      handle = host.requestAnimationFrame(tick);
+      cancelPlayback = () => host.cancelAnimationFrame(handle);
+    } else {
+      const timer = setInterval(() => advance(performance.now()), Math.max(1,delay));
+      cancelPlayback = () => clearInterval(timer);
+    }
   }
 
   function pause(): void {
-    if (playTimer !== undefined) {
-      clearInterval(playTimer);
-      playTimer = undefined;
-    }
+    cancelPlayback?.();
+    cancelPlayback = undefined;
+    const wasPlaying = state.playing;
     state.playing = false;
+    for (const node of audio.values()) node.pause();
     updateControls();
+    if (wasPlaying) emit("pause");
   }
 
   function togglePlayback(force?: boolean): void {
@@ -381,9 +581,11 @@ export function createBrowserPreviewController(options: BrowserPreviewController
 
   async function setPreviewExport(selection: BrowserPreviewExportSelection): Promise<LoadedComposition> {
     assertPreviewLoaded(sourceComposition);
+    supersedeSeek();
     pause();
     const preview = createExportPreviewComposition(sourceComposition, selection);
-    previewComposition = preview.composition;
+    clearAudio();
+    previewComposition = withProxies(preview.composition);
     state.exportIndex = preview.exportIndex;
     state.exportName = preview.exportPreset?.name ?? null;
     const loaded = await runtime.loadComposition(previewComposition);
@@ -394,8 +596,32 @@ export function createBrowserPreviewController(options: BrowserPreviewController
     return loaded;
   }
 
+  function syncMute(): void {
+    for (const media of getPreviewRoot(options).querySelectorAll<HTMLVideoElement>("[data-kavio-media-type='video']")) {
+      media.volume = state.volume;
+      media.muted = state.muted || media.dataset.kavioOriginalMuted === "true";
+    }
+  }
+
+  async function updateProps(values: Record<string, unknown>): Promise<LoadedComposition> {
+    assertPreviewLoaded(template);
+    const resolved = resolveDocumentProps(template, values);
+    if (!resolved.ok) throw new Error(resolved.errors.map(error => error.message).join(", "));
+    const resume = state.playing;
+    sourceComposition = resolved.value;
+    const loaded = await setPreviewExport(state.exportIndex);
+    if (resume) play();
+    return loaded;
+  }
+
   function destroy(): void {
+    destroyed = true;
+    supersedeSeek();
+    listeners.clear();
     pause();
+    clearAudio();
+    void audioContext?.close();
+    audioContext = undefined;
     applyPreviewSafeZones(getPreviewRoot(options), false, {
       frame: state.frame,
       width: state.width,
@@ -414,6 +640,10 @@ export function createBrowserPreviewController(options: BrowserPreviewController
 
   function updateControls(): void {
     controls?.update(state, sourceComposition?.exports ?? []);
+    if (listeners.size) {
+      const snapshot = Object.freeze({ ...state });
+      for (const listener of listeners) listener(snapshot);
+    }
   }
 
   return {
@@ -422,13 +652,156 @@ export function createBrowserPreviewController(options: BrowserPreviewController
     loadComposition,
     renderFrame,
     setFrame,
+    async seekAndWait(frame, timeoutMs = 5000) {
+      if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) throw new RangeError("Choose a positive seek timeout.");
+      pause();
+      const pending = setFrame(frame);
+      const generation = seekGeneration;
+      const rendered = await pending;
+      const unavailable = () => new Error("The requested video frame is no longer available.");
+      if (generation !== seekGeneration || destroyed) throw unavailable();
+      const cancels = new Set<() => void>();
+      const cancel = () => { for (const stop of cancels) stop(); };
+      cancelSeek = cancel;
+      const videos = getPreviewRoot(options).querySelectorAll<HTMLVideoElement>("[data-kavio-media-type='video']");
+      try {
+        await Promise.all(Array.from(videos, video => new Promise<void>((ok, fail) => {
+          const stop = () => finish(unavailable());
+          cancels.add(stop);
+          const requested = video.currentTime;
+          const timer = setTimeout(() => finish(new Error("Timed out waiting for preview video.")), timeoutMs);
+          function finish(error?: Error) {
+            cancels.delete(stop);
+            clearTimeout(timer);
+            for (const name of ["loadeddata","seeked","error"]) video.removeEventListener(name, check);
+            if (error) fail(error); else ok();
+          }
+          function check() {
+            if (video.error) return finish(new Error("Preview video could not be decoded."));
+            if (video.seeking || video.readyState < 2) return;
+            if (state.frame !== rendered.frame || state.playing || Math.abs(video.currentTime-requested) > 0.5/state.fps)
+              return finish(new Error("The requested video frame is no longer available."));
+            finish();
+          }
+          for (const name of ["loadeddata","seeked","error"]) video.addEventListener(name, check);
+          check();
+        })));
+        if (generation !== seekGeneration || destroyed) throw unavailable();
+        emit("seeked");
+        return rendered;
+      } finally {
+        if (cancelSeek === cancel) cancelSeek = undefined;
+        cancel();
+      }
+    },
     step,
     play,
     pause,
     togglePlayback,
+    updateProps,
+    async setVideoProxies(proxies) {
+      assertPreviewLoaded(sourceComposition);
+      const resume = state.playing;
+      videoProxies = { ...proxies };
+      const loaded = await setPreviewExport(state.exportIndex);
+      if (resume) play();
+      return loaded;
+    },
+    setLoop,
+    setVolume,
+    setPlaybackRate(rate) {
+      if (!Number.isFinite(rate) || rate <= 0 || rate > 16) throw new RangeError("Playback rate must be in (0, 16].");
+      state.playbackRate = rate;
+      syncAudio(true);
+      if (state.playing) schedule();
+      updateControls();
+    },
+    setMuted(muted) { state.muted = muted; syncMute(); syncAudio(); updateControls(); },
+    async requestFullscreen() { await getPreviewRoot(options).requestFullscreen(); },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => { listeners.delete(listener); };
+    },
     setSafeZonesVisible,
     setPreviewExport,
     destroy
+  };
+}
+
+export type VideoProxyLadder = Readonly<Record<string, readonly { width: number; src: string }[]>>;
+
+/** Select the smallest supplied picture that covers the displayed video width.
+ * Omitted IDs retain their original source, including above the largest proxy. */
+export function selectPreviewProxies(ladder: VideoProxyLadder, cssWidth: number, pixelRatio = 1): Record<string, string> {
+  const width = Math.ceil(cssWidth * pixelRatio);
+  if (!Number.isFinite(width) || cssWidth <= 0 || pixelRatio <= 0) throw new RangeError("Choose a positive preview width and pixel ratio.");
+  const selected: Record<string, string> = Object.create(null);
+  for (const [id, variants] of Object.entries(ladder)) {
+    let best = Infinity;
+    const seen = new Set<number>();
+    for (const variant of variants) {
+      if (!Number.isSafeInteger(variant.width) || variant.width <= 0 || !variant.src.trim() || seen.has(variant.width)) {
+        throw new RangeError("Each preview proxy needs a URL and a unique positive integer width per asset.");
+      }
+      seen.add(variant.width);
+      if (variant.width >= width && variant.width < best) {
+        best = variant.width;
+        selected[id] = variant.src;
+      }
+    }
+  }
+  return selected;
+}
+
+/** Attach after loading a composition. The caller owns cleanup and supplies the
+ * visible viewport, which may be narrower than the unscaled composition root. */
+export function observePreviewResolution(
+  controller: Pick<BrowserPreviewController, "setVideoProxies">,
+  viewport: HTMLElement,
+  ladder: VideoProxyLadder,
+  onError: (error: unknown) => void
+): () => void {
+  selectPreviewProxies(ladder, 1);
+  const host = viewport.ownerDocument.defaultView;
+  if (!host?.ResizeObserver) throw new Error("Adaptive preview requires ResizeObserver.");
+  let disposed = false, loading = false;
+  let applied: string | undefined;
+  let pending: Record<string, string> | undefined;
+  async function drain() {
+    if (loading) return;
+    loading = true;
+    try {
+      while (pending && !disposed) {
+        const proxies = pending;
+        pending = undefined;
+        const key = JSON.stringify(proxies);
+        if (key === applied) continue;
+        try {
+          await controller.setVideoProxies(proxies);
+          applied = key;
+        } catch (error) {
+          applied = undefined;
+          if (!disposed) onError(error);
+        }
+      }
+    } finally { loading = false; }
+  }
+  function resize() {
+    if (disposed) return;
+    const width = viewport.getBoundingClientRect().width;
+    if (width <= 0) { pending = undefined; return; }
+    pending = selectPreviewProxies(ladder, width, host?.devicePixelRatio ?? 1);
+    void drain();
+  }
+  const observer = new host.ResizeObserver(resize);
+  observer.observe(viewport);
+  host.addEventListener("resize", resize);
+  resize();
+  return () => {
+    disposed = true;
+    pending = undefined;
+    observer.disconnect();
+    host.removeEventListener("resize", resize);
   };
 }
 
@@ -527,16 +900,20 @@ function renderCompositionFrame(
 ): Promise<RenderedFrame> {
   const dimensions = getCanvasDimensions(composition.composition);
   const root = getRenderRoot(options);
-  const stage = createStage(root, dimensions, composition.exports[0]?.background);
-  const transitionStates = activeTransitionRenderStates(composition, frame, dimensions);
-  const transitionedOutLayers = completedTransitionOutgoingLayers(composition, frame);
   const renderableLayers =
     options.renderVideoLayers === false ? composition.layers.filter((layer) => layer.type !== "video") : composition.layers;
+  // When FFmpeg supplies the video, it also owns the background. Painting
+  // the export color on this overlay would hide the entire base video.
+  const overlay = renderableLayers.length !== composition.layers.length;
+  const stage = createStage(root, dimensions, overlay ? "transparent" : composition.exports[0]?.background);
+  const transitionStates = activeTransitionRenderStates(composition, frame, dimensions);
+  const transitionedOutLayers = completedTransitionOutgoingLayers(composition, frame);
   const layerPromises = renderableLayers.flatMap((layer, index) => {
     const transitionState = transitionStates.get(layer.id);
     if (transitionState !== undefined) {
       return [
         renderLayer(stage.ownerDocument, composition, layer, index, frame, dimensions, {
+          videos: state.videos,
           evaluation: transitionState.evaluation,
           transition: transitionState
         })
@@ -549,13 +926,21 @@ function renderCompositionFrame(
 
     return isStaticLayer(layer, state.transitionLayerIds)
       ? [renderStaticLayer(stage.ownerDocument, composition, layer, index, frame, dimensions, state)]
-      : [renderLayer(stage.ownerDocument, composition, layer, index, frame, dimensions)];
+      : [renderLayer(stage.ownerDocument, composition, layer, index, frame, dimensions, { videos: state.videos })];
   });
 
   return Promise.all(layerPromises).then(async (layers) => {
+    if (state.videos.size) {
+      const shown = new Set(layers.map(l => l.id));
+      for (const id of state.videos.keys()) if (!shown.has(id)) state.videos.delete(id);
+    }
     stage.replaceChildren(...layers.map((layer) => layer.element));
     root.replaceChildren(stage);
     await waitForDocumentFonts(stage.ownerDocument);
+    for (const layer of layers) {
+      const paint = fragmentGradients.get(layer.element);
+      if (paint) positionFragmentGradient(layer.element, paint);
+    }
 
     return {
       frame,
@@ -573,7 +958,7 @@ function createBrowserRenderState(composition?: KavioDocument): BrowserRenderSta
     transitionLayerIds.add(window.nextLayerId);
   }
 
-  return { staticLayers: new Map(), transitionLayerIds };
+  return { staticLayers: new Map(), videos: new Map(), transitionLayerIds };
 }
 
 async function renderStaticLayer(
@@ -616,7 +1001,7 @@ async function renderLayer(
   index: number,
   frame: number,
   dimensions: CanvasDimensions,
-  options: { evaluation?: EvaluatedLayer; transition?: TransitionRenderState } = {}
+  options: { evaluation?: EvaluatedLayer; transition?: TransitionRenderState; videos?: Map<string, HTMLVideoElement> } = {}
 ): Promise<RenderedLayer> {
   const evaluation = options.evaluation ?? evaluateLayer(layer, frame, dimensions);
   const element = document.createElement("div");
@@ -634,13 +1019,14 @@ async function renderLayer(
   element.style.left = `${evaluation.position.x}px`;
   element.style.top = `${evaluation.position.y}px`;
   element.style.opacity = String(evaluation.opacity);
+  if (layer.blendMode) element.style.mixBlendMode = layer.blendMode;
   element.style.zIndex = String(layer.z ?? index);
 
   applyEvaluatedSize(element, evaluation);
-  const content = await applyLayerContent(document, element, composition, layer, evaluation, dimensions);
+  const content = await applyLayerContent(document, element, composition, layer, evaluation, options.videos);
   const renderedSize = resolveRenderedSize(evaluation, content.intrinsicSize);
   applyRenderedSize(element, evaluation, renderedSize);
-  applyLayerTransform(element, layer, evaluation, dimensions);
+  applyLayerTransform(element, evaluation);
   applyLayerReveal(element, evaluation);
   applyLayerFilter(element, evaluation);
   applyLayerWash(document, element, evaluation);
@@ -717,6 +1103,28 @@ function applyLayerReveal(element: HTMLElement, evaluation: EvaluatedLayer): voi
   }
 }
 
+let tintId = 0;
+function tintFilter(element: HTMLElement, color: string): string {
+  const rgba = parsePaintColor(color);
+  if (!rgba) throw new Error("Layer tint requires hex, rgb(), rgba() or transparent.");
+  const amount = rgba[3]! / 255;
+  const [r,g,b] = rgba.slice(0,3).map(channel => 1-amount + amount*channel/255);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = element.ownerDocument.createElementNS(ns,"svg");
+  const filter = element.ownerDocument.createElementNS(ns,"filter");
+  const matrix = element.ownerDocument.createElementNS(ns,"feColorMatrix");
+  svg.setAttribute("width","0");
+  svg.setAttribute("height","0");
+  svg.style.position = "absolute";
+  filter.id = "kavio-tint-" + (++tintId);
+  filter.setAttribute("color-interpolation-filters","sRGB");
+  matrix.setAttribute("values",[r,0,0,0,0, 0,g,0,0,0, 0,0,b,0,0, 0,0,0,1,0].join(" "));
+  filter.append(matrix);
+  svg.append(filter);
+  element.append(svg);
+  return "url(#"+filter.id+")";
+}
+
 function applyLayerFilter(element: HTMLElement, evaluation: EvaluatedLayer): void {
   const filters: string[] = [];
   if (evaluation.filter?.blur !== undefined && evaluation.filter.blur > 0) {
@@ -726,6 +1134,11 @@ function applyLayerFilter(element: HTMLElement, evaluation: EvaluatedLayer): voi
     filters.push(`grayscale(${formatUnit(evaluation.filter.grayscale)})`);
   }
 
+  for (const effect of evaluation.effects ?? []) {
+    if (effect.type === "blur") filters.push("blur(" + effect.radius + "px)");
+    else if (effect.type === "tint") filters.push(tintFilter(element,effect.color));
+    else filters.push(effect.type + "(" + effect.value + ")");
+  }
   if (filters.length > 0) {
     element.style.filter = filters.join(" ");
   }
@@ -776,18 +1189,20 @@ function applyLayerMask(
       applyCssMaskImage(element, shapeMaskImage(source.shape, mask.invert === true));
       break;
     case "asset": {
-      if (mask.invert === true) {
-        throw new Error("Inverted asset masks are not supported by the stable browser renderer.");
-      }
       const asset = composition.assets[source.asset];
       if (!asset || asset.type !== "image") {
         throw new Error(`Mask source references missing image asset "${source.asset}".`);
       }
       element.dataset.kavioMaskAsset = source.asset;
       element.dataset.kavioMaskMode = source.mode ?? "alpha";
-      applyCssMaskImage(element, `url("${escapeCssString(asset.src)}")`);
+      const image = `url("${escapeCssString(asset.src)}")`;
+      // Subtract the sampled image from opaque coverage in layer space.
+      applyCssMaskImage(element, mask.invert ? `linear-gradient(white, white), ${image}` : image);
       element.style.maskSize = "100% 100%";
       element.style.webkitMaskSize = "100% 100%";
+      const mode = source.mode ?? "alpha";
+      element.style.maskMode = mask.invert ? `alpha, ${mode}` : mode;
+      element.style.maskComposite = mask.invert ? "subtract" : "add";
       element.style.maskRepeat = "no-repeat";
       element.style.webkitMaskRepeat = "no-repeat";
       break;
@@ -795,10 +1210,10 @@ function applyLayerMask(
     case "procedural":
       element.dataset.kavioMaskType = source.type;
       element.dataset.kavioMaskSeed = String(source.seed);
-      applyCssMaskImage(element, proceduralMaskImage(source, mask.invert === true));
-      if (source.type === "scanlines") {
-        const period = Math.max(2, Math.round(source.frequency ?? 8));
-        const offset = source.seed % period;
+      const plan = resolveProceduralMask(source);
+      applyCssMaskImage(element, proceduralMaskImage(plan, mask.invert === true));
+      if (plan.shape === "scanlines") {
+        const {offset} = plan;
         element.style.maskPosition = `0 ${offset}px`;
         element.style.webkitMaskPosition = `0 ${offset}px`;
       }
@@ -827,24 +1242,22 @@ function shapeMaskImage(shape: Extract<KavioLayerMask["source"], { kind: "shape"
 }
 
 function proceduralMaskImage(
-  source: Extract<KavioLayerMask["source"], { kind: "procedural" }>,
+  plan: ProceduralMaskPlan,
   inverted: boolean
 ): string {
   const visible = maskColor(!inverted);
   const hidden = maskColor(inverted);
-  const softness = Math.round((source.softness ?? 0.12) * 100);
-  switch (source.type) {
+  switch (plan.shape) {
     case "linearGradient": {
-      const direction = source.direction ?? seededDirection(source.seed);
-      const edge = Math.max(0, Math.min(49, softness));
-      return `linear-gradient(${linearGradientDirection(direction)}, ${hidden} 0%, ${hidden} ${50 - edge}%, ${visible} ${50 + edge}%, ${visible} 100%)`;
+      const {edge} = plan;
+      return `linear-gradient(${linearGradientDirection(plan.direction)}, ${hidden} 0%, ${hidden} ${50 - edge}%, ${visible} ${50 + edge}%, ${visible} 100%)`;
     }
     case "radialGradient": {
-      const edge = Math.max(0, Math.min(49, softness));
+      const {edge} = plan;
       return `radial-gradient(circle at 50% 50%, ${visible} 0%, ${visible} ${50 - edge}%, ${hidden} ${50 + edge}%, ${hidden} 100%)`;
     }
     case "scanlines": {
-      const period = Math.max(2, Math.round(source.frequency ?? 8));
+      const {period} = plan;
       const line = Math.max(1, Math.floor(period / 2));
       return `repeating-linear-gradient(to bottom, ${visible} 0 ${line}px, ${hidden} ${line}px ${period}px)`;
     }
@@ -853,11 +1266,6 @@ function proceduralMaskImage(
 
 function maskColor(visible: boolean): string {
   return visible ? "#000" : "transparent";
-}
-
-function seededDirection(seed: number): "up" | "down" | "left" | "right" {
-  const directions = ["right", "left", "down", "up"] as const;
-  return directions[Math.abs(seed) % directions.length] ?? "right";
 }
 
 function linearGradientDirection(direction: "up" | "down" | "left" | "right"): string {
@@ -963,7 +1371,10 @@ function applyRevealPatternMask(element: HTMLElement, reveal: NonNullable<Evalua
       const placement = tileMaskPlacement(row, column, tileWidth, tileHeight, tileProgress, reveal.direction, reveal.kind);
       masks.push("linear-gradient(#000 0 0)");
       sizes.push(`${placement.width}% ${placement.height}%`);
-      positions.push(`${placement.x}% ${placement.y}%`);
+      // Percentage positions use the space left after sizing the mask.
+      const x = placement.width >= 100 ? 0 : placement.x * 100 / (100 - placement.width);
+      const y = placement.height >= 100 ? 0 : placement.y * 100 / (100 - placement.height);
+      positions.push(`${x}% ${y}%`);
     }
   }
 
@@ -1060,20 +1471,31 @@ async function applyLayerContent(
   composition: KavioDocument,
   layer: KavioLayer,
   evaluation: EvaluatedLayer,
-  dimensions: CanvasDimensions
+  videos?: Map<string, HTMLVideoElement>
 ): Promise<RenderedContent> {
   switch (layer.type) {
     case "text":
       applyTextStyle(element, layer.style);
       applyTextContent(document, element, layer, evaluation);
+      if (layer.style?.gradient && layer.textMotion) {
+        // Each animated span owns its paint. A second layer beneath it
+        // would double alpha on translucent ink or expose hidden fragments.
+        element.style.backgroundImage = "none";
+        element.style.backgroundClip = "border-box";
+        fragmentGradients.set(element, gradientImage(layer.style.gradient));
+      }
       return {};
     case "caption":
-      applyCaptionContent(document, element, layer, evaluation.caption, dimensions);
+      applyCaptionContent(document, element, layer, evaluation.caption);
       return {};
     case "shape":
       element.dataset.kavioShape = layer.shape;
-      element.style.backgroundColor = layer.fill ?? "transparent";
-      element.style.borderRadius = layer.radius === undefined ? "0" : `${layer.radius}px`;
+      element.style.backgroundColor = layer.gradient ? "transparent" : layer.fill ?? "transparent";
+      if (layer.gradient) {
+        element.style.backgroundOrigin = "border-box";
+        element.style.backgroundImage = gradientImage(layer.gradient);
+      }
+      element.style.borderRadius = layer.shape === "circle" ? "50%" : layer.radius === undefined ? "0" : `${layer.radius}px`;
       if (layer.stroke) {
         element.style.border = `${layer.stroke.width}px solid ${layer.stroke.color}`;
       } else {
@@ -1083,11 +1505,11 @@ async function applyLayerContent(
     case "image":
       return applyImageContent(document, element, composition, layer);
     case "video":
-      return applyVideoContent(document, element, composition, layer, evaluation);
+      return applyVideoContent(document, element, composition, layer, evaluation, videos);
   }
 }
 
-const SCRAMBLE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
+
 
 function applyTextContent(
   document: Document,
@@ -1150,36 +1572,6 @@ function applyTextMotionRestingBox(element: HTMLElement, motion: KavioTextMotion
   }
 }
 
-function defaultTextMotionSplit(type: KavioTextMotion["type"]): NonNullable<KavioTextMotion["split"]> {
-  switch (type) {
-    case "cascade":
-    case "highlightSweep":
-      return "word";
-    case "typeOn":
-    case "scramble":
-    case "trackingIn":
-      return "char";
-  }
-}
-
-function splitTextMotionFragments(text: string, split: NonNullable<KavioTextMotion["split"]>): TextMotionFragment[] {
-  switch (split) {
-    case "none":
-      return [{ text, animatable: text.length > 0 }];
-    case "word":
-      return text
-        .split(/(\s+)/u)
-        .filter((part) => part.length > 0)
-        .map((part) => ({ text: part, animatable: !/^\s+$/u.test(part) }));
-    case "char":
-      return Array.from(text).map((character) => ({ text: character, animatable: !/^\s$/u.test(character) }));
-    case "line": {
-      const lines = text.split(/\r\n?|\n/);
-      return lines.map((line, index) => ({ text: line, animatable: line.length > 0, breakAfter: index < lines.length - 1 }));
-    }
-  }
-}
-
 function applyTextMotionFragmentStyle(
   element: HTMLElement,
   index: number,
@@ -1194,10 +1586,13 @@ function applyTextMotionFragmentStyle(
     case "typeOn":
       element.style.opacity = localFrame >= textMotionDelayFrame(index, count, motion) ? "1" : "0";
       return;
-    case "cascade": {
-      const offset = cascadeOffset(progress, motion);
-      element.style.opacity = String(roundMotion(progress));
-      element.style.transform = `translate(${roundMotion(offset.x)}px, ${roundMotion(offset.y)}px)`;
+    case "cascade":
+    case "trackingIn": {
+      const paint = textMotionFragmentPaint(index, count, progress, motion);
+      element.style.opacity = String(paint.opacity);
+      element.style.transform = motion.type === "trackingIn"
+        ? `translateX(${paint.x}px)`
+        : `translate(${paint.x}px, ${paint.y}px)`;
       return;
     }
     case "scramble":
@@ -1206,40 +1601,7 @@ function applyTextMotionFragmentStyle(
     case "highlightSweep":
       applyHighlightSweepStyle(element, index, count, localFrame, motion);
       return;
-    case "trackingIn": {
-      const order = textMotionOrderIndex(index, count, motion.origin);
-      const direction = index < (count - 1) / 2 ? -1 : 1;
-      const amount = (motion.amount ?? motion.intensity ?? 12) * (1 - progress);
-      element.style.opacity = String(roundMotion(progress));
-      element.style.transform = `translateX(${roundMotion(direction * amount * (order + 1))}px)`;
-      return;
-    }
   }
-}
-
-function renderTextMotionFragmentText(
-  text: string,
-  index: number,
-  localFrame: number,
-  motion: KavioTextMotion,
-  count: number
-): string {
-  if (motion.type !== "scramble") {
-    return text;
-  }
-
-  const progress = textMotionFragmentProgress(index, count, localFrame, motion);
-  if (progress >= 1 || localFrame < textMotionDelayFrame(index, count, motion)) {
-    return text;
-  }
-
-  return Array.from(text)
-    .map((character, characterIndex) =>
-      /\s/u.test(character)
-        ? character
-        : SCRAMBLE_ALPHABET[textMotionHash(motion.seed ?? 0, index, characterIndex, localFrame) % SCRAMBLE_ALPHABET.length]
-    )
-    .join("");
 }
 
 function applyHighlightSweepStyle(
@@ -1249,99 +1611,47 @@ function applyHighlightSweepStyle(
   localFrame: number,
   motion: KavioTextMotion
 ): void {
-  const durationFrames = motion.durationFrames ?? 18;
-  const raw = durationFrames <= 1 ? 1 : clamp01(localFrame / (durationFrames - 1));
-  const progress = evaluateEasing(motion.easing ?? "outCubic", raw);
-  const sweep = progress * Math.max(0, count - 1);
+  const {center, radius} = textMotionSweep(count, localFrame, motion);
   const order = textMotionOrderIndex(index, count, motion.origin);
-  const radius = Math.max(0.5, motion.intensity ?? 0.75);
-  const distance = Math.abs(order - sweep);
-
   element.style.opacity = "1";
-  if (distance <= radius) {
+  if (Math.abs(order - center) <= radius) {
     element.dataset.kavioTextFragmentState = "active";
     element.style.backgroundColor = motion.color ?? "rgba(255, 214, 0, 0.55)";
   }
 }
 
-function cascadeOffset(progress: number, motion: KavioTextMotion): { x: number; y: number } {
-  const amount = (motion.amount ?? motion.intensity ?? 24) * (1 - progress);
-  switch (motion.direction ?? "up") {
-    case "down":
-      return { x: 0, y: -amount };
-    case "left":
-      return { x: amount, y: 0 };
-    case "right":
-      return { x: -amount, y: 0 };
-    case "up":
-      return { x: 0, y: amount };
-  }
+function gradientImage(paint: KavioShapeGradient): string {
+  const stops = paint.stops.map(stop => `${stop.color} ${stop.offset * 100}%`).join(", ");
+  return paint.kind === "linear"
+    ? `linear-gradient(${paint.angle ?? 180}deg in srgb, ${stops})`
+    : `radial-gradient(ellipse 50% 50% at center in srgb, ${stops})`;
 }
 
-function textMotionFragmentProgress(index: number, count: number, localFrame: number, motion: KavioTextMotion): number {
-  const delayFrame = textMotionDelayFrame(index, count, motion);
-  if (localFrame < delayFrame) {
-    return 0;
-  }
-
-  const durationFrames = motion.durationFrames ?? 12;
-  if (durationFrames <= 1) {
-    return 1;
-  }
-
-  const raw = clamp01((localFrame - delayFrame) / (durationFrames - 1));
-  return evaluateEasing(motion.easing ?? "outCubic", raw);
+function clipGradientToInk(element: HTMLElement, image: string): void {
+  // The final transparent image keeps the background color on the full box.
+  element.style.backgroundImage = image + ", none";
+  element.style.backgroundClip = "text, border-box";
+  element.style.backgroundOrigin = "border-box";
+  element.style.backgroundRepeat = "no-repeat";
+  element.style.color = "transparent";
 }
 
-function textMotionDelayFrame(index: number, count: number, motion: KavioTextMotion): number {
-  const order = textMotionOrderIndex(index, count, motion.origin);
-  const staggerFrames = motion.staggerFrames ?? defaultTextMotionStagger(motion.type);
-  if (staggerFrames > 0) {
-    return Math.round(order * staggerFrames);
-  }
+const fragmentGradients = new WeakMap<HTMLElement, string>();
 
-  const durationFrames = motion.durationFrames ?? 1;
-  return count <= 1 ? 0 : Math.round((order / (count - 1)) * Math.max(0, durationFrames - 1));
-}
-
-function textMotionOrderIndex(index: number, count: number, origin: KavioTextMotion["origin"]): number {
-  switch (origin ?? "start") {
-    case "end":
-      return Math.max(0, count - 1 - index);
-    case "center":
-      return Math.abs(index - (count - 1) / 2);
-    case "start":
-      return index;
-  }
-}
-
-function defaultTextMotionStagger(type: KavioTextMotion["type"]): number {
-  switch (type) {
-    case "highlightSweep":
-      return 0;
-    case "cascade":
-      return 2;
-    case "typeOn":
-    case "scramble":
-    case "trackingIn":
-      return 1;
-  }
-}
-
-function textMotionHash(seed: number, fragmentIndex: number, characterIndex: number, frame: number): number {
-  let value = seed | 0;
-  value = Math.imul(value ^ (fragmentIndex + 1), 2_654_435_761);
-  value = Math.imul(value ^ (characterIndex + 17), 2_246_822_519);
-  value = Math.imul(value ^ (frame + 101), 3_266_489_917);
-  return value >>> 0;
-}
-
-function clamp01(value: number): number {
-  return Math.max(0, Math.min(1, value));
-}
-
-function roundMotion(value: number): number {
-  return Math.round(value * 1_000_000) / 1_000_000;
+function positionFragmentGradient(element: HTMLElement, image: string): void {
+  // Inline blocks with transforms paint separately. Use the same gradient
+  // coordinates for every fragment, including its animated translation.
+  const size = `${element.offsetWidth}px ${element.offsetHeight}px`;
+  const spans = Array.from(element.querySelectorAll<HTMLElement>("[data-kavio-text-fragment-index]"));
+  const positions = spans.map(span => {
+    const shift = new DOMMatrixReadOnly(span.style.transform || undefined);
+    return `${-span.offsetLeft - shift.e}px ${-span.offsetTop - shift.f}px`;
+  });
+  spans.forEach((span, i) => {
+    clipGradientToInk(span, image);
+    span.style.backgroundSize = size;
+    span.style.backgroundPosition = positions[i]!;
+  });
 }
 
 function applyTextStyle(element: HTMLElement, style: KavioTextStyle | undefined): void {
@@ -1356,7 +1666,9 @@ function applyTextStyle(element: HTMLElement, style: KavioTextStyle | undefined)
   element.style.lineHeight = style?.lineHeight === undefined ? "normal" : String(style.lineHeight);
   element.style.letterSpacing = style?.letterSpacing === undefined ? "normal" : `${style.letterSpacing}px`;
   element.style.textAlign = style?.align ?? "left";
+  element.style.direction = style?.direction ?? "";
   element.style.backgroundColor = style?.background ?? "transparent";
+  if (style?.gradient) clipGradientToInk(element, gradientImage(style.gradient));
   element.style.padding = style?.padding === undefined ? "0" : `${style.padding}px`;
 
   if (style?.maxLines !== undefined && style.maxLines > 0) {
@@ -1386,6 +1698,7 @@ function createStage(root: HTMLElement, dimensions: CanvasDimensions, background
   stage.dataset.kavioStage = "true";
   stage.style.position = "relative";
   stage.style.overflow = "hidden";
+  stage.style.isolation = "isolate";
   stage.style.width = `${dimensions.width}px`;
   stage.style.height = `${dimensions.height}px`;
   stage.style.background = background === null || background === "transparent" ? "transparent" : (background ?? "transparent");
@@ -1395,6 +1708,11 @@ function createStage(root: HTMLElement, dimensions: CanvasDimensions, background
 interface PreviewControlBindings {
   onFrameInput(frame: number): void;
   onPlayToggle(): void;
+  onMute(): void;
+  onVolume(volume:number): void;
+  onLoop(): void;
+  onSpeed(rate: number): void;
+  onFullscreen(): void;
   onSafeZoneToggle(visible: boolean): void;
   onExportChange(selection: BrowserPreviewExportSelection): void;
 }
@@ -1436,13 +1754,45 @@ function createPreviewControls(document: Document): PreviewControls {
   const exportSelect = document.createElement("select");
   exportSelect.dataset.kavioPreviewControl = "export";
 
-  element.replaceChildren(playButton, scrubber, frameOutput, safeZonesLabel, exportSelect);
+  const volume = document.createElement("input");
+  volume.type = "range";
+  volume.min = "0";
+  volume.max = "1";
+  volume.step = "0.01";
+  volume.dataset.kavioPreviewControl = "volume";
+  volume.setAttribute("aria-label","Playback volume");
+  volume.style.width = "100%";
+  const mute = document.createElement("button"), loop = document.createElement("button");
+  const fullscreen = document.createElement("button"), speed = document.createElement("select");
+  mute.type = loop.type = fullscreen.type = "button";
+  mute.dataset.kavioPreviewControl = "mute";
+  loop.dataset.kavioPreviewControl = "loop";
+  fullscreen.dataset.kavioPreviewControl = "fullscreen";
+  fullscreen.textContent = "Full screen";
+  speed.dataset.kavioPreviewControl = "speed";
+  speed.setAttribute("aria-label","Playback speed");
+  scrubber.setAttribute("aria-label","Frame");
+  exportSelect.setAttribute("aria-label","Export preset");
+  for (const rate of [0.25,0.5,1,1.5,2,4]) {
+    const option = document.createElement("option");
+    option.value = String(rate);
+    option.textContent = rate + "×";
+    speed.append(option);
+  }
+  let previousExports: KavioExportPreset[] | undefined;
+  let previousSelection: number | null | undefined;
+  element.replaceChildren(playButton, scrubber, frameOutput, safeZonesLabel, exportSelect, mute, volume, speed, loop, fullscreen);
 
   return {
     element,
     bind(bindings) {
       scrubber.addEventListener("input", () => bindings.onFrameInput(Number(scrubber.value)));
       playButton.addEventListener("click", () => bindings.onPlayToggle());
+      mute.addEventListener("click", () => bindings.onMute());
+      volume.addEventListener("input", () => bindings.onVolume(Number(volume.value)));
+      loop.addEventListener("click", () => bindings.onLoop());
+      fullscreen.addEventListener("click", () => bindings.onFullscreen());
+      speed.addEventListener("change", () => bindings.onSpeed(Number(speed.value)));
       safeZones.addEventListener("change", () => bindings.onSafeZoneToggle(safeZones.checked));
       exportSelect.addEventListener("change", () => {
         const value = exportSelect.value;
@@ -1455,7 +1805,15 @@ function createPreviewControls(document: Document): PreviewControls {
       scrubber.value = String(clampFrame(state.frame, state.durationFrames));
       frameOutput.textContent = `${state.frame + 1}/${Math.max(1, state.durationFrames)}`;
       safeZones.checked = state.safeZonesVisible;
-      replaceExportOptions(document, exportSelect, exports, state.exportIndex);
+      volume.value = String(state.volume);
+      mute.textContent = state.muted ? "Unmute" : "Mute";
+      loop.textContent = state.loop ? "Loop on" : "Loop off";
+      speed.value = String(state.playbackRate);
+      if (previousExports !== exports || previousSelection !== state.exportIndex) {
+        replaceExportOptions(document, exportSelect, exports, state.exportIndex);
+        previousExports = exports;
+        previousSelection = state.exportIndex;
+      }
     }
   };
 }
@@ -1680,24 +2038,41 @@ function applyVideoContent(
   element: HTMLElement,
   composition: KavioDocument,
   layer: Extract<KavioLayer, { type: "video" }>,
-  evaluation: EvaluatedLayer
+  evaluation: EvaluatedLayer,
+  videos?: Map<string, HTMLVideoElement>
 ): RenderedContent {
   const asset = composition.assets[layer.asset];
   if (!asset || asset.type !== "video") {
     throw new Error(`Video layer "${layer.id}" references missing video asset "${layer.asset}".`);
   }
 
-  const video = document.createElement("video");
-  video.src = asset.src;
+  let video = videos?.get(layer.id);
+  if (!video) {
+    video = document.createElement("video");
+    video.src = asset.src;
+    videos?.set(layer.id,video);
+  }
   video.muted = layer.muted ?? true;
-  video.loop = asset.loop ?? false;
+  video.dataset.kavioOriginalMuted = String(video.muted);
+  const fps = composition.composition.fps;
+  const node = video;
+  const seekPicture = () => {
+    const end = asset.trimEndFrames ?? (asset.loop && Number.isFinite(node.duration) && node.duration > 0
+      ? Math.ceil(node.duration * fps - 1e-7) : undefined);
+    const time = videoSourceFrame(layer, evaluation.localFrame, asset.trimStartFrames, end, asset.loop) / fps;
+    if (node.currentTime !== time) node.currentTime = time;
+  };
+  // Replace pending seeks when a paused player scrubs before metadata arrives.
+  node.onloadedmetadata = asset.loop && asset.trimEndFrames == null && !Number.isFinite(node.duration) ? seekPicture : null;
+  seekPicture();
+  video.loop = false;
   video.preload = "auto";
   video.playsInline = true;
   video.dataset.kavioMediaType = "video";
 
   applyMediaPlaceholderContent(element, layer.asset, layer.fit);
   applyMediaFit(video, layer.fit ?? "cover");
-  applyVideoCropPreview(element, video, layer.crop, evaluation.localFrame);
+  applyVideoCropPreview(element, video, (layer.fit ?? "cover") === "cover" ? layer.crop : undefined, evaluation.localFrame);
   element.replaceChildren(video);
 
   return {};
@@ -1745,48 +2120,6 @@ function applyVideoCropPreview(
   element.dataset.kavioSubjectX = formatUnit(focus.x);
   element.dataset.kavioSubjectY = formatUnit(focus.y);
   video.style.objectPosition = `${xPercent} ${yPercent}`;
-}
-
-function evaluateSubjectCropFocus(crop: Extract<KavioVideoCrop, { mode: "subject" }>, localFrame: number): { x: number; y: number } {
-  const keyframes = [...(crop.keyframes ?? [])].sort((a, b) => a.frame - b.frame);
-  if (keyframes.length === 0) {
-    return {
-      x: clampUnit(crop.x ?? 0.5),
-      y: clampUnit(crop.y ?? 0.5)
-    };
-  }
-
-  const first = keyframes[0]!;
-  if (localFrame <= first.frame) {
-    return { x: clampUnit(first.x), y: clampUnit(first.y) };
-  }
-
-  for (let index = 1; index < keyframes.length; index += 1) {
-    const next = keyframes[index]!;
-    if (localFrame <= next.frame) {
-      const previous = keyframes[index - 1]!;
-      const span = next.frame - previous.frame;
-      const t = span <= 0 ? 1 : (localFrame - previous.frame) / span;
-      return {
-        x: clampUnit(lerp(previous.x, next.x, t)),
-        y: clampUnit(lerp(previous.y, next.y, t))
-      };
-    }
-  }
-
-  const last = keyframes[keyframes.length - 1]!;
-  return { x: clampUnit(last.x), y: clampUnit(last.y) };
-}
-
-function lerp(from: number, to: number, t: number): number {
-  return from + (to - from) * t;
-}
-
-function clampUnit(value: number): number {
-  if (!Number.isFinite(value)) {
-    return 0.5;
-  }
-  return Math.min(1, Math.max(0, value));
 }
 
 function formatUnit(value: number): string {
@@ -1837,11 +2170,12 @@ function applyCaptionContent(
   document: Document,
   element: HTMLElement,
   layer: KavioCaptionLayer,
-  caption: EvaluatedCaptionState | undefined,
-  dimensions: CanvasDimensions
+  caption: EvaluatedCaptionState | undefined
 ): void {
   applyTextStyle(element, layer.style);
-  applyCaptionLayout(element, layer, dimensions);
+  if (layer.style?.maxCharsPerLine && layer.style.maxCharsPerLine > 0) {
+    element.style.maxWidth = `${layer.style.maxCharsPerLine}ch`;
+  }
 
   if (!caption?.visible) {
     element.textContent = "";
@@ -1870,17 +2204,6 @@ function applyCaptionContent(
   element.textContent = text;
 }
 
-function applyCaptionLayout(element: HTMLElement, layer: KavioCaptionLayer, dimensions: CanvasDimensions): void {
-  const style = layer.style;
-  if (style?.maxCharsPerLine && style.maxCharsPerLine > 0) {
-    element.style.maxWidth = `${style.maxCharsPerLine}ch`;
-  }
-
-  if (usesCaptionSafeArea(layer) && layer.size?.width === undefined) {
-    element.style.width = `${Math.round(dimensions.width * 0.86)}px`;
-  }
-}
-
 function renderCaptionWords(
   document: Document,
   element: HTMLElement,
@@ -1888,10 +2211,10 @@ function renderCaptionWords(
   style: KavioCaptionStyle | undefined
 ): void {
   const nodes: Node[] = [];
+  const gaps = captionWordGaps(caption.lineText, caption.words);
   caption.words.forEach((word, index) => {
-    if (index > 0) {
-      nodes.push(document.createTextNode(" "));
-    }
+    const gap = gaps[index];
+    if (gap) nodes.push(document.createTextNode(gap));
 
     const span = document.createElement("span");
     span.textContent = word.text;
@@ -1904,55 +2227,19 @@ function renderCaptionWords(
     nodes.push(span);
   });
 
+  const suffix = gaps[caption.words.length];
+  if (suffix) nodes.push(document.createTextNode(suffix));
   element.replaceChildren(...nodes);
 }
 
 function applyCaptionHighlightStyle(element: HTMLElement, style: KavioCaptionStyle | undefined): void {
   const highlight = style?.highlight;
-  element.style.color = highlight?.color ?? style?.color ?? "currentColor";
+  element.style.color = highlight?.color ?? style?.color ?? (style?.gradient ? "#000000" : "currentColor");
   if (highlight?.scale !== undefined && highlight.scale !== 1) {
     element.style.display = "inline-block";
     element.style.transform = `scale(${highlight.scale})`;
     element.style.transformOrigin = "center";
   }
-}
-
-function wrapCaptionText(text: string, style: KavioCaptionStyle | undefined): string {
-  const maxChars = style?.maxCharsPerLine;
-  const maxLines = style?.maxLines;
-  const sourceLines = text.split(/\r\n?|\n/);
-  const lines =
-    maxChars && maxChars > 0
-      ? sourceLines.flatMap((line) => wrapCaptionLine(line, maxChars))
-      : sourceLines;
-
-  return maxLines && maxLines > 0 ? lines.slice(0, maxLines).join("\n") : lines.join("\n");
-}
-
-function wrapCaptionLine(line: string, maxChars: number): string[] {
-  const words = line.split(/\s+/).filter(Boolean);
-  if (words.length === 0) {
-    return [""];
-  }
-
-  const lines: string[] = [];
-  let current = "";
-  for (const word of words) {
-    const next = current.length === 0 ? word : `${current} ${word}`;
-    if (next.length <= maxChars || current.length === 0) {
-      current = next;
-      continue;
-    }
-
-    lines.push(current);
-    current = word;
-  }
-
-  if (current.length > 0) {
-    lines.push(current);
-  }
-
-  return lines;
 }
 
 function applyEvaluatedSize(element: HTMLElement, evaluation: EvaluatedLayer): void {
@@ -2005,26 +2292,7 @@ function applyRenderedSize(
   }
 }
 
-function applyLayerTransform(
-  element: HTMLElement,
-  layer: KavioLayer,
-  evaluation: EvaluatedLayer,
-  dimensions: CanvasDimensions
-): void {
-  if (layer.type === "caption" && usesCaptionSafeArea(layer)) {
-    const placement = resolveCaptionSafeAreaPlacement(layer, dimensions);
-    element.style.left = `${placement.position.x}px`;
-    element.style.top = `${placement.position.y}px`;
-    element.style.transformOrigin = `${placement.anchor.x * 100}% ${placement.anchor.y * 100}%`;
-    element.style.transform = [
-      `translate(${-placement.anchor.x * 100}%, ${-placement.anchor.y * 100}%)`,
-      ...transitionTransformParts(evaluation),
-      `rotate(${evaluation.rotation}deg)`,
-      `scale(${evaluation.scale})`
-    ].join(" ");
-    return;
-  }
-
+function applyLayerTransform(element: HTMLElement, evaluation: EvaluatedLayer): void {
   element.style.transformOrigin = `${evaluation.anchor.x * 100}% ${evaluation.anchor.y * 100}%`;
   if (evaluation.transform) {
     element.style.transformStyle = "preserve-3d";
@@ -2052,43 +2320,6 @@ function transitionTransformParts(evaluation: EvaluatedLayer): string[] {
     `scaleX(${evaluation.transform.scaleX})`,
     `scaleY(${evaluation.transform.scaleY})`
   ];
-}
-
-function usesCaptionSafeArea(layer: KavioCaptionLayer): boolean {
-  return layer.position === undefined && layer.anchor === undefined;
-}
-
-function resolveCaptionSafeAreaPlacement(
-  layer: KavioCaptionLayer,
-  dimensions: CanvasDimensions
-): { position: { x: number; y: number }; anchor: { x: number; y: number } } {
-  const safeArea = layer.safeArea ?? "bottom";
-  if (typeof safeArea === "object") {
-    return {
-      position: resolvePoint(safeArea, dimensions),
-      anchor: { x: 0.5, y: 0.5 }
-    };
-  }
-
-  const inset = Math.round(dimensions.height * 0.08);
-  switch (safeArea) {
-    case "top":
-      return {
-        position: { x: dimensions.width / 2, y: inset },
-        anchor: { x: 0.5, y: 0 }
-      };
-    case "center":
-      return {
-        position: { x: dimensions.width / 2, y: dimensions.height / 2 },
-        anchor: { x: 0.5, y: 0.5 }
-      };
-    case "bottom":
-    default:
-      return {
-        position: { x: dimensions.width / 2, y: dimensions.height - inset },
-        anchor: { x: 0.5, y: 1 }
-      };
-  }
 }
 
 async function waitForDocumentFonts(document: Document): Promise<void> {

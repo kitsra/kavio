@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M1 Max",
+  "node": "v25.2.1",
+  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "fps": 25,
+  "workload": "generated-and-showcase",
+  "sources": [
+    {
+      "codec": "h264",
+      "duration": 1800,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 403813758
+    },
+    {
+      "codec": "vp9",
+      "duration": 2,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 4760483
+    },
+    {
+      "codec": "h264",
+      "duration": 30,
+      "width": 1920,
+      "height": 1080,
+      "bytes": 1126883
+    }
+  ],
+  "cachedScenes": 4,
+  "order": [
+    "auto",
+    "browser-overlay",
+    "browser-overlay",
+    "auto",
+    "auto",
+    "browser-overlay"
+  ],
+  "summary": {
+    "auto": {
+      "cold": {
+        "medianMs": 1383,
+        "medianPeakKiB": 581184
+      },
+      "repeat": {
+        "medianMs": 567,
+        "medianPeakKiB": 171824
+      },
+      "revision": {
+        "medianMs": 890,
+        "medianPeakKiB": 378480,
+        "medianApplyAndExportMs": 968
+      }
+    },
+    "browser-overlay": {
+      "cold": {
+        "medianMs": 1969,
+        "medianPeakKiB": 921280
+      },
+      "repeat": {
+        "medianMs": 584,
+        "medianPeakKiB": 171968
+      },
+      "revision": {
+        "medianMs": 1241,
+        "medianPeakKiB": 718208,
+        "medianApplyAndExportMs": 1320
+      }
+    }
+  },
+  "measurements": {
+    "auto": [
+      [
+        {
+          "name": "ingest",
+          "elapsedMs": 198,
+          "peakKiB": 64016,
+          "samples": 1
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 72,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 1422,
+          "peakKiB": 589536,
+          "samples": 13,
+          "frames": 75,
+          "rendered": 3,
+          "reused": 0,
+          "audioDurationSeconds": 3,
+          "bytes": 168809,
+          "maxFrameMeanLumaError": 0.016
+        },
+        {
+          "name": "repeat",
+          "elapsedMs": 632,
+          "peakKiB": 156400,
+          "samples": 6,
+          "frames": 75,
+          "rendered": 0,
+          "reused": 3,
+          "audioDurationSeconds": 3,
+          "bytes": 168809,
+          "maxFrameMeanLumaError": 0.016
+        },
+        {
+          "name": "apply",
+          "elapsedMs": 76,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "revision",
+          "elapsedMs": 939,
+          "peakKiB": 416416,
+          "samples": 9,
+          "frames": 70,
+          "rendered": 1,
+          "reused": 2,
+          "audioDurationSeconds": 2.8,
+          "bytes": 163504,
+          "maxFrameMeanLumaError": 0.016
+        }
+      ],
+      [
+        {
+          "name": "ingest",
+          "elapsedMs": 227,
+          "peakKiB": 85504,
+          "samples": 2
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 77,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 1374,
+          "peakKiB": 569488,
+          "samples": 13,
+          "frames": 75,
+          "rendered": 3,
+          "reused": 0,
+          "audioDurationSeconds": 3,
+          "bytes": 168809,
+          "maxFrameMeanLumaError": 0.016
+        },
+        {
+          "name": "repeat",
+          "elapsedMs": 567,
+          "peakKiB": 181120,
+          "samples": 5,
+          "frames": 75,
+          "rendered": 0,
+          "reused": 3,
+          "audioDurationSeconds": 3,
+          "bytes": 168809,
+          "maxFrameMeanLumaError": 0.016
+        },
+        {
+          "name": "apply",
+          "elapsedMs": 78,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "revision",
+          "elapsedMs": 890,
+          "peakKiB": 378480,
+          "samples": 8,
+          "frames": 70,
+          "rendered": 1,
+          "reused": 2,
+          "audioDurationSeconds": 2.8,
+          "bytes": 163504,
+          "maxFrameMeanLumaError": 0.016
+        }
+      ],
+      [
+        {
+          "name": "ingest",
+          "elapsedMs": 201,
+          "peakKiB": 63888,
+          "samples": 1
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 73,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 1383,
+          "peakKiB": 581184,
+          "samples": 13,
+          "frames": 75,
+          "rendered": 3,
+          "reused": 0,
+          "audioDurationSeconds": 3,
+          "bytes": 168809,
+          "maxFrameMeanLumaError": 0.016
+        },
+        {
+          "name": "repeat",
+          "elapsedMs": 567,
+          "peakKiB": 171824,
+          "samples": 5,
+          "frames": 75,
+          "rendered": 0,
+          "reused": 3,
+          "audioDurationSeconds": 3,
+          "bytes": 168809,
+          "maxFrameMeanLumaError": 0.016
+        },
+        {
+          "name": "apply",
+          "elapsedMs": 76,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "revision",
+          "elapsedMs": 882,
+          "peakKiB": 372672,
+          "samples": 8,
+          "frames": 70,
+          "rendered": 1,
+          "reused": 2,
+          "audioDurationSeconds": 2.8,
+          "bytes": 163504,
+          "maxFrameMeanLumaError": 0.016
+        }
+      ]
+    ],
+    "browser-overlay": [
+      [
+        {
+          "name": "ingest",
+          "elapsedMs": 196,
+          "peakKiB": 64416,
+          "samples": 1
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 74,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 1970,
+          "peakKiB": 1031696,
+          "samples": 19,
+          "frames": 75,
+          "rendered": 3,
+          "reused": 0,
+          "audioDurationSeconds": 3,
+          "bytes": 170133,
+          "maxFrameMeanLumaError": 0.036
+        },
+        {
+          "name": "repeat",
+          "elapsedMs": 600,
+          "peakKiB": 140864,
+          "samples": 5,
+          "frames": 75,
+          "rendered": 0,
+          "reused": 3,
+          "audioDurationSeconds": 3,
+          "bytes": 170133,
+          "maxFrameMeanLumaError": 0.036
+        },
+        {
+          "name": "apply",
+          "elapsedMs": 84,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "revision",
+          "elapsedMs": 1281,
+          "peakKiB": 763424,
+          "samples": 12,
+          "frames": 70,
+          "rendered": 1,
+          "reused": 2,
+          "audioDurationSeconds": 2.8,
+          "bytes": 164828,
+          "maxFrameMeanLumaError": 0.036
+        }
+      ],
+      [
+        {
+          "name": "ingest",
+          "elapsedMs": 198,
+          "peakKiB": 64096,
+          "samples": 1
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 71,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 1969,
+          "peakKiB": 921280,
+          "samples": 19,
+          "frames": 75,
+          "rendered": 3,
+          "reused": 0,
+          "audioDurationSeconds": 3,
+          "bytes": 170133,
+          "maxFrameMeanLumaError": 0.036
+        },
+        {
+          "name": "repeat",
+          "elapsedMs": 580,
+          "peakKiB": 176400,
+          "samples": 5,
+          "frames": 75,
+          "rendered": 0,
+          "reused": 3,
+          "audioDurationSeconds": 3,
+          "bytes": 170133,
+          "maxFrameMeanLumaError": 0.036
+        },
+        {
+          "name": "apply",
+          "elapsedMs": 76,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "revision",
+          "elapsedMs": 1208,
+          "peakKiB": 718208,
+          "samples": 11,
+          "frames": 70,
+          "rendered": 1,
+          "reused": 2,
+          "audioDurationSeconds": 2.8,
+          "bytes": 164828,
+          "maxFrameMeanLumaError": 0.036
+        }
+      ],
+      [
+        {
+          "name": "ingest",
+          "elapsedMs": 203,
+          "peakKiB": 64320,
+          "samples": 1
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 72,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 1905,
+          "peakKiB": 794592,
+          "samples": 18,
+          "frames": 75,
+          "rendered": 3,
+          "reused": 0,
+          "audioDurationSeconds": 3,
+          "bytes": 170133,
+          "maxFrameMeanLumaError": 0.036
+        },
+        {
+          "name": "repeat",
+          "elapsedMs": 584,
+          "peakKiB": 171968,
+          "samples": 5,
+          "frames": 75,
+          "rendered": 0,
+          "reused": 3,
+          "audioDurationSeconds": 3,
+          "bytes": 170133,
+          "maxFrameMeanLumaError": 0.036
+        },
+        {
+          "name": "apply",
+          "elapsedMs": 79,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "revision",
+          "elapsedMs": 1241,
+          "peakKiB": 702864,
+          "samples": 11,
+          "frames": 70,
+          "rendered": 1,
+          "reused": 2,
+          "audioDurationSeconds": 2.8,
+          "bytes": 164828,
+          "maxFrameMeanLumaError": 0.036
+        }
+      ]
+    ]
+  }
+}

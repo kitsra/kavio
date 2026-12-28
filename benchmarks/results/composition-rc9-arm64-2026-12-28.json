@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-28",
+  "candidate": "1.0-rc.9",
+  "arch": "arm64",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "fingerprintFileSha256": "15c3446b99ac5a5903a5f15c73662ed3377ba5e479b69e1a3bd1b2424ba9bc13",
+  "runs": [
+    {
+      "scope": "macOS private integrated snapshot excluding preset corpus",
+      "tests": 591,
+      "pass": 591,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "scope": "macOS preset corpus with browser, CPU and Metal checks",
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "scope": "Linux portable migration, playback, subtitles and full preset corpus",
+      "tests": 90,
+      "pass": 79,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 11,
+      "todo": 0
+    },
+    {
+      "scope": "Linux portable quick rerun after adding the optional qualification reporter",
+      "tests": 66,
+      "pass": 57,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 9,
+      "todo": 0
+    }
+  ],
+  "coverage": {
+    "previousSchemasChecked": 8,
+    "browserPresetCasesIncludingPoster": [
+      "valid-basic reels",
+      "valid-masks preview",
+      "native-transitions transition-gallery",
+      "native-renderer native-demo",
+      "quote-card square-card",
+      "quote-card story-card",
+      "quote-card transparent-card",
+      "visual-fixtures/fixed-frame golden-sequence",
+      "visual-fixtures/fixed-frame poster",
+      "transition-series transition-series",
+      "masks-text-motion masks-text-motion",
+      "motion-showcase motion-showcase",
+      "video-pip pip-landscape",
+      "basic-json instagram-reels-9x16",
+      "basic-json tiktok-9x16",
+      "basic-json youtube-shorts-9x16",
+      "basic-json facebook-reels-9x16",
+      "basic-json square-1x1",
+      "basic-json portrait-4x5",
+      "basic-json landscape-16x9",
+      "kavio-promo/generated kavio-instagram-reel-source"
+    ],
+    "hold": {
+      "expectedXByFrame": [
+        0,
+        0,
+        0,
+        0,
+        16,
+        32,
+        48,
+        64,
+        80,
+        96
+      ],
+      "macOS": [
+        "browser-overlay",
+        "cpu",
+        "metal"
+      ],
+      "linux": [
+        "browser-overlay"
+      ]
+    }
+  },
+  "qualificationReporter": {
+    "unitAndStagingTestsPassed": 4,
+    "linuxNode": "24.15.0",
+    "syntheticTestsPassed": 35,
+    "singleSkippedTestRejected": true
+  },
+  "limitations": [
+    "Test scopes overlap",
+    "Portable Linux skipped native CPU checks",
+    "Reporter simulation exercised no native renderer",
+    "No independent compatibility review or release"
+  ]
+}

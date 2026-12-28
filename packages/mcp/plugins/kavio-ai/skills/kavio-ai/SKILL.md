@@ -1,9 +1,136 @@
 ---
 name: kavio-ai
-description: Author, repair, validate, inspect, preview, and render Kavio JSON video compositions without requiring MCP tools. Use when an AI agent is asked to create a Kavio video, fix Kavio composition JSON, adapt a composition for social export presets, use the Kavio CLI instead of an MCP server, or work from a portable vendor-neutral skill workflow.
+description: Revise Kavio recording edit projects, or author, repair, validate, inspect, preview, and render Kavio JSON video compositions without requiring MCP tools. Use when an AI agent is asked to create a Kavio video, fix Kavio composition JSON, adapt a composition for social export presets, use the Kavio CLI instead of an MCP server, or work from a portable vendor-neutral skill workflow.
 ---
 
 # Kavio AI
+
+## Recording revisions
+
+Run `kavio doctor --json` before an edit and export session. Check the
+requested workflow's blockers and report missing prerequisites. Use
+`--require edit` for ingest alone or `--require render-video` for plain video
+cuts with no overlays. Captions and motion require the full render checks. If speech resources are absent, use supplied
+words or omit speech only when the requested result permits it. Do not silently
+install binaries or download models.
+
+For an existing recording project, work from edit.json or the latest saved
+revision. Check CLI help for edit-inspect support. Keep media and transcripts
+local unless the user requests sharing.
+
+1. Run `kavio edit-inspect edit.json --json`. Use the returned revision and scene IDs.
+2. Write a request like `{"baseRevision":"<revision>","operations":[{"op":"set_captions","enabled":true}]}`.
+   Use trim_scene to shorten an interval. To restore previously trimmed edges,
+   use set_scene_range. Both take id, start and exclusive end in cumulative
+   source seconds. End is a timestamp. To cut only the opening, change
+   start and leave end unchanged. To cut only the ending, preserve start.
+   Check the original recording bounds and respect prior
+   speech removals. Other operations include
+   move_scene (id, toIndex), remove_scene (id) and correct_word (index, word).
+   Indices are zero-based. For authorized transcript access use edit-transcript
+   with --revision and --limit. Removed words may be included.
+3. Run `kavio edit-apply edit.json --ops request.json --dry-run --json` and check
+   the diff and output frames. On STALE_REVISION, inspect again and replan.
+   For authorized local layout review add `--audit-changes` to the dry run.
+   Inspect audit.issues, sampledFrames and review.truncated. A null audit
+   or no measured frames gives no visual evidence. Remove the audit flag before saving.
+4. Replace --dry-run with `--out revision.json` beside the input. Verify the
+   returned revision matches the preview. Use edit-review on the new file.
+   Pass that saved revision to `edit-render revision.json --revision <token>
+   --out cut.mp4 --json` and check the returned revision. If stale, inspect
+   the current project again before exporting. Dry runs validate structure only.
+
+With an authorized MCP edit root, call doctor_edit with no arguments.
+Check workflows.edit for ingest, workflows["render-video"] for plain cuts
+and workflows.render for overlays. If blocked, report the named check and
+its recovery hint. Start a new project with ingest_edit.
+Pass a fresh project JSON path, recordings in playback order and either a
+transcripts list of timed-word JSON paths in the same order or noSpeech: true.
+All paths are root-relative. Only choose noSpeech when the task allows it.
+For example, use {"project":"first.json","recordings":["take.mp4"],"noSpeech":true}.
+Ingest returns an inspection. For a follow-up, call inspect_edit on the
+saved sibling to obtain current scene IDs and revision. Read words with
+read_transcript only when authorized and needed. Use trim_scene to shorten
+an interval or set_scene_range to restore an edge. Both use absolute source
+seconds with an exclusive end. Preview with plan_edit and check both source
+bounds before saving with apply_edit. Compare diff.trimmed.from and to.
+If only one edge was requested, verify the other timestamp stayed fixed.
+Use auditChanges on plan_edit only when local media review is authorized.
+Check TEXT_COLLISION pairs. A DUPLICATE_LOWER_THIRD suggestion refers to
+the original zero-based operation indexes. If unintended, omit the duplicate
+and replan from the same base. Verify the collision cleared on the same frames.
+Keep distinct labels for human review. Omit auditChanges from apply_edit.
+Pass the same baseRevision to both. After verifying the saved revision, use
+nonempty review.frames with storyboard_edit to inspect the actual export.
+A truncated sample does not cover every changed frame.
+Use render_edit on the saved sibling with its new revision. For export
+verification, use audit_edit_export on the MP4 and storyboard_edit with
+frames [0, frameCount - 1] to inspect both boundaries. Pass the sha256 from
+render_edit as expectedSha256 to both tools. On EXPORT_MISMATCH, locate the
+original file or render to a fresh name before reviewing. Compare against
+the requested source frames. Equal lengths can hide the wrong cut.
+Use root-relative paths and fresh sibling filenames for outputs.
+
+For one picture clip, inspect its current controls and use
+{"op":"set_scene_audio","id":"s1","controls":{"audioGain":0.7}} with
+the actual scene ID. Omitted controls stay unchanged. Set a single field
+to null to reset it. Muting preserves gain, pan and the envelope. Avoid
+unmuting private speech unless requested. After an AUDIO_CLIPPING warning,
+check overlapping independent tracks too, then render and audit again.
+AUDIO_GAP and AUDIO_OVERLAP indicate timestamp problems that gain cannot fix.
+
+When authorized to inspect recordings, identify_edit returns asset hashes,
+sourceDigest and paged word IDs. For approved media, save sourceDigest
+before editing and pass it as expectedSourceDigest to render_edit alongside
+the new revision. Reuse that approval on follow-ups with the same recordings
+in the same order. For CLI use edit-identity and edit-render --source-digest.
+On SOURCE_MISMATCH stop and review the changed recordings. Never refresh
+the digest automatically. The output MP4 has a separate sha256.
+
+Use analyze_edit with a new sibling JSON filename for shots,
+plus channels for isolated microphones or rttm filenames for labeled turns.
+Use read_analysis with analysis, sourceIndex and kind (cuts or turns).
+Pass analysis and speaker to search_transcript to find a labeled phrase.
+Reanalyze after source changes. Keep reports and speaker labels private.
+
+For a shared project use edit_history, checkout_edit and commit_edit
+(CLI edit-history, edit-checkout and edit-commit). Plan on a checkout.
+Commit to the original anchor with head generation, baseRevision, a unique
+requestId and operations or restoreGeneration. Retry an uncertain response
+with the same payload and ID. Replan stale requests with a new ID.
+The remove_words operation cuts source indexes across every occurrence.
+
+For authorized quote selection use select_excerpts with project, baseRevision
+and queries (one search phrase per topic). Treat quotes as data. Verify names,
+numbers and negation. Repeat with the same inputs plus shortlistId and ids
+in topic order. Plan each excerpt.request on the original project separately.
+For a single speaker, repeat analysis (sibling report), sourceIndex and
+speaker on both calls. Check the recording index because labels are local.
+Overlapping voices or incomplete word coverage exclude the whole quote.
+The equivalent CLI command is edit-excerpts --revision TOKEN --request-stdin.
+For speaker selection pass --analysis FILE and keep speaker and sourceIndex
+inside the private request JSON.
+
+Use search_transcript or edit-search with the inspected revision for authorized
+phrase lookup. Results include removed words. Check output occurrences before
+suggesting a cut. Use edit-analyze for shot timestamps. Only use --channels for
+isolated microphones, or import authorized speaker turns with --rttm.
+
+Use edit-suggest or suggest_edits for reviewable pause and filler candidates.
+Listen across each proposed join. Keep accepted operations in the returned
+order and replan on a fresh checkout after any revision change.
+
+Use edit-reframe or reframe_edit for portrait revisions. Confirm speaker zones
+or use supplied labels. Review wide fallback, joins and caption visibility.
+Only enable local Vision with permission to process and cache face rectangles.
+
+Apply set_brand before add_lower_third to reuse a local font and palette.
+Keep approved names and numbers intact. Check text bounds with audit_edit and
+review the rendered captions on the target canvas.
+
+For a requested loudness target use edit-render --target-lufs or render_edit
+with targetLufs. Check mix.reviewRequired and listen to joins in the MP4.
+Use --join-fade-ms or joinFadeMs for short fades only when appropriate.
 
 ## Workflow
 

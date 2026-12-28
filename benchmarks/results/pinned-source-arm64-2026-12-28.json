@@ -1,0 +1,279 @@
+{
+  "hostTasks": {
+    "codex": [
+      {
+        "id": "01",
+        "status": "passed"
+      },
+      {
+        "id": "02",
+        "status": "passed"
+      },
+      {
+        "id": "03",
+        "status": "passed"
+      },
+      {
+        "id": "04",
+        "status": "passed"
+      },
+      {
+        "id": "05",
+        "status": "pending",
+        "pending": "Human review of natural speech join on permissioned footage"
+      },
+      {
+        "id": "06",
+        "status": "passed"
+      },
+      {
+        "id": "07",
+        "status": "passed"
+      },
+      {
+        "id": "08",
+        "status": "passed"
+      },
+      {
+        "id": "09",
+        "status": "passed"
+      },
+      {
+        "id": "10",
+        "status": "passed"
+      }
+    ],
+    "claude": [
+      {
+        "id": "01",
+        "status": "passed"
+      },
+      {
+        "id": "02",
+        "status": "passed"
+      },
+      {
+        "id": "03",
+        "status": "passed"
+      },
+      {
+        "id": "04",
+        "status": "passed"
+      },
+      {
+        "id": "05",
+        "status": "pending",
+        "pending": "Human review of natural speech join on permissioned footage"
+      },
+      {
+        "id": "06",
+        "status": "passed"
+      },
+      {
+        "id": "07",
+        "status": "passed"
+      },
+      {
+        "id": "08",
+        "status": "passed"
+      },
+      {
+        "id": "09",
+        "status": "passed"
+      },
+      {
+        "id": "10",
+        "status": "passed"
+      }
+    ]
+  },
+  "date": "2026-12-28",
+  "scope": "Local development snapshot. The installed host tests use scripted MCP calls with synthetic media. No provider inference or release approval.",
+  "source": {
+    "commit": "a4cb922310f8711b18cdfe883bae36611d286349",
+    "dirty": true,
+    "lockSha256": "ac0978ff10524f71cd043e2b6eb9c30b94673e3d1296d3bbb47267831537ce90"
+  },
+  "packages": [
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 123,
+      "sha256": "dc7b97438cf08497d548239cd8ce67cc7b3aaf6bc066ab77dbf78b8978f9bb2d"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 31,
+      "sha256": "17ea76123ce1c7b90c35462a10ed766062a14b620af8fd6e6d3c66ebc8ff0989"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "93c0cd1ab90c80fa6dae7abac4c3dd56029c582762f731397ff5161b26850020"
+    }
+  ],
+  "wheel": {
+    "file": "kitsra_kavio_editor-0.4.1.dev0-py3-none-any.whl",
+    "version": "0.4.1.dev0",
+    "sha256": "99645db10876b346b68bf246d4d92cfd9f367fa8c009026af2886961404b015a"
+  },
+  "skillSha256": "aad98f8a5655703c9d594bae68257e65207bfe91159f30403ffad5a619c8ea24",
+  "consumers": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v25.2.1",
+      "python": "3.9.6",
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+      "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "node": "v24.15.0",
+      "python": "3.12.3",
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+      "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841"
+    }
+  ],
+  "hosts": {
+    "codex": {
+      "version": "codex-cli 0.174.0",
+      "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+      "sourceAndProjectUnchanged": true,
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        }
+      ],
+      "calls": [
+        {
+          "tool": "identify_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "EDIT_FAILED"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "SOURCE_MISMATCH"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        }
+      ]
+    },
+    "claude": {
+      "version": "2.1.295 (Claude Code)",
+      "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+      "sourceAndProjectUnchanged": true,
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        }
+      ],
+      "calls": [
+        {
+          "tool": "identify_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "EDIT_FAILED"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "SOURCE_MISMATCH"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        }
+      ]
+    }
+  },
+  "controls": [
+    "The SDK rendered 60 black frames after the live source changed to white while waiting for the cache lock. The next pinned render failed. Restoring the original reused its cached scene.",
+    "A changed source used only by independent audio failed verification. The verified repeat reused picture and soundtrack.",
+    "Packed CLI, MCP, Python ZIP and extracted wheel refused wrong digests without publishing the output."
+  ],
+  "integrated": {
+    "tests": 692,
+    "pass": 692,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "pythonTests": 21,
+  "focused": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "rerun": {
+    "second": "The refreshed native run passed the caption checks. A concurrent scene clipboard change failed until matching UI and test files were copied into the private snapshot.",
+    "initial": "688 of 690 passed. Two variable caption cases encountered an older native binary without boxHeight support.",
+    "nativeSha256": "b5608ad6ef4ccbde90e025ab54a8272ab5f0df7eff76e22f89642374406caad7",
+    "preflight": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  }
+}

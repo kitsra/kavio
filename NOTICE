@@ -2,3 +2,10 @@ Kavio
 Copyright 2026 Kitsra.ai
 
 This product includes software developed by Kitsra.ai.
+
+The optional native renderer includes the Filmcraft text and color components
+by the ArtCraft Team and FilmCraft contributors, pinned at commit
+f03e21556d8e3a7155b91892d958debd5255d7af. Their MIT / Apache-2.0 licenses,
+upstream attribution, and bundled-font OFL notices are retained under
+native/vendor/filmcraft/. See native/vendor/filmcraft/KAVIO-PATCHES.md for
+the scope and local modifications.

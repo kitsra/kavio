@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-28",
+  "scope": "ARM64 fresh temporary home on an existing Mac. Existing Node, system libraries and fonts. Debian direct-render guest and provisioned Linux browser guest used the same nine archives.",
+  "initialFailure": "PATH with only ffmpeg and ffprobe passed direct command probes but the renderer required which. The package reported BINARY_MISSING and a workspace fixture silently used ffmpeg-static.",
+  "fix": "Search nonempty POSIX PATH entries in order and require an executable file. Keep explicit override precedence, Windows lookup and optional fallback.",
+  "pnpm": "11.0.9",
+  "minimumReleaseAge": 4320,
+  "inventory": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "38b33d8c2888047b87d0ee9cc5e1b5f25d91df2d3821dcda4be5e8f2ec012795"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "39cf658617f6858254aa1049a58739b5a315b171f423619b4fc932c121c488c9"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "064f21dc97cd4923949265feb892d62e197b8d33d8776ad693375e2600d87db8"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "b07363953b04b143d733cd9b09b60417af8b238ac2912b959a63fefdd629a24a"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "c731da55df62dbb43f46beb3016c8edf61f962fda06c6832b3e991ab3b24ad95"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 123,
+      "sha256": "332ab237aba24b60b72a547f3e97a4555ff607df33aa2b4d326186d5347cb054"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 29,
+      "sha256": "d7bce560d383894cb539c8dcae27ae7d0ef3fb679fbb876c8be9a6d591728f44"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "8e1ccaa0afc63b6d794d5652fea92051751213a9d399a93495b03d7e98ae13ce"
+    }
+  ],
+  "skillSha256": "eb078d939e2a5c80d7f5902957ae909e20d77ec3b995eb0f37a56daa46d80a59",
+  "macHome": {
+    "scope": "fresh-home-existing-mac",
+    "kernel": "25.5.0",
+    "before": {
+      "stage": "before",
+      "clients": [
+        "cli",
+        "sdk",
+        "mcp-stdio"
+      ],
+      "node": "v25.2.1",
+      "arch": "arm64",
+      "workflows": {
+        "edit": {
+          "ready": false,
+          "blockers": [
+            "ffmpeg",
+            "ffprobe"
+          ]
+        },
+        "render-video": {
+          "ready": false,
+          "blockers": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer"
+          ]
+        },
+        "render": {
+          "ready": false,
+          "blockers": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer",
+            "chromium"
+          ]
+        }
+      }
+    },
+    "after": {
+      "stage": "after",
+      "clients": [
+        "cli",
+        "sdk",
+        "mcp-stdio"
+      ],
+      "node": "v25.2.1",
+      "arch": "arm64",
+      "workflows": {
+        "edit": {
+          "ready": true,
+          "blockers": []
+        },
+        "render-video": {
+          "ready": true,
+          "blockers": []
+        },
+        "render": {
+          "ready": false,
+          "blockers": [
+            "chromium"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "id": "node",
+          "available": true,
+          "version": "25.2.1"
+        },
+        {
+          "id": "ffmpeg",
+          "available": true,
+          "version": "8.1.1",
+          "source": "PATH"
+        },
+        {
+          "id": "ffprobe",
+          "available": true,
+          "version": "8.1.1",
+          "source": "PATH"
+        },
+        {
+          "id": "renderer",
+          "available": true,
+          "source": "system",
+          "version": "8.1.1"
+        },
+        {
+          "id": "mp4",
+          "available": true,
+          "evidence": "decoded-h264-aac"
+        }
+      ],
+      "cuts": [
+        {
+          "folder": "silent",
+          "words": 0,
+          "frames": 30,
+          "revision": "4a51c0799f2cbb2f1bacebd88b8339d75fad1d135059d880f9cf8e612e7dbce0",
+          "sha256": "0b5b741a878c28724e39043259451cec92d0df2922cfac028a6dab8f9f51aa98",
+          "comparison": {
+            "frames": 30,
+            "worstFrameMeanLumaError": 0,
+            "samples": 48000,
+            "relativeAudioRmsError": 0
+          }
+        },
+        {
+          "folder": "timed",
+          "words": 1,
+          "frames": 30,
+          "revision": "64e4adf70c31e4c2f7a5828fc90188dbacf7f24ba835b87ed8277ded23b5846a",
+          "sha256": "0b5b741a878c28724e39043259451cec92d0df2922cfac028a6dab8f9f51aa98",
+          "comparison": {
+            "frames": 30,
+            "worstFrameMeanLumaError": 0,
+            "samples": 48000,
+            "relativeAudioRmsError": 0
+          }
+        }
+      ]
+    },
+    "browser": {
+      "stage": "browser",
+      "clients": [
+        "cli",
+        "sdk",
+        "mcp-stdio"
+      ],
+      "node": "v25.2.1",
+      "arch": "arm64",
+      "workflows": {
+        "edit": {
+          "ready": true,
+          "blockers": []
+        },
+        "render-video": {
+          "ready": true,
+          "blockers": []
+        },
+        "render": {
+          "ready": true,
+          "blockers": []
+        }
+      },
+      "chromium": {
+        "id": "chromium",
+        "available": true,
+        "version": "133.0.6943.16",
+        "source": "playwright",
+        "evidence": "captured-frame"
+      },
+      "cut": {
+        "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+        "frames": 30,
+        "backends": {
+          "ffmpeg-direct": 0,
+          "browser-overlay": 1
+        },
+        "sha256": "50576d5d3af0fc5acc5d3cca5a6d9efae687e3df4a828ab7d631a3d921bdffe9",
+        "comparison": {
+          "frames": 30,
+          "worstFrameMeanLumaError": 0,
+          "samples": 48000,
+          "relativeAudioRmsError": 0
+        },
+        "cue": {
+          "firstFrame": 3,
+          "lastFrame": 17,
+          "minActivePixels": 85,
+          "maxInactivePixels": 0,
+          "matchingStereoSamples": 48128
+        }
+      }
+    }
+  },
+  "clean": {
+    "base": "sha256:4e6b70dd6cbfc88c8157ba19aa3d9f9cce6ba4703576d55459e45efcbc9c5f5d",
+    "donor": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+    "before": {
+      "stage": "before",
+      "clients": [
+        "cli",
+        "sdk",
+        "mcp-stdio"
+      ],
+      "node": "v24.15.0",
+      "arch": "arm64",
+      "workflows": {
+        "edit": {
+          "ready": false,
+          "blockers": [
+            "ffmpeg",
+            "ffprobe"
+          ]
+        },
+        "render-video": {
+          "ready": false,
+          "blockers": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer"
+          ]
+        },
+        "render": {
+          "ready": false,
+          "blockers": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer",
+            "chromium"
+          ]
+        }
+      }
+    },
+    "after": {
+      "stage": "after",
+      "clients": [
+        "cli",
+        "sdk",
+        "mcp-stdio"
+      ],
+      "node": "v24.15.0",
+      "arch": "arm64",
+      "workflows": {
+        "edit": {
+          "ready": true,
+          "blockers": []
+        },
+        "render-video": {
+          "ready": true,
+          "blockers": []
+        },
+        "render": {
+          "ready": false,
+          "blockers": [
+            "chromium"
+          ]
+        }
+      },
+      "checks": [
+        {
+          "id": "node",
+          "available": true,
+          "version": "24.15.0"
+        },
+        {
+          "id": "ffmpeg",
+          "available": true,
+          "version": "8.1.2",
+          "source": "PATH"
+        },
+        {
+          "id": "ffprobe",
+          "available": true,
+          "version": "8.1.2",
+          "source": "PATH"
+        },
+        {
+          "id": "renderer",
+          "available": true,
+          "source": "system",
+          "version": "8.1.2"
+        },
+        {
+          "id": "mp4",
+          "available": true,
+          "evidence": "decoded-h264-aac"
+        }
+      ],
+      "cuts": [
+        {
+          "folder": "silent",
+          "words": 0,
+          "frames": 30,
+          "revision": "4a51c0799f2cbb2f1bacebd88b8339d75fad1d135059d880f9cf8e612e7dbce0",
+          "sha256": "72990862ba245461ba4ff221b25ed00e0dbd4f364942fbefdf9fb966c790e201",
+          "comparison": {
+            "frames": 30,
+            "worstFrameMeanLumaError": 0,
+            "samples": 48000,
+            "relativeAudioRmsError": 0.008779118216485096
+          }
+        },
+        {
+          "folder": "timed",
+          "words": 1,
+          "frames": 30,
+          "revision": "64e4adf70c31e4c2f7a5828fc90188dbacf7f24ba835b87ed8277ded23b5846a",
+          "sha256": "72990862ba245461ba4ff221b25ed00e0dbd4f364942fbefdf9fb966c790e201",
+          "comparison": {
+            "frames": 30,
+            "worstFrameMeanLumaError": 0,
+            "samples": 48000,
+            "relativeAudioRmsError": 0.008779118216485096
+          }
+        }
+      ]
+    }
+  },
+  "linux": {
+    "arch": "arm64",
+    "node": "v24.15.0",
+    "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    },
+    "toolCount": 33
+  },
+  "checks": {
+    "doctorMcpAndRelease": 113,
+    "binaryResolution": "passed"
+  },
+  "limits": [
+    "No clean macOS VM, registry installation or independent user.",
+    "The earlier 642-test integration and 26-check preset run predate this resolver change. The 113 checks and cross-platform package runs include it."
+  ]
+}

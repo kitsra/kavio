@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-28",
+  "candidate": "1.0-rc.6",
+  "arch": "arm64",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "fingerprintFileSha256": "511f5e4fcab5e57aef317c9217571b8bae91b0083c93a5b17a12760d31db276c",
+  "runs": [
+    {
+      "platform": "macOS",
+      "scope": "initial full",
+      "pass": 78,
+      "fail": 12,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "platform": "Linux",
+      "scope": "initial full",
+      "pass": 60,
+      "fail": 12,
+      "cancelled": 0,
+      "skipped": 9
+    },
+    {
+      "platform": "macOS",
+      "scope": "corrected readers, playback, subtitles, audit, brand and text gradient tests without preset corpus",
+      "pass": 79,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "platform": "Linux",
+      "scope": "corrected quick matrix without preset corpus",
+      "pass": 50,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 7
+    },
+    {
+      "platform": "macOS",
+      "scope": "integrated snapshot before named audit changes, excluding preset corpus",
+      "pass": 536,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    }
+  ],
+  "coverage": {
+    "documents": 12,
+    "browserPresets": 20,
+    "browserFramesPerDirection": 3465,
+    "additionalPosterFrame": 29,
+    "previousSchemasChecked": 5
+  },
+  "packed": {
+    "archives": 9,
+    "consumers": [
+      {
+        "platform": "darwin",
+        "node": "v25.2.1",
+        "python": "3.9.6",
+        "tools": 33,
+        "cliPassed": 9,
+        "pending": [
+          "05"
+        ]
+      },
+      {
+        "platform": "linux",
+        "node": "v24.15.0",
+        "python": "3.12.3",
+        "tools": 33,
+        "cliPassed": 9,
+        "pending": [
+          "05"
+        ]
+      }
+    ],
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    },
+    "hosts": [
+      "codex-cli 0.174.0",
+      "2.1.295 (Claude Code)"
+    ],
+    "inference": "none",
+    "verifierSha256": "1d507a883cf90ea7238fcecdc2a196484e339daaf1deec35136cabc348746ea5"
+  },
+  "notes": [
+    "Both initial preset corpus tests passed. Each full command failed 12 CLI assertions matching the prior candidate number. The CLI correctly rejected candidate six. Reruns check the code, path and current version. The corrected test and its fingerprint were the only candidate changes after the initial runs. Counts overlap.",
+    "The Linux guest has no native CPU binary. The macOS run included CPU and Metal. Both browsers matched the pre- and post-conversion decoded frames.",
+    "Packed SDK and CLI checked a clean frame 3 poster and an overflowing frame 21 override. CLI task 05 requires a listening review on permissioned speech. Host checks used scripted local dispatch. Repeat on the consolidated release commit."
+  ]
+}

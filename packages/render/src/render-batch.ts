@@ -5,7 +5,15 @@ import { PlaywrightSession } from "./playwright-driver.js";
 
 export interface RenderBatchOptions {
   outDir?: string;
+  subtitleRoot?: string;
   renderMode?: RenderCompositionOptions["renderMode"];
+  encoder?: RenderCompositionOptions["encoder"];
+  decoder?: RenderCompositionOptions["decoder"];
+  compositor?: RenderCompositionOptions["compositor"];
+  hybridStatic?: boolean;
+  nativeCheckpoints?: boolean;
+  nativeBinary?: string;
+  nativeTimeoutMs?: number;
   driver?: BrowserDriver;
   ffmpegRunner?: FfmpegRunner;
   concurrency?: number;
@@ -74,8 +82,16 @@ function buildRenderOptions(
     preset: job.preset,
     propValues: job.props,
     outputName: job.outputName,
+    ...(options.subtitleRoot !== undefined && { subtitleRoot: options.subtitleRoot }),
     ...(options.outDir !== undefined && { outDir: options.outDir }),
     ...(options.renderMode !== undefined && { renderMode: options.renderMode }),
+    ...(options.decoder !== undefined && { decoder: options.decoder }),
+    ...(options.compositor !== undefined && { compositor: options.compositor }),
+    ...(options.encoder !== undefined && { encoder: options.encoder }),
+    ...(options.nativeTimeoutMs !== undefined && { nativeTimeoutMs: options.nativeTimeoutMs }),
+    ...(options.nativeCheckpoints && { nativeCheckpoints: true }),
+    ...(options.hybridStatic !== undefined && { hybridStatic: options.hybridStatic }),
+    ...(options.nativeBinary !== undefined && { nativeBinary: options.nativeBinary }),
     ...(options.captureParallelism !== undefined && { captureParallelism: options.captureParallelism }),
     driver,
     ...(options.ffmpegRunner !== undefined && { ffmpegRunner: options.ffmpegRunner }),

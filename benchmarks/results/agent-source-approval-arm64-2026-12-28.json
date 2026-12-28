@@ -1,0 +1,1466 @@
+{
+  "integrated": {
+    "tests": 719,
+    "pass": 719,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "fixed": {
+    "standard": {
+      "setup": [
+        "doctor_edit",
+        "ingest_edit",
+        "identify_edit"
+      ],
+      "think": true,
+      "results": [
+        {
+          "status": "passed",
+          "sourceFrames": [
+            12,
+            71
+          ],
+          "retries": 0,
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "attempts": [
+            {
+              "finished": false,
+              "inputTokens": 1219,
+              "outputTokens": 311,
+              "loadMs": 2,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.5,
+                  "end": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "status": "passed",
+          "sourceFrames": [
+            0,
+            59
+          ],
+          "retries": 0,
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "attempts": [
+            {
+              "finished": false,
+              "inputTokens": 1301,
+              "outputTokens": 1273,
+              "loadMs": 2,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "set_scene_range",
+                  "start": 0,
+                  "end": 2.5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "alternate": {
+      "setup": [
+        "doctor_edit",
+        "ingest_edit",
+        "identify_edit"
+      ],
+      "think": true,
+      "results": [
+        {
+          "status": "passed",
+          "sourceFrames": [
+            6,
+            71
+          ],
+          "retries": 0,
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "attempts": [
+            {
+              "finished": false,
+              "inputTokens": 1223,
+              "outputTokens": 316,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.25,
+                  "end": 3
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "status": "passed",
+          "sourceFrames": [
+            0,
+            53
+          ],
+          "retries": 0,
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "attempts": [
+            {
+              "finished": false,
+              "inputTokens": 1310,
+              "outputTokens": 401,
+              "loadMs": 5,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "set_scene_range",
+                  "start": 0,
+                  "end": 2.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "date": "2026-12-28",
+  "scope": "Local Ollama decisions on synthetic media over Codex app-server and Claude Code loopback. Development iterations vary the action catalog and guidance. No provider inference or external release.",
+  "model": {
+    "name": "gemma4:latest",
+    "think": false,
+    "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+    "quantization": "Q4_K_M",
+    "ollama": "0.40.19"
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "note": "The local model on both clients shortened both edges. Each storyboard showed the correct ends of a 48-frame export. This exposed the need to classify wrong duration separately.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "storyboard",
+        "verifiedTurns": 0,
+        "decisions": 11,
+        "inputTokens": 19617,
+        "outputTokens": 434,
+        "modelLatencyMs": 22609,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 plan_edit unidentified",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok"
+        ],
+        "plans": [
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "storyboard",
+        "verifiedTurns": 0,
+        "decisions": 11,
+        "inputTokens": 19617,
+        "outputTokens": 434,
+        "modelLatencyMs": 12151,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 plan_edit unidentified",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok"
+        ],
+        "plans": [
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "trial": 2,
+      "note": "Absolute timestamp guidance fixed the initial cut. Repeated previews exhausted the second turn.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 29,
+        "inputTokens": 61213,
+        "outputTokens": 1218,
+        "modelLatencyMs": 43309,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 29,
+        "inputTokens": 61213,
+        "outputTokens": 1218,
+        "modelLatencyMs": 38956,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok",
+          "2 plan_edit ok"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 3,
+      "note": "The model invented scene IDs and exhausted the first turn.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 39510,
+        "outputTokens": 1804,
+        "modelLatencyMs": 62097,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT"
+        ],
+        "plans": []
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 39510,
+        "outputTokens": 1804,
+        "modelLatencyMs": 113814,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT"
+        ],
+        "plans": []
+      }
+    },
+    {
+      "trial": 4,
+      "note": "Duplicate feedback for successful previews did not address invalid IDs.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 39510,
+        "outputTokens": 1804,
+        "modelLatencyMs": 89370,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT"
+        ],
+        "plans": []
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 39510,
+        "outputTokens": 1804,
+        "modelLatencyMs": 108714,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT"
+        ],
+        "plans": []
+      }
+    },
+    {
+      "trial": 5,
+      "note": "Explicit discard allowed recovery after repeated invented IDs. Requests for index 60 on a 60-frame export ran out of steps.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 36668,
+        "outputTokens": 1046,
+        "modelLatencyMs": 95866,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit EDIT_FAILED",
+          "1 storyboard_edit EDIT_FAILED"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0.5
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 36668,
+        "outputTokens": 1046,
+        "modelLatencyMs": 71307,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit INVALID_EDIT",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit EDIT_FAILED",
+          "1 storyboard_edit EDIT_FAILED"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0.5
+          }
+        ]
+      }
+    },
+    {
+      "trial": 6,
+      "note": "Enumerating IDs fixed planning. Repeating a plan before discarding the pending preview failed the grant check.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 16,
+        "inputTokens": 26346,
+        "outputTokens": 542,
+        "modelLatencyMs": 62225,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 16,
+        "inputTokens": 26346,
+        "outputTokens": 542,
+        "modelLatencyMs": 50714,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 7,
+      "note": "The model discarded correct proposals, then tried planning with a preview pending.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 24,
+        "inputTokens": 39669,
+        "outputTokens": 744,
+        "modelLatencyMs": 39223,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 24,
+        "inputTokens": 39669,
+        "outputTokens": 744,
+        "modelLatencyMs": 40868,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 8,
+      "note": "The restricted preview decision still discarded correct proposals.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 24,
+        "inputTokens": 41911,
+        "outputTokens": 810,
+        "modelLatencyMs": 43594,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 24,
+        "inputTokens": 41911,
+        "outputTokens": 810,
+        "modelLatencyMs": 50309,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 discard_preview local",
+          "2 plan_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 9,
+      "note": "The model saved the follow-up after comparing the latest input and proposal in a separate context. It then requested another plan after its write grant ended. A packed replay failed the same grant check.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 17,
+        "inputTokens": 27080,
+        "outputTokens": 608,
+        "modelLatencyMs": 55958,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "grant",
+        "verifiedTurns": 1,
+        "decisions": 17,
+        "inputTokens": 27080,
+        "outputTokens": 608,
+        "modelLatencyMs": 36618,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 10,
+      "note": "Separate export context exposed a stale revision. The model inspected the first cut after saving the second and requested the older revision. The host refused before dispatch.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "failed",
+        "failure": "render-binding",
+        "verifiedTurns": 1,
+        "decisions": 19,
+        "inputTokens": 26149,
+        "outputTokens": 623,
+        "modelLatencyMs": 30859,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 doctor_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 render_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "failed",
+        "failure": "render-binding",
+        "verifiedTurns": 1,
+        "decisions": 19,
+        "inputTokens": 26149,
+        "outputTokens": 623,
+        "modelLatencyMs": 20514,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 doctor_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 render_edit rejected"
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "trial": 11,
+      "note": "Only the saved sibling and revision are offered to export and review.",
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "passed",
+        "verifiedTurns": 2,
+        "decisions": 23,
+        "inputTokens": 29127,
+        "outputTokens": 791,
+        "modelLatencyMs": 47871,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 doctor_edit ok",
+          "1 doctor_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 render_edit ok",
+          "2 audit_edit_export ok",
+          "2 storyboard_edit FRAME_UNAVAILABLE",
+          "2 storyboard_edit ok",
+          "2 finish local"
+        ],
+        "edits": [
+          {
+            "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 12,
+            "lastFrame": 71,
+            "frames": 60
+          },
+          {
+            "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 0,
+            "lastFrame": 59,
+            "frames": 60
+          }
+        ],
+        "storyboardRequests": [
+          {
+            "turn": 1,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              60
+            ],
+            "code": "FRAME_UNAVAILABLE"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          }
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "passed",
+        "verifiedTurns": 2,
+        "decisions": 23,
+        "inputTokens": 29127,
+        "outputTokens": 791,
+        "modelLatencyMs": 129936,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 doctor_edit ok",
+          "1 doctor_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 render_edit ok",
+          "2 audit_edit_export ok",
+          "2 storyboard_edit FRAME_UNAVAILABLE",
+          "2 storyboard_edit ok",
+          "2 finish local"
+        ],
+        "edits": [
+          {
+            "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 12,
+            "lastFrame": 71,
+            "frames": 60
+          },
+          {
+            "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 0,
+            "lastFrame": 59,
+            "frames": 60
+          }
+        ],
+        "storyboardRequests": [
+          {
+            "turn": 1,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              60
+            ],
+            "code": "FRAME_UNAVAILABLE"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          }
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "tests": 142,
+    "pass": 142,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "notes": [
+    "Focused tests overlap the integrated suite. A first MCP-only run exposed a stale rejection test for buffered reverse on macOS. The revised tests exercise actual reverse video, and both planning and rendering must still reject explicit zero-copy reverse.",
+    "The broader suite ran in a separate private snapshot with rebuilt Apple helpers. The packed host runs exercised the macOS ARM64 clients. Linux exercised packed consumers without host inference."
+  ],
+  "packed": {
+    "modelDecisions": {
+      "codex": {
+        "version": "codex-cli 0.174.0",
+        "status": "passed",
+        "verifiedTurns": 2,
+        "decisions": 23,
+        "inputTokens": 29145,
+        "outputTokens": 795,
+        "modelLatencyMs": 61345,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 doctor_edit ok",
+          "1 doctor_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 render_edit ok",
+          "2 audit_edit_export ok",
+          "2 storyboard_edit FRAME_UNAVAILABLE",
+          "2 storyboard_edit ok",
+          "2 finish local"
+        ],
+        "edits": [
+          {
+            "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 12,
+            "lastFrame": 71,
+            "frames": 60
+          },
+          {
+            "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 0,
+            "lastFrame": 59,
+            "frames": 60
+          }
+        ],
+        "storyboardRequests": [
+          {
+            "turn": 1,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              60
+            ],
+            "code": "FRAME_UNAVAILABLE"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          }
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      },
+      "claude": {
+        "version": "2.1.295 (Claude Code)",
+        "status": "passed",
+        "verifiedTurns": 2,
+        "decisions": 23,
+        "inputTokens": 29145,
+        "outputTokens": 795,
+        "modelLatencyMs": 121259,
+        "outcomes": [
+          "1 doctor_edit ok",
+          "1 switch_path local",
+          "1 doctor_edit ok",
+          "1 ingest_edit ok",
+          "1 identify_edit ok",
+          "1 plan_edit ok",
+          "1 apply_edit ok",
+          "1 doctor_edit ok",
+          "1 doctor_edit ok",
+          "1 render_edit ok",
+          "1 audit_edit_export ok",
+          "1 storyboard_edit ok",
+          "1 finish local",
+          "2 inspect_edit ok",
+          "2 inspect_edit ok",
+          "2 plan_edit ok",
+          "2 apply_edit ok",
+          "2 inspect_edit ok",
+          "2 render_edit ok",
+          "2 audit_edit_export ok",
+          "2 storyboard_edit FRAME_UNAVAILABLE",
+          "2 storyboard_edit ok",
+          "2 finish local"
+        ],
+        "edits": [
+          {
+            "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 12,
+            "lastFrame": 71,
+            "frames": 60
+          },
+          {
+            "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+            "sourceDigest": "1d979bf88356aca5d3da3567aa79b19c7968ffdffc921d32103bbbfd971b37e1",
+            "firstFrame": 0,
+            "lastFrame": 59,
+            "frames": 60
+          }
+        ],
+        "storyboardRequests": [
+          {
+            "turn": 1,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              60
+            ],
+            "code": "FRAME_UNAVAILABLE"
+          },
+          {
+            "turn": 2,
+            "frames": [
+              0,
+              59
+            ],
+            "code": "ok"
+          }
+        ],
+        "plans": [
+          {
+            "end": 3,
+            "id": "scene-001",
+            "op": "trim_scene",
+            "start": 0.5
+          },
+          {
+            "end": 2.5,
+            "id": "scene-001",
+            "op": "set_scene_range",
+            "start": 0
+          }
+        ]
+      }
+    },
+    "source": {
+      "commit": "a4cb922310f8711b18cdfe883bae36611d286349",
+      "dirty": true,
+      "lockSha256": "ac0978ff10524f71cd043e2b6eb9c30b94673e3d1296d3bbb47267831537ce90"
+    },
+    "skillSha256": "6e2ad46eb45408eaff0a1e9f02ee4a6208b73842e8d4cc2bb56ba223cc238d52",
+    "archives": [
+      {
+        "name": "render",
+        "file": "kitsra-kavio-render-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 123,
+        "sha256": "a577564ceedb2cf96d7fef0f0e3981c405b720045ac49f81c5616abaea5fb4aa"
+      },
+      {
+        "name": "cli",
+        "file": "kitsra-kavio-cli-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 31,
+        "sha256": "de0bdb71fe769e47be52c0847a1b69872e93df35964d237c5b3a2805853a4912"
+      },
+      {
+        "name": "mcp",
+        "file": "kitsra-kavio-mcp-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 50,
+        "sha256": "63bca132f538336c434ab61637f24442b08f07896b0824596ff95a1f0bc3e0cb"
+      }
+    ],
+    "platforms": [
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v25.2.1",
+        "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841"
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "node": "v24.15.0",
+        "sourceDigest": "fa86cd0aa2fe124fec240097f788d494c6c2e2d6b5519ee6ad110984c1b5b841"
+      }
+    ]
+  }
+}

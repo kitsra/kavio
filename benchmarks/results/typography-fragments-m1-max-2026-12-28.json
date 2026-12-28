@@ -1,0 +1,1267 @@
+{
+  "isolated": true,
+  "excluded": 1,
+  "binaryHash": "738987873d43a1435567b7d810aedd6744b97c8a635a2fe6eafb7dca4430c342",
+  "machine": {
+    "cpu": "Apple M1 Max",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "nativeVersion": "kavio-native 0.1.0 protocol=2 filmcraft=f03e21556d8e3a7155b91892d958debd5255d7af",
+  "ffmpegVersion": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "frames": 180,
+  "width": 960,
+  "height": 540,
+  "measuredRuns": 3,
+  "summary": [
+    {
+      "fixture": "fragment-motion",
+      "fidelityPassed": true,
+      "fixtureSha256": "45066893fa99ac7676cc9d0be20024155f4ca998bfa0333b36f4e481427f915f",
+      "psnrDb": 30.583946,
+      "nativeFps": 452.7440055832189,
+      "browserFps": 74.27547498941365,
+      "browserMadMs": 27.99870799999917,
+      "nativeMadMs": 29.791290999998637,
+      "browserMs": 2423.4109580000004,
+      "nativeMs": 397.57566700000007,
+      "speedup": 6.095471023884366,
+      "ssim": 0.991974
+    }
+  ],
+  "limitations": [
+    "Warm-up excluded; modes alternate order; software H.264 CRF18 through the same FFmpeg.",
+    "Full-frame SSIM includes background; text rasterization is not pixel-identical to Chromium.",
+    "Only this prototype feature subset is covered; no video layers, masks, custom fonts, or general effects."
+  ],
+  "runs": [
+    {
+      "fixture": "fragment-motion",
+      "mode": "browser-overlay",
+      "round": 0,
+      "warmup": true,
+      "wallMs": 2695.4974580000003,
+      "decodedFrames": 180,
+      "videoBitrate": 141790,
+      "bytes": 116083,
+      "timings": {
+        "requestedRenderMode": "browser-overlay",
+        "backendReason": "Explicitly selected browser-overlay.",
+        "renderMode": "browser-overlay",
+        "captureMs": 2636.8518750000003,
+        "browserOpenMs": 333.9068339999999,
+        "browserLaunches": 4,
+        "captureEvaluateMs": 762.5035040000012,
+        "captureScreenshotMs": 7097.573996999998,
+        "encodeMs": 2688.6382919999996,
+        "checksumMs": 1.0710840000001554,
+        "totalMs": 2694.7995410000003
+      }
+    },
+    {
+      "fixture": "fragment-motion",
+      "mode": "native",
+      "round": 0,
+      "warmup": true,
+      "wallMs": 875.3763750000007,
+      "decodedFrames": 180,
+      "videoBitrate": 134420,
+      "bytes": 110551,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 835.2008749999995,
+        "encodeMs": 865.0140000000001,
+        "checksumMs": 2.224333999999544,
+        "totalMs": 875.2825000000003
+      },
+      "native": {
+        "compositor": "cpu",
+        "firstFrameMs": 312.86670799999956,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 5,
+        "composites": 180
+      }
+    },
+    {
+      "fixture": "fragment-motion",
+      "mode": "native",
+      "round": 1,
+      "warmup": false,
+      "wallMs": 397.57566700000007,
+      "decodedFrames": 180,
+      "videoBitrate": 134420,
+      "bytes": 110551,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 363.12254200000007,
+        "encodeMs": 390.39208299999973,
+        "checksumMs": 1.7003749999994398,
+        "totalMs": 397.5194169999995
+      },
+      "native": {
+        "compositor": "cpu",
+        "firstFrameMs": 6.354000000000269,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 5,
+        "composites": 180
+      }
+    },
+    {
+      "fixture": "fragment-motion",
+      "mode": "browser-overlay",
+      "round": 1,
+      "warmup": false,
+      "wallMs": 2477.3873749999984,
+      "decodedFrames": 180,
+      "videoBitrate": 141790,
+      "bytes": 116083,
+      "timings": {
+        "requestedRenderMode": "browser-overlay",
+        "backendReason": "Explicitly selected browser-overlay.",
+        "renderMode": "browser-overlay",
+        "captureMs": 2437.777458999999,
+        "browserOpenMs": 190.1329999999998,
+        "browserLaunches": 4,
+        "captureEvaluateMs": 767.4690800000135,
+        "captureScreenshotMs": 7085.536876,
+        "encodeMs": 2476.10275,
+        "checksumMs": 0.5603329999994457,
+        "totalMs": 2477.358875
+      }
+    },
+    {
+      "fixture": "fragment-motion",
+      "mode": "browser-overlay",
+      "round": 2,
+      "warmup": false,
+      "wallMs": 2423.4109580000004,
+      "decodedFrames": 180,
+      "videoBitrate": 141790,
+      "bytes": 116083,
+      "timings": {
+        "requestedRenderMode": "browser-overlay",
+        "backendReason": "Explicitly selected browser-overlay.",
+        "renderMode": "browser-overlay",
+        "captureMs": 2391.1404589999984,
+        "browserOpenMs": 190.03670799999963,
+        "browserLaunches": 4,
+        "captureEvaluateMs": 624.5013699999763,
+        "captureScreenshotMs": 7153.391790000034,
+        "encodeMs": 2422.118666999999,
+        "checksumMs": 0.46495800000047893,
+        "totalMs": 2423.393167000002
+      }
+    },
+    {
+      "fixture": "fragment-motion",
+      "mode": "native",
+      "round": 2,
+      "warmup": false,
+      "wallMs": 352.8189999999995,
+      "decodedFrames": 180,
+      "videoBitrate": 134420,
+      "bytes": 110551,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 322.7073330000021,
+        "encodeMs": 348.32020900000134,
+        "checksumMs": 1.2092499999998836,
+        "totalMs": 352.7504170000029
+      },
+      "native": {
+        "compositor": "cpu",
+        "firstFrameMs": 6.3144999999967695,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 5,
+        "composites": 180
+      }
+    },
+    {
+      "fixture": "fragment-motion",
+      "mode": "native",
+      "round": 3,
+      "warmup": false,
+      "wallMs": 427.3669579999987,
+      "decodedFrames": 180,
+      "videoBitrate": 134420,
+      "bytes": 110551,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 393.23349999999846,
+        "encodeMs": 421.3577910000022,
+        "checksumMs": 1.2689590000009048,
+        "totalMs": 427.30875000000015
+      },
+      "native": {
+        "compositor": "cpu",
+        "firstFrameMs": 6.813958000002458,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 5,
+        "composites": 180
+      }
+    },
+    {
+      "fixture": "fragment-motion",
+      "mode": "browser-overlay",
+      "round": 3,
+      "warmup": false,
+      "wallMs": 2395.412250000001,
+      "decodedFrames": 180,
+      "videoBitrate": 141790,
+      "bytes": 116083,
+      "timings": {
+        "requestedRenderMode": "browser-overlay",
+        "backendReason": "Explicitly selected browser-overlay.",
+        "renderMode": "browser-overlay",
+        "captureMs": 2360.850458000001,
+        "browserOpenMs": 196.78891600000134,
+        "browserLaunches": 4,
+        "captureEvaluateMs": 592.6961980000306,
+        "captureScreenshotMs": 7045.721257999998,
+        "encodeMs": 2391.974833,
+        "checksumMs": 0.45824999999967986,
+        "totalMs": 2395.368125000001
+      }
+    }
+  ],
+  "excludedAttempts": [
+    {
+      "name": "fragment-motion",
+      "mode": "browser-overlay",
+      "round": 1,
+      "interference": [
+        "media"
+      ]
+    }
+  ],
+  "ink": [
+    {
+      "frame": 0,
+      "bands": [
+        {
+          "id": "cascade",
+          "reference": {
+            "sum": 0,
+            "box": null,
+            "center": null
+          },
+          "candidate": {
+            "sum": 0,
+            "box": null,
+            "center": null
+          }
+        },
+        {
+          "id": "trackingIn",
+          "reference": {
+            "sum": 0,
+            "box": null,
+            "center": null
+          },
+          "candidate": {
+            "sum": 0,
+            "box": null,
+            "center": null
+          }
+        },
+        {
+          "id": "highlightSweep",
+          "reference": {
+            "sum": 621348,
+            "box": [
+              332,
+              30,
+              625,
+              74
+            ],
+            "center": [
+              474.5343623862956,
+              49.382513502900146
+            ]
+          },
+          "candidate": {
+            "sum": 494445,
+            "box": [
+              333,
+              31,
+              625,
+              73
+            ],
+            "center": [
+              474.08793495737643,
+              49.96654835219286
+            ]
+          },
+          "unshifted": 0.12237484909835428,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.12237484909835428
+          }
+        },
+        {
+          "id": "typeOn",
+          "reference": {
+            "sum": 46499,
+            "box": [
+              391,
+              31,
+              417,
+              64
+            ],
+            "center": [
+              403.8382545861201,
+              41.73177917804684
+            ]
+          },
+          "candidate": {
+            "sum": 39172,
+            "box": [
+              392,
+              31,
+              417,
+              64
+            ],
+            "center": [
+              404.03091493924234,
+              41.712600837332786
+            ]
+          },
+          "unshifted": 0.08914335072544965,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.08914335072544965
+          }
+        },
+        {
+          "id": "scramble",
+          "reference": {
+            "sum": 41769,
+            "box": [
+              400,
+              31,
+              420,
+              64
+            ],
+            "center": [
+              404.4051569345687,
+              51.026335320452965
+            ]
+          },
+          "candidate": {
+            "sum": 33872,
+            "box": [
+              401,
+              31,
+              421,
+              64
+            ],
+            "center": [
+              405.5655999055267,
+              51.5170347189419
+            ]
+          },
+          "unshifted": 0.22002617628005972,
+          "best": {
+            "dx": 1,
+            "dy": 0,
+            "residual": 0.10643698523287637
+          }
+        }
+      ]
+    },
+    {
+      "frame": 10,
+      "bands": [
+        {
+          "id": "cascade",
+          "reference": {
+            "sum": 9352,
+            "box": null,
+            "center": [
+              390.3791702309666,
+              57.6545124037639
+            ]
+          },
+          "candidate": {
+            "sum": 6732,
+            "box": null,
+            "center": [
+              387.5479797979798,
+              58.03193701723114
+            ]
+          },
+          "unshifted": 0.22904750062173584,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.22904750062173584
+          }
+        },
+        {
+          "id": "trackingIn",
+          "reference": {
+            "sum": 1455,
+            "box": null,
+            "center": [
+              486.3175257731959,
+              47.93883161512027
+            ]
+          },
+          "candidate": {
+            "sum": 917,
+            "box": null,
+            "center": [
+              486.4852780806979,
+              48.653217011995636
+            ]
+          },
+          "unshifted": 0.28667790893760536,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.28667790893760536
+          }
+        },
+        {
+          "id": "highlightSweep",
+          "reference": {
+            "sum": 621206,
+            "box": [
+              332,
+              30,
+              625,
+              74
+            ],
+            "center": [
+              474.54075298693186,
+              49.3788550014005
+            ]
+          },
+          "candidate": {
+            "sum": 494276,
+            "box": [
+              333,
+              31,
+              625,
+              73
+            ],
+            "center": [
+              474.12043473686765,
+              49.96757681942882
+            ]
+          },
+          "unshifted": 0.12249771847506274,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.12249771847506274
+          }
+        },
+        {
+          "id": "typeOn",
+          "reference": {
+            "sum": 153261,
+            "box": [
+              391,
+              30,
+              466,
+              64
+            ],
+            "center": [
+              430.66716255276947,
+              46.692870332308935
+            ]
+          },
+          "candidate": {
+            "sum": 121802,
+            "box": [
+              392,
+              30,
+              466,
+              64
+            ],
+            "center": [
+              430.08487545360504,
+              46.75800068964385
+            ]
+          },
+          "unshifted": 0.11721314753347412,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.11721314753347412
+          }
+        },
+        {
+          "id": "scramble",
+          "reference": {
+            "sum": 267377,
+            "box": [
+              385,
+              30,
+              500,
+              65
+            ],
+            "center": [
+              438.74564005131333,
+              47.130695609570004
+            ]
+          },
+          "candidate": {
+            "sum": 205764,
+            "box": [
+              386,
+              31,
+              500,
+              65
+            ],
+            "center": [
+              438.96914912229545,
+              47.38906708656519
+            ]
+          },
+          "unshifted": 0.14046764072443518,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.14046764072443518
+          }
+        }
+      ]
+    },
+    {
+      "frame": 20,
+      "bands": [
+        {
+          "id": "cascade",
+          "reference": {
+            "sum": 149341,
+            "box": [
+              335,
+              37,
+              448,
+              77
+            ],
+            "center": [
+              454.65997950998053,
+              55.796452414273375
+            ]
+          },
+          "candidate": {
+            "sum": 112548,
+            "box": [
+              335,
+              37,
+              447,
+              77
+            ],
+            "center": [
+              451.49537974908486,
+              56.07766464086434
+            ]
+          },
+          "unshifted": 0.1499910267326997,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.1499910267326997
+          }
+        },
+        {
+          "id": "trackingIn",
+          "reference": {
+            "sum": 42839,
+            "box": [
+              479,
+              33,
+              492,
+              64
+            ],
+            "center": [
+              485.21641494899507,
+              47.27675716053129
+            ]
+          },
+          "candidate": {
+            "sum": 32145,
+            "box": [
+              480,
+              34,
+              491,
+              64
+            ],
+            "center": [
+              483.24856120703066,
+              47.50172655156323
+            ]
+          },
+          "unshifted": 0.15600661474447886,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.15600661474447886
+          }
+        },
+        {
+          "id": "highlightSweep",
+          "reference": {
+            "sum": 621259,
+            "box": [
+              332,
+              30,
+              625,
+              74
+            ],
+            "center": [
+              474.5396976140386,
+              49.37837842188202
+            ]
+          },
+          "candidate": {
+            "sum": 494232,
+            "box": [
+              333,
+              31,
+              625,
+              73
+            ],
+            "center": [
+              474.09833438547076,
+              49.96869284060927
+            ]
+          },
+          "unshifted": 0.12252093472739811,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.12252093472739811
+          }
+        },
+        {
+          "id": "typeOn",
+          "reference": {
+            "sum": 241666,
+            "box": [
+              391,
+              30,
+              503,
+              65
+            ],
+            "center": [
+              451.46672266682117,
+              47.764124866551356
+            ]
+          },
+          "candidate": {
+            "sum": 192796,
+            "box": [
+              392,
+              30,
+              503,
+              64
+            ],
+            "center": [
+              451.36393908587314,
+              47.87677648913878
+            ]
+          },
+          "unshifted": 0.11517693146926544,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.11517693146926544
+          }
+        },
+        {
+          "id": "scramble",
+          "reference": {
+            "sum": 501162,
+            "box": [
+              376,
+              30,
+              587,
+              65
+            ],
+            "center": [
+              483.9170268296479,
+              46.97981091942326
+            ]
+          },
+          "candidate": {
+            "sum": 399916,
+            "box": [
+              376,
+              31,
+              587,
+              64
+            ],
+            "center": [
+              482.77167205113074,
+              47.260467198111606
+            ]
+          },
+          "unshifted": 0.120244862264976,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.120244862264976
+          }
+        }
+      ]
+    },
+    {
+      "frame": 90,
+      "bands": [
+        {
+          "id": "cascade",
+          "reference": {
+            "sum": 600531,
+            "box": [
+              334,
+              31,
+              628,
+              74
+            ],
+            "center": [
+              480.50743258882557,
+              51.28119447622188
+            ]
+          },
+          "candidate": {
+            "sum": 469374,
+            "box": [
+              335,
+              31,
+              628,
+              73
+            ],
+            "center": [
+              479.7225943490692,
+              51.527413107671066
+            ]
+          },
+          "unshifted": 0.1257747183161122,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.1257747183161122
+          }
+        },
+        {
+          "id": "trackingIn",
+          "reference": {
+            "sum": 197369,
+            "box": [
+              436,
+              30,
+              524,
+              65
+            ],
+            "center": [
+              482.6019385009804,
+              47.14849343108594
+            ]
+          },
+          "candidate": {
+            "sum": 158342,
+            "box": [
+              436,
+              30,
+              524,
+              65
+            ],
+            "center": [
+              482.1037753722954,
+              47.22941481097877
+            ]
+          },
+          "unshifted": 0.11295967794080031,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.11295967794080031
+          }
+        },
+        {
+          "id": "highlightSweep",
+          "reference": {
+            "sum": 619902,
+            "box": [
+              332,
+              30,
+              625,
+              74
+            ],
+            "center": [
+              475.93735945359106,
+              49.5016357424238
+            ]
+          },
+          "candidate": {
+            "sum": 494172,
+            "box": [
+              333,
+              31,
+              625,
+              74
+            ],
+            "center": [
+              475.8551051051051,
+              49.87238451389395
+            ]
+          },
+          "unshifted": 0.11900825259363379,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.11900825259363379
+          }
+        },
+        {
+          "id": "typeOn",
+          "reference": {
+            "sum": 379420,
+            "box": [
+              391,
+              30,
+              568,
+              65
+            ],
+            "center": [
+              482.8519160824416,
+              48.47630330504454
+            ]
+          },
+          "candidate": {
+            "sum": 302154,
+            "box": [
+              392,
+              30,
+              568,
+              65
+            ],
+            "center": [
+              482.5436267598642,
+              48.65066489273681
+            ]
+          },
+          "unshifted": 0.11642169448951989,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.11642169448951989
+          }
+        },
+        {
+          "id": "scramble",
+          "reference": {
+            "sum": 361247,
+            "box": [
+              398,
+              30,
+              564,
+              65
+            ],
+            "center": [
+              478.7193056274516,
+              48.93713719421891
+            ]
+          },
+          "candidate": {
+            "sum": 284980,
+            "box": [
+              400,
+              30,
+              562,
+              65
+            ],
+            "center": [
+              477.9343603059864,
+              49.17992841602919
+            ]
+          },
+          "unshifted": 0.19142035229106802,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.19142035229106802
+          }
+        }
+      ]
+    },
+    {
+      "frame": 179,
+      "bands": [
+        {
+          "id": "cascade",
+          "reference": {
+            "sum": 600531,
+            "box": [
+              334,
+              31,
+              628,
+              74
+            ],
+            "center": [
+              480.50743258882557,
+              51.28119447622188
+            ]
+          },
+          "candidate": {
+            "sum": 469253,
+            "box": [
+              335,
+              31,
+              628,
+              73
+            ],
+            "center": [
+              479.701936908235,
+              51.52934770795285
+            ]
+          },
+          "unshifted": 0.1259600068798935,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.1259600068798935
+          }
+        },
+        {
+          "id": "trackingIn",
+          "reference": {
+            "sum": 197369,
+            "box": [
+              436,
+              30,
+              524,
+              65
+            ],
+            "center": [
+              482.6019385009804,
+              47.14849343108594
+            ]
+          },
+          "candidate": {
+            "sum": 158510,
+            "box": [
+              436,
+              30,
+              524,
+              65
+            ],
+            "center": [
+              482.1393413664753,
+              47.23148066368052
+            ]
+          },
+          "unshifted": 0.11265345805737348,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.11265345805737348
+          }
+        },
+        {
+          "id": "highlightSweep",
+          "reference": {
+            "sum": 619499,
+            "box": [
+              332,
+              30,
+              625,
+              74
+            ],
+            "center": [
+              477.07906227451537,
+              49.40570848379093
+            ]
+          },
+          "candidate": {
+            "sum": 494154,
+            "box": [
+              333,
+              31,
+              625,
+              73
+            ],
+            "center": [
+              477.5193805979512,
+              49.926110079044186
+            ]
+          },
+          "unshifted": 0.12074048199933018,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.12074048199933018
+          }
+        },
+        {
+          "id": "typeOn",
+          "reference": {
+            "sum": 379420,
+            "box": [
+              391,
+              30,
+              568,
+              65
+            ],
+            "center": [
+              482.8519160824416,
+              48.47630330504454
+            ]
+          },
+          "candidate": {
+            "sum": 302090,
+            "box": [
+              392,
+              30,
+              568,
+              65
+            ],
+            "center": [
+              482.53728028071106,
+              48.6500612400278
+            ]
+          },
+          "unshifted": 0.11652653666123758,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.11652653666123758
+          }
+        },
+        {
+          "id": "scramble",
+          "reference": {
+            "sum": 361280,
+            "box": [
+              398,
+              30,
+              564,
+              65
+            ],
+            "center": [
+              478.72677424712134,
+              48.93640666519043
+            ]
+          },
+          "candidate": {
+            "sum": 284989,
+            "box": [
+              400,
+              30,
+              562,
+              65
+            ],
+            "center": [
+              477.93225352557465,
+              49.179354290867366
+            ]
+          },
+          "unshifted": 0.19137387063281697,
+          "best": {
+            "dx": 0,
+            "dy": 0,
+            "residual": 0.19137387063281697
+          }
+        }
+      ]
+    }
+  ],
+  "beforeCorrectionFinalInk": {
+    "frame": 179,
+    "bands": [
+      {
+        "id": "cascade",
+        "reference": {
+          "sum": 600531,
+          "box": [
+            334,
+            31,
+            628,
+            74
+          ],
+          "center": [
+            480.50743258882557,
+            51.28119447622188
+          ]
+        },
+        "candidate": {
+          "sum": 469554,
+          "box": [
+            334,
+            32,
+            628,
+            74
+          ],
+          "center": [
+            479.615467017638,
+            52.50758805164049
+          ]
+        },
+        "unshifted": 0.2220898339851507,
+        "best": {
+          "dx": 0,
+          "dy": 1,
+          "residual": 0.14651452921964148
+        }
+      },
+      {
+        "id": "trackingIn",
+        "reference": {
+          "sum": 197369,
+          "box": [
+            436,
+            30,
+            524,
+            65
+          ],
+          "center": [
+            482.6019385009804,
+            47.14849343108594
+          ]
+        },
+        "candidate": {
+          "sum": 158779,
+          "box": [
+            436,
+            31,
+            524,
+            66
+          ],
+          "center": [
+            482.1609154863049,
+            48.224425144383076
+          ]
+        },
+        "unshifted": 0.20225299594550583,
+        "best": {
+          "dx": 0,
+          "dy": 1,
+          "residual": 0.11266664420409489
+        }
+      },
+      {
+        "id": "highlightSweep",
+        "reference": {
+          "sum": 619499,
+          "box": [
+            332,
+            30,
+            625,
+            74
+          ],
+          "center": [
+            477.07906227451537,
+            49.40570848379093
+          ]
+        },
+        "candidate": {
+          "sum": 495215,
+          "box": [
+            333,
+            32,
+            625,
+            74
+          ],
+          "center": [
+            477.7185767797825,
+            50.667534303282416
+          ]
+        },
+        "unshifted": 0.16846473624624791,
+        "best": {
+          "dx": 0,
+          "dy": 1,
+          "residual": 0.12455033308992258
+        }
+      },
+      {
+        "id": "typeOn",
+        "reference": {
+          "sum": 379420,
+          "box": [
+            391,
+            30,
+            568,
+            65
+          ],
+          "center": [
+            482.8519160824416,
+            48.47630330504454
+          ]
+        },
+        "candidate": {
+          "sum": 302328,
+          "box": [
+            391,
+            31,
+            568,
+            66
+          ],
+          "center": [
+            482.27253181974544,
+            49.62912465931042
+          ]
+        },
+        "unshifted": 0.21602410274764283,
+        "best": {
+          "dx": 0,
+          "dy": 1,
+          "residual": 0.13164981782124774
+        }
+      },
+      {
+        "id": "scramble",
+        "reference": {
+          "sum": 361280,
+          "box": [
+            398,
+            30,
+            564,
+            65
+          ],
+          "center": [
+            478.72677424712134,
+            48.93640666519043
+          ]
+        },
+        "candidate": {
+          "sum": 285028,
+          "box": [
+            400,
+            31,
+            562,
+            66
+          ],
+          "center": [
+            477.8280695229942,
+            50.14452615181666
+          ]
+        },
+        "unshifted": 0.28985561063765264,
+        "best": {
+          "dx": 0,
+          "dy": 1,
+          "residual": 0.20921603941154987
+        }
+      }
+    ]
+  }
+}

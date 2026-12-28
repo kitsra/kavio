@@ -38,6 +38,7 @@ test("basic example resource is a valid-looking composition", () => {
 test("enums resource is valid JSON", () => {
   const r = resources.find((x) => x.uri === "kavio://enums.json");
   assert.ok(JSON.parse(r.read()).layerType.length >= 1);
+  assert.ok(JSON.parse(r.read()).easing.includes("hold"));
 });
 
 test("motion support resource exposes transition support and budgets", () => {
@@ -57,9 +58,63 @@ test("motion support resource exposes transition support and budgets", () => {
   assert.equal(support.transitionSeries.coreEvaluation, "stable");
   assert.equal(support.transitionSeries.browserPreview, "stable");
   assert.equal(support.transitionSeries.opaqueVideoRender, "stable");
-  assert.equal(support.effects.blur.opaqueVideoRender, "unsupported");
+  assert.equal(support.effects.blur.opaqueVideoRender, "experimental");
+  assert.equal(support.effects.tint.rustCpu, "experimental");
+  assert.deepEqual(support.nativePrototype.subjectCrop.static, ["software","software-prefetch","videotoolbox"]);
+  assert.deepEqual(support.nativePrototype.subjectCrop.animated,["software","software-prefetch","videotoolbox"]);
+  assert.equal(support.nativePrototype.subjectCrop.maxSamples,8192);
+  assert.deepEqual(support.nativePrototype.naturalSize.videoDecoders, ["software", "software-prefetch", "videotoolbox"]);
+  const vt=support.nativePrototype.videoToolboxInputSupport;
+  assert.deepEqual(vt.displayRotationDegrees,[0,90,180,270]);
+  assert.equal(vt.reflectedDisplayMatrix,false);
+  assert.equal(vt.requiresMatchingConstantFrameRate,false);
+  assert.equal(vt.variableFrameRate,true);
+  assert.equal(vt.sampleSelection,"active-at-output-timestamp");
+  assert.equal(vt.standalone.hevc.bitDepth,8);
+  assert.deepEqual(vt.standalone.hevc.transfer,["bt709","iec61966-2-1"]);
+  assert.equal(vt.standalone.reorderedFrames,"bounded");
+  assert.equal(vt.standalone.maxExtraReorderSurfacesPerLayer,3);
+  assert.equal(vt.standalone.reorderBudgetBytes,96*1024*1024);
+  assert.equal(vt.sharedMetal.reorderedFrames,"bounded");
+  assert.equal(vt.standalone.trimmedLoops,true);
+  assert.equal(vt.sharedMetal.trimmedLoops,true);
+  assert.equal(vt.sharedMetal.maxLoopFrames,120);
+  assert.equal(vt.sharedMetal.loopCacheBytes,128*1024*1024);
+  assert.equal(vt.standalone.reverse,true);
+  assert.equal(vt.standalone.reverseWindowBytes,128*1024*1024);
+  assert.equal(vt.sharedMetal.reverse,false);
+  assert.deepEqual(vt.fit,["cover","fill","contain","none"]);
+  assert.ok(support.nativePrototype.blendModes.includes("hard-light"));
+  assert.ok(support.nativePrototype.rectangles.includes("radial gradient"));
+  assert.equal(support.nativePrototype.fontFallback.maxFaces,16);
+  assert.equal(support.nativePrototype.fontFallback.selection,"first-common-face");
+  assert.deepEqual(support.nativePrototype.textGradient.kinds, ["linear", "radial"]);
+  assert.equal(support.nativePrototype.textLayout.explicitBreaks,true);
+  assert.equal(support.nativePrototype.textLayout.positiveLineClamp,true);
+  assert.equal(support.nativePrototype.textLayout.captionCharacterLimit,true);
+  assert.deepEqual(support.nativePrototype.textLayout.directions, ["ltr", "rtl"]);
+  assert.ok(support.nativePrototype.layers.includes("circle"));
+  assert.equal(support.nativePrototype.circle.radius, "derived");
+  assert.ok(support.nativePrototype.captionSafeAreas.includes("bottom"));
+  assert.ok(support.nativePrototype.metalReveals.includes("tiles"));
+  for (const kind of ["scramble","cascade","trackingIn","highlightSweep"])
+    assert.deepEqual(support.nativePrototype.textMotion[kind], ["char","word","line","none"]);
+  assert.equal(support.nativePrototype.fragmentPaint.maxSimultaneous,128);
+  assert.deepEqual(support.nativePrototype.fragmentPaint.sweepColors,["hex","rgb()","rgba()","transparent"]);
+  assert.deepEqual(support.nativePrototype.audioAutomation.pan, [-1,1]);
+  assert.deepEqual(support.nativePrototype.subtitleFiles.formats, ["srt","vtt"]);
+  assert.deepEqual(support.nativePrototype.textMotion.typeOn, ["char","word","line","none"]);
+  assert.equal(support.effects.blur.metal, "experimental");
+  assert.equal(support.nativePrototype.metalBlur.maxScratchBytes, 256 * 1024 * 1024);
+  assert.equal(support.effects.blur.nativeRender, "experimental");
+  for (const effect of ["brightness","contrast","saturate","tint"])
+    assert.equal(support.effects[effect].metal, "experimental");
   assert.deepEqual(support.masks.shape.stable, ["rect", "circle", "diamond"]);
+  for (const kind of ["shape", "asset", "procedural"]) assert.equal(support.masks[kind].pngSequenceRender, "experimental");
+  assert.equal(support.masks.shape.nativeRender, "experimental");
+  assert.equal(support.masks.asset.nativeRender, "experimental");
   assert.equal(support.masks.asset.unsupported.includes("video-luma"), true);
+  assert.equal(support.masks.procedural.nativeRender, "experimental");
   assert.equal(support.masks.procedural.stable.includes("scanlines"), true);
   assert.equal(typeof support.performanceBudgets.maxBlurRadius, "number");
   assert.equal(typeof support.performanceBudgets.maxMaskedLayers, "number");

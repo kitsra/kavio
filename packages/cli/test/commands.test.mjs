@@ -3,6 +3,13 @@ import test from "node:test";
 
 import { fixturePath, runCli, spawnCli, waitForStdout } from "./helpers/run-cli.mjs";
 
+test("native render mode reaches native capability preflight", async () => {
+  const result = await runCli(["render", fixturePath("native-unsupported.json"), "--render-mode", "native", "--json"]);
+  assert.equal(result.status, 1);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.outputs[0].errors[0].code, "ASSET_UNSUPPORTED");
+});
+
 test("prints help for the default command", async () => {
   const result = await runCli([]);
 
@@ -16,6 +23,7 @@ test("prints help for the default command", async () => {
   assert.match(result.stdout, /preview\s+Start a local browser preview server/);
   assert.match(result.stdout, /--render-mode <mode>/);
   assert.match(result.stdout, /--capture-parallelism <n>/);
+  assert.match(result.stdout, /--encoder <name>/);
   assert.equal(result.stderr, "");
 });
 
@@ -100,6 +108,7 @@ test("inspect recommends FFmpeg-direct for eligible compositions", async () => {
   const payload = JSON.parse(result.stdout);
 
   assert.equal(result.status, 0);
+  assert.equal(payload.summary.renderBackends.presets[0].automatic.renderMode, "ffmpeg-direct");
   assert.equal(payload.summary.directRender.eligible, true);
   assert.equal(payload.summary.directRender.recommendedMode, "ffmpeg-direct");
   assert.match(payload.summary.directRender.reason, /eligible.*--render-mode ffmpeg-direct/i);
@@ -339,6 +348,43 @@ test("render accepts auto mode and validates capture parallelism", async () => {
   assert.match(JSON.parse(invalidResult.stdout).errors[0].message, /--capture-parallelism must be a positive integer/);
 });
 
+test("render validates the hardware encoder option before rendering", async () => {
+  const invalid = await runCli([
+    "--json",
+    "render",
+    fixturePath("valid-composition.json"),
+    "--encoder",
+    "gpu"
+  ]);
+  assert.notEqual(invalid.status, 0);
+  assert.match(JSON.parse(invalid.stdout).errors[0].message, /--encoder must be software or videotoolbox/);
+});
+
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+
+test("render rejects an unknown video decoder", async () => {
+  const result = await runCli(["render", fixturePath("native-unsupported.json"), "--decoder", "invalid", "--json"]);
+  assert.notEqual(result.status, 0);
+  assert.match(JSON.parse(result.stdout).errors[0].message, /--decoder must be software, software-prefetch or videotoolbox/);
+});
+
+test("native CPU checkpoint flag reuses validated ranges across CLI invocations",async t=>{
+  const {existsSync}=await import("node:fs");
+  const {mkdtemp,rm}=await import("node:fs/promises");
+  const {join}=await import("node:path");
+  const {tmpdir}=await import("node:os");
+  const file=fixturePath("direct-render-composition.json");
+  const invalid=await runCli(["render",file,"--native-checkpoints","--json"]);
+  assert.equal(invalid.status,1);
+  assert.match(invalid.stdout,/requires render --render-mode native/);
+  if(!existsSync(process.env.KAVIO_NATIVE_BINARY ?? new URL("../../../native/target/release/kavio-native",import.meta.url))) return t.skip("Build Rust first");
+  const dir=await mkdtemp(join(tmpdir(),"kavio-cli-ranges-"));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  for (const hits of [0,1]) {
+    const result=await runCli(["render",file,"--render-mode","native","--native-checkpoints","--out",dir,"--json"]);
+    assert.equal(result.status,0,result.stdout+result.stderr);
+    assert.equal(JSON.parse(result.stdout).outputs[0].native.checkpoints.hits,hits);
+  }
+});

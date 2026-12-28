@@ -1,0 +1,114 @@
+{
+  "subtitle-interchange.test.mjs": {
+    "FFmpeg reads srt captions at 24 fps": [],
+    "FFmpeg reads vtt captions at 24 fps": [],
+    "FFmpeg reads ass captions at 24 fps": [],
+    "FFmpeg reads srt captions at 30 fps": [],
+    "FFmpeg reads vtt captions at 30 fps": [],
+    "FFmpeg reads ass captions at 30 fps": [],
+    "FFmpeg reads srt captions at 60 fps": [],
+    "FFmpeg reads vtt captions at 60 fps": [],
+    "FFmpeg reads ass captions at 60 fps": []
+  },
+  "corpus.test.mjs": {
+    "all composition presets retain decoded timing and RGBA pixels": [
+      "valid-basic reels browser-overlay",
+      "valid-masks preview browser-overlay",
+      "native-transitions transition-gallery browser-overlay",
+      "native-transitions transition-gallery cpu",
+      "native-renderer native-demo browser-overlay",
+      "native-renderer native-demo cpu",
+      "quote-card square-card browser-overlay",
+      "quote-card story-card browser-overlay",
+      "quote-card transparent-card browser-overlay",
+      "visual-fixtures/fixed-frame golden-sequence browser-overlay",
+      "visual-fixtures/fixed-frame poster browser-overlay",
+      "transition-series transition-series browser-overlay",
+      "masks-text-motion masks-text-motion browser-overlay",
+      "motion-showcase motion-showcase browser-overlay",
+      "video-pip pip-landscape browser-overlay",
+      "basic-json instagram-reels-9x16 browser-overlay",
+      "basic-json tiktok-9x16 browser-overlay",
+      "basic-json youtube-shorts-9x16 browser-overlay",
+      "basic-json facebook-reels-9x16 browser-overlay",
+      "basic-json square-1x1 browser-overlay",
+      "basic-json portrait-4x5 browser-overlay",
+      "basic-json landscape-16x9 browser-overlay",
+      "kavio-promo/generated kavio-instagram-reel-source browser-overlay"
+    ]
+  },
+  "freeze.test.mjs": {
+    "the reviewed candidate, runtime types, validator and fixtures move together": [],
+    "each earlier candidate schema still matches its original review": []
+  },
+  "migrate.test.mjs": {
+    "candidate freezes the 0.1 field set, required keys and defaults": [],
+    "round trip and stable readers agree on packages/schema/test/fixtures/valid-basic.json": [],
+    "round trip and stable readers agree on packages/schema/test/fixtures/valid-masks.json": [],
+    "round trip and stable readers agree on examples/native-transitions/composition.json": [],
+    "round trip and stable readers agree on examples/native-renderer/composition.json": [],
+    "round trip and stable readers agree on examples/quote-card/composition.json": [],
+    "round trip and stable readers agree on examples/visual-fixtures/fixed-frame/composition.json": [],
+    "round trip and stable readers agree on examples/transition-series/composition.json": [],
+    "round trip and stable readers agree on examples/masks-text-motion/composition.json": [],
+    "round trip and stable readers agree on examples/motion-showcase/composition.json": [],
+    "round trip and stable readers agree on examples/video-pip/composition.json": [],
+    "round trip and stable readers agree on examples/basic-json/composition.json": [],
+    "round trip and stable readers agree on examples/kavio-promo/generated/composition.json": [],
+    "invalid inputs cannot pass via no-op migration, overrides or inherited names": [],
+    "PNG frame selection survives conversion and stays inside the source timeline": [],
+    "the first candidate remains readable and refuses lossy envelope downgrades": [],
+    "the runtime mix limit applies in both directions, including candidate input": [],
+    "both earlier versions reject stereo pan with its track path": [],
+    "authored and normalized mixes survive round trips and cannot silently downgrade": [],
+    "downgrade reports every mix, automation and pan loss together": []
+  },
+  "playback.test.mjs": {
+    "decoded frames and audio survive candidate conversion on each selected backend": [
+      "ffmpeg-direct",
+      "browser-overlay",
+      "cpu"
+    ],
+    "candidate mixing preserves authored stereo amplitudes and the normalized default": [
+      "ffmpeg-direct",
+      "browser-overlay",
+      "cpu"
+    ]
+  },
+  "semantics.test.mjs": {
+    "earlier candidates refuse every outgoing hold, including nested timing": [],
+    "nested sequence and stagger preserve frame positions and canonical effect order": [
+      "browser-overlay",
+      "cpu"
+    ],
+    "hold followed by linear motion preserve frame positions and canonical effect order": [
+      "browser-overlay",
+      "cpu"
+    ],
+    "older readers cannot silently discard gradients or blend modes": [],
+    "linear multiply and radial screen survive candidate playback": [
+      "browser-overlay",
+      "cpu"
+    ],
+    "subtitle assets retain relative paths and exact cue boundaries": [
+      "browser-overlay",
+      "cpu"
+    ],
+    "circle, paragraph direction and font stack conversions preserve registered literal names": [],
+    "circle corners, center and visible directed text survive candidate conversion": [
+      "browser-overlay",
+      "cpu"
+    ],
+    "style gradients are atomic in presets and all earlier readers report every incompatible path": [],
+    "text and caption ink survives conversion and uses the selected export paint": [
+      "browser-overlay",
+      "cpu"
+    ],
+    "luminance masks require candidate seven and earlier alpha defaults still round-trip": [],
+    "older readers reject inverted asset masks on input and report all downgrade paths": [],
+    "candidate image masks preserve alpha and brightness in decoded pixels": [
+      "browser-overlay",
+      "cpu"
+    ]
+  }
+}

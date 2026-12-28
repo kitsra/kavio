@@ -1,0 +1,9 @@
+# Builds use only sources checked by scripts/prepare-native-deps.py.
+[net]
+offline = true
+
+[source.crates-io]
+replace-with = "age-reviewed"
+
+[source.age-reviewed]
+directory = "vendor/registry"

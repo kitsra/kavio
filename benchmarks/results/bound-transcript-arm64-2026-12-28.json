@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local development snapshot. The speech runs use generated English on macOS. No pilot footage or human review.",
+  "source": {
+    "commit": "a4cb922310f8711b18cdfe883bae36611d286349",
+    "dirty": true,
+    "lockSha256": "ac0978ff10524f71cd043e2b6eb9c30b94673e3d1296d3bbb47267831537ce90"
+  },
+  "packages": [
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 123,
+      "sha256": "1d8897b7a1a020b18100bf170761604dd9648fe03b8c3c391833f0ae83ace810"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 31,
+      "sha256": "e515e67b6a142922ccf86f85aad51d0dd314b5993a496e67eed1c3f0869d9d30"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "b6e0ad56f0a8337bd03cfb558d7047da437685d2b9c0d790f40237f4562b1f18"
+    }
+  ],
+  "integrated": {
+    "tests": 683,
+    "pass": 683,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "pythonTests": 21,
+  "packedConsumers": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v25.2.1",
+      "python": "3.9.6",
+      "sourceSha256": "c993c56f809ffde1d748dc3a99dd21c8318eea96873887326bb83198682e714b",
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f"
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "node": "v24.15.0",
+      "python": "3.12.3",
+      "sourceSha256": "c993c56f809ffde1d748dc3a99dd21c8318eea96873887326bb83198682e714b",
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+      "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f"
+    }
+  ],
+  "controls": [
+    "CLI, MCP stdio, Python ZIP and extracted wheel refused a mismatched source without publishing a project",
+    "SDK accepted a relocated copy and MCP accepted mixed plain and bound transcripts in source order",
+    "SDK rejected replacement during transcription and handled audio-only and silent inputs"
+  ],
+  "speech": {
+    "task": "05",
+    "fixture": "Samantha 150 wpm, synthetic English",
+    "inference": {
+      "id": "inference",
+      "available": true,
+      "evidence": "offline-inference",
+      "version": "1.2.1"
+    },
+    "beforeWords": 15,
+    "afterWords": 14,
+    "removed": {
+      "index": 5,
+      "start": 1.64,
+      "end": 2.22
+    },
+    "reusedWords": 14,
+    "fps": 30,
+    "beforeFrames": 185,
+    "afterFrames": 167,
+    "sampleRate": 8000,
+    "neighbors": [
+      {
+        "correlation": 0.9999966526655872,
+        "offsetSamples": 0
+      },
+      {
+        "correlation": 0.999997045844607,
+        "offsetSamples": -160
+      }
+    ],
+    "revision": "176f7b47da773d2b6eae6b8c35fd581fc269d1497207321895b4825765ee20f3",
+    "sourceSha256": "e9ed71ae3a75306c47982b1913667955472c15ba0e1f2b16f1df7914e80523bd",
+    "outputSha256": "3e937750cfb0a2d7413b524ba43f0b6ebf553746b9a4a3ad0714f8f850dded5e",
+    "calls": [
+      {
+        "command": "doctor",
+        "elapsedMs": 9040
+      },
+      {
+        "command": "edit",
+        "elapsedMs": 9306
+      },
+      {
+        "command": "edit-inspect",
+        "elapsedMs": 93
+      },
+      {
+        "command": "edit-apply",
+        "elapsedMs": 93
+      },
+      {
+        "command": "edit-apply",
+        "elapsedMs": 99
+      },
+      {
+        "command": "edit-render",
+        "elapsedMs": 799
+      },
+      {
+        "command": "audit-media",
+        "elapsedMs": 202
+      },
+      {
+        "command": "transcribe",
+        "elapsedMs": 6291
+      },
+      {
+        "command": "edit",
+        "elapsedMs": 162
+      }
+    ],
+    "pending": "Permissioned natural speech and human review of the join"
+  },
+  "pythonWheelWithWorkspaceCLI": {
+    "wheel": {
+      "file": "kitsra_kavio_editor-0.4.1.dev0-py3-none-any.whl",
+      "version": "0.4.1.dev0",
+      "sha256": "a760fe1445f446bae6a7167f846dd69fb381a31c62427e42e67592824ce05521"
+    },
+    "python": "3.9.6",
+    "sourceSha256": "e9ed71ae3a75306c47982b1913667955472c15ba0e1f2b16f1df7914e80523bd",
+    "words": 15,
+    "transcriptions": 1,
+    "offlineSearches": 2,
+    "changedSourceRejected": true
+  },
+  "open": [
+    "Permissioned natural speech and human review",
+    "Independent pilots reusing transcripts on partner hardware"
+  ]
+}

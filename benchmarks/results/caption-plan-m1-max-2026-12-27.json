@@ -1,0 +1,98 @@
+{
+  "dense": {
+    "cpu": "Apple M1 Max",
+    "node": "v25.2.1",
+    "fps": 60,
+    "seconds": 1800,
+    "durationFrames": 108000,
+    "cues": 1800,
+    "median": 360.3308750000001,
+    "mad": 7.821708000000399,
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "ms": 890.198083,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "ms": 694.9762499999999,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "ms": 361.57554200000004,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "ms": 360.3308750000001,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 4,
+        "warmup": false,
+        "ms": 352.5091669999997,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 5,
+        "warmup": false,
+        "ms": 347.4197079999999,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      }
+    ]
+  },
+  "sparse": {
+    "cpu": "Apple M1 Max",
+    "node": "v25.2.1",
+    "fps": 60,
+    "seconds": 1800,
+    "durationFrames": 108000,
+    "cues": 1800,
+    "median": 49.624542000000005,
+    "mad": 1.8211669999999884,
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "ms": 55.88337500000001,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "ms": 49.624542000000005,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "ms": 52.808291999999994,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "ms": 55.20924999999997,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 4,
+        "warmup": false,
+        "ms": 47.80337500000002,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 5,
+        "warmup": false,
+        "ms": 47.84745800000002,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      }
+    ]
+  }
+}

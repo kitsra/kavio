@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-28",
+  "candidate": "1.0-rc.7",
+  "arch": "arm64",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "fingerprintFileSha256": "82e11698b072a5b71b8f4806d77329fc80ed258f64b9b84fcfd090388b46bae9",
+  "runs": [
+    {
+      "scope": "macOS first snapshot with candidate six and an older native binary",
+      "tests": 565,
+      "pass": 561,
+      "fail": 4,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "macOS private snapshot including the short migration matrix, codecs, Docker, export audits, CLI, MCP and rendering",
+      "tests": 570,
+      "pass": 570,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "macOS full preset corpus",
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "scope": "Linux portable migration, playback, subtitle checks and full preset corpus",
+      "tests": 85,
+      "pass": 75,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 10
+    }
+  ],
+  "pythonTests": 16,
+  "coverage": {
+    "documents": 12,
+    "browserPresets": 20,
+    "browserFramesPerDirection": 3465,
+    "additionalPosterFrame": 29,
+    "previousSchemasChecked": 6
+  },
+  "changes": "Asset luminance masks require candidate seven. Earlier readers reject this mode. Omitted and explicit alpha modes round-trip through all six earlier candidates.",
+  "packed": {
+    "scope": "Stable 0.1 packages with verified audio timestamp gap test on both CLI and MCP. Host checks scripted.",
+    "archives": 9,
+    "consumers": [
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v25.2.1",
+        "python": "3.9.6",
+        "cliPassed": 9,
+        "pending": [
+          "05"
+        ],
+        "tools": 33,
+        "audioGap": {
+          "code": "AUDIO_GAP",
+          "severity": "error",
+          "element": "audio:0",
+          "startFrame": 15,
+          "endFrame": 25,
+          "hint": "Restore missing audio or insert timed silence, then render again.",
+          "occurrences": 1,
+          "deltaSeconds": 0.29866666666666675
+        }
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "node": "v24.15.0",
+        "python": "3.12.3",
+        "cliPassed": 9,
+        "pending": [
+          "05"
+        ],
+        "tools": 33,
+        "audioGap": {
+          "code": "AUDIO_GAP",
+          "severity": "error",
+          "element": "audio:0",
+          "startFrame": 15,
+          "endFrame": 25,
+          "hint": "Restore missing audio or insert timed silence, then render again.",
+          "occurrences": 1,
+          "deltaSeconds": 0.29866666666666675
+        }
+      }
+    ],
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    },
+    "hosts": [
+      "codex-cli 0.174.0",
+      "2.1.295 (Claude Code)"
+    ],
+    "inference": "none"
+  },
+  "limitations": [
+    "Linux native CPU unavailable",
+    "No third-party review or release",
+    "Human listening review pending on task 05"
+  ]
+}

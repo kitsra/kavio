@@ -1,5 +1,6 @@
 export const KAVIO_MCP_PACKAGE = "@kitsra/kavio-mcp";
 
+export { createEditPlanner } from "./edit-tools.js";
 export { createCatalog, type CreateCatalogOptions } from "./catalog.js";
 export type {
   Catalog,

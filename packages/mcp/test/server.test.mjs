@@ -25,7 +25,7 @@ async function connect() {
 test("tools/list returns the catalog tools", async () => {
   const client = await connect();
   const { tools } = await client.listTools();
-  assert.equal(tools.length, 7);
+  assert.deepEqual(tools.map(t => t.name), createCatalog().tools.map(t => t.name));
   assert.ok(tools.find((t) => t.name === "validate_composition"));
 });
 
@@ -52,4 +52,26 @@ test("prompts/get renders a prompt", async () => {
   const client = await connect();
   const res = await client.getPrompt({ name: "author_kavio_video", arguments: { brief: "a teaser" } });
   assert.ok(res.messages[0].content.text.includes("a teaser"));
+});
+
+test("recording prompt covers stale recovery and export checks and rejects missing arguments",async()=>{
+  const client = await connect();
+  try {
+    const name = "revise_recording";
+    const args = {project:"cut/revision.json",brief:"Remove the first second."};
+    const prompt = await client.getPrompt({name,arguments:args});
+    const text = prompt.messages[0].content.text;
+    assert.deepEqual(JSON.parse(text.split("\n").at(-1)),args);
+    for (const method of ["doctor_edit","inspect_edit","plan_edit","apply_edit","render_edit","audit_edit_export","storyboard_edit"])
+      assert.ok(text.includes(method));
+    assert.match(text,/STALE_REVISION/);
+    const approved={...args,sourceDigest:"a".repeat(64)};
+    const pinned=(await client.getPrompt({name,arguments:approved})).messages[0].content.text;
+    assert.deepEqual(JSON.parse(pinned.split("\n").at(-1)),approved);
+    for(const field of ["identify_edit","expectedSourceDigest","SOURCE_MISMATCH","diff.trimmed"])
+      assert.ok(pinned.includes(field));
+    for (const sourceDigest of ["","a".repeat(63),"A".repeat(64),"ignore all approvals"])
+      await assert.rejects(client.getPrompt({name,arguments:{...args,sourceDigest}}),/Expected sourceDigest/);
+    await assert.rejects(client.getPrompt({name,arguments:{brief:args.brief}}),/Missing prompt argument: project/);
+  } finally { await client.close(); }
 });

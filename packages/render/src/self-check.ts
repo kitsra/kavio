@@ -326,6 +326,10 @@ const directImageView: KavioDocument = {
   exports: [{ name: "image-direct", format: "mp4", codec: "h264", width: 320, height: 240 }]
 };
 assert(getDirectRenderSupport(directImageView).ok, "full-frame image sequence is eligible for FFmpeg-direct render");
+assert(!getDirectRenderSupport({
+  ...directImageView,
+  exports: [{ ...directImageView.exports[0]!, background: "transparent" }]
+}).ok, "a transparent final export needs a renderer that preserves alpha");
 const directImageArgs = assembleDirectRenderCommand({
   view: directImageView,
   preset: directImageView.exports[0]!,
@@ -334,6 +338,8 @@ const directImageArgs = assembleDirectRenderCommand({
 assert(directImageArgs.includes("-loop 1 -framerate 30 -t 0.2 -i first.png"), "direct image render loops the first still for its layer duration");
 assert(directImageArgs.includes("-loop 1 -framerate 30 -t 0.2 -i second.png"), "direct image render loops the second still for its layer duration");
 assert(directImageArgs.includes("concat=n=2:v=1:a=0"), "direct image render concatenates still segments");
+assert(directImageArgs.includes("format=rgba") && directImageArgs.includes("overlay=shortest=1:format=rgb:alpha=straight"),
+  "direct stills preserve alpha until they are composited onto the background");
 assert(!directImageArgs.includes("image2pipe"), "direct image render skips browser overlay frames");
 
 const directImageMotionView: KavioDocument = {
@@ -361,8 +367,9 @@ const directImageMotionArgs = assembleDirectRenderCommand({
 assert(directImageMotionArgs.includes("-i first.png"), "direct image motion render reads the first still as a single frame");
 assert(!directImageMotionArgs.includes("-loop 1 -framerate 30 -t 0.2 -i first.png"), "direct image motion render does not loop still inputs before zoompan");
 assert(directImageMotionArgs.includes("zoompan=z='min(1+on*0.008333,1.025)'"), "direct image render preserves supported scale push-in");
-assert(directImageMotionArgs.includes("fade=t=in:st=0:d=0.066667:color=0x334455"), "direct image render preserves supported fade in");
-assert(directImageMotionArgs.includes("fade=t=out:st=0.133333:d=0.066667:color=0x334455"), "direct image render preserves supported fade out");
+assert(directImageMotionArgs.includes("x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.5'"), "a centered zoom keeps both axes centered");
+assert(directImageMotionArgs.includes("fade=t=in:s=0:n=1:color=0x334455"), "direct image render preserves supported fade in");
+assert(directImageMotionArgs.includes("fade=t=out:s=4:n=1:color=0x334455"), "direct image render preserves supported fade out");
 
 const directImageTransitionView: KavioDocument = {
   ...directImageView,
@@ -396,7 +403,7 @@ const directImageTransitionArgs = assembleDirectRenderCommand({
   preset: directImageTransitionView.exports[0]!,
   outputPath: "/tmp/image-direct-transition.mp4"
 }).join(" ");
-assert(directImageTransitionArgs.includes("xfade=transition=fade:duration=0.066667:offset=0.133333"), "direct image transition track uses FFmpeg xfade");
+assert(directImageTransitionArgs.includes("xfade=transition=fade:duration=0.033333:offset=0.133333"), "direct image transition track uses FFmpeg xfade");
 assert(!directImageTransitionArgs.includes("concat=n=2:v=1:a=0"), "direct image transition track does not concatenate overlapped stills");
 
 const directTrackTransitionCases: Array<{ presentation: KavioTransitionPresentation; xfade: string }> = [
@@ -556,7 +563,7 @@ const directImageWithFitNone: KavioDocument = {
     }
   ]
 };
-assert(!getDirectRenderSupport(directImageWithFitNone).ok, "fit none image sequences still use browser rendering");
+assert(getDirectRenderSupport(directImageWithFitNone).ok, "natural-size image sequences use centered crop and padding");
 
 // --- harness-server.ts -----------------------------------------------------
 
@@ -1093,13 +1100,22 @@ assertEqual(transparentMp4Driver.renderedFrames.length, 0, "transparent mp4 outp
 
 // --- custom HTML frames ----------------------------------------------------
 
+function screenshotHeader(viewport: { width: number; height: number }) {
+  const bytes = new Uint8Array(24);
+  bytes.set([137, 80, 78, 71, 13, 10, 26, 10]);
+  const view = new DataView(bytes.buffer);
+  view.setUint32(16, viewport.width);
+  view.setUint32(20, viewport.height);
+  return bytes;
+}
+
 const htmlShells: string[] = [];
 const htmlEvaluations: string[] = [];
 const htmlSession = new PlaywrightSession({
   htmlStyles: "body{color:red}",
   renderHtmlFrame: (frame) => `<main data-frame="${frame}">${frame}</main>`
 }, async () => ({
-  async newContext() {
+  async newContext(options) {
     return {
       async newPage() {
         return {
@@ -1107,7 +1123,7 @@ const htmlSession = new PlaywrightSession({
           async evaluate(expression: string) { htmlEvaluations.push(expression); },
           async setContent(html: string) { htmlShells.push(html); },
           async waitForFunction() {},
-          async screenshot() { return new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]); },
+          async screenshot() { return screenshotHeader(options!.viewport!); },
           async close() {}
         };
       },
@@ -1146,7 +1162,7 @@ let sessionContextCloses = 0;
 const reusableSession = new PlaywrightSession({}, async () => {
   sessionLaunches += 1;
   return {
-    async newContext() {
+    async newContext(options) {
       return {
         async newPage() {
           return {
@@ -1154,7 +1170,7 @@ const reusableSession = new PlaywrightSession({}, async () => {
             async evaluate() {},
             async setContent() {},
             async waitForFunction() {},
-            async screenshot() { return new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]); },
+            async screenshot() { return screenshotHeader(options!.viewport!); },
             async close() {}
           };
         },

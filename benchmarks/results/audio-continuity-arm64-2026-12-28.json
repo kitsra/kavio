@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local synthetic fixtures. FFmpeg 8.1.1 on macOS ARM64. The long checks ran alongside other tests. Values from /usr/bin/time -l are observations, not isolated or summed process-tree peaks.",
+  "fixture": {
+    "video": "1800 seconds, black 160x90 H.264 at 30000/1001 fps",
+    "audio": "44.1 kHz stereo silent AAC",
+    "mutation": "Remux the video while re-encoding the audio with aselect='not(between(t,1780,1780.4))'."
+  },
+  "cases": [
+    {
+      "name": "clean",
+      "elapsedSeconds": 4.12,
+      "reportedMaxRssBytes": 201965568,
+      "report": {
+        "command": "audit-media",
+        "ok": true,
+        "backend": "ffmpeg",
+        "fps": 29.97002997002997,
+        "peak": 0,
+        "clippedSamples": 0,
+        "startDeltaSeconds": 0,
+        "endDeltaSeconds": -0.03156699999999546,
+        "issues": [],
+        "passed": true
+      }
+    },
+    {
+      "name": "hole",
+      "elapsedSeconds": 2.99,
+      "reportedMaxRssBytes": 230522880,
+      "report": {
+        "command": "audit-media",
+        "ok": true,
+        "backend": "ffmpeg",
+        "fps": 29.97002997002997,
+        "peak": 0,
+        "clippedSamples": 0,
+        "startDeltaSeconds": 0,
+        "endDeltaSeconds": -0.020569000000023152,
+        "issues": [
+          {
+            "code": "AUDIO_GAP",
+            "severity": "error",
+            "element": "audio:0",
+            "startFrame": 53347,
+            "endFrame": 53360,
+            "hint": "Restore missing audio or insert timed silence, then render again.",
+            "occurrences": 1,
+            "deltaSeconds": 0.3947392281127122
+          }
+        ],
+        "passed": false
+      }
+    }
+  ],
+  "packed": {
+    "archives": 9,
+    "platforms": [
+      "darwin",
+      "linux"
+    ],
+    "arch": "arm64",
+    "methods": [
+      "CLI audit-media",
+      "MCP audit_edit_export"
+    ],
+    "fixture": "Two-second MP4 with zero start and end deltas. 14,336 missing sample frames at 48 kHz.",
+    "issue": {
+      "code": "AUDIO_GAP",
+      "severity": "error",
+      "element": "audio:0",
+      "startFrame": 15,
+      "endFrame": 25,
+      "hint": "Restore missing audio or insert timed silence, then render again.",
+      "occurrences": 1,
+      "deltaSeconds": 0.29866666666666675
+    }
+  },
+  "limits": "First audio stream only. Approximate frame positions at variable frame rates. No assessment of perceptual or lip sync."
+}

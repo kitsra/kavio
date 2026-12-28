@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-28",
+  "scope": "One ARM64 machine, disposable certificates. macOS run includes a separate issuer and two supervisors on an internal Docker network. Linux subset repeats loopback tests without nested Docker.",
+  "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "files": {
+    "grant-transport.mjs": "ae7de36b682bbd9dc46ace4ddf03444ccef951decd150059bc0344de088eefdc",
+    "grant-drill.mjs": "cbbf4301b50b72b0fce1763d74d355e7e202b6dc305d9900425fdaea707b37ff",
+    "grant-transport.test.mjs": "848a84ccec32cd2780cc786f4e52900aff603be0d48d7b3a219a946e9e2cb2a2",
+    "tls-fixture.mjs": "e7850d83500f431b49a8ea209a96e30b34e489264eb5ca8beb1ca854e43c5015",
+    "handler.mjs": "b4db3a976dae19fe65dc68ed69644d113a9ea7f92733e62c8f7a1c34f70897ff",
+    "queue.mjs": "5ed1399b250fd9393f231d9a482c702bcdca812c89219b73a67cff5f43b84415"
+  },
+  "host": {
+    "counts": {
+      "tests": 48,
+      "pass": 48,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "checks": [
+      "issuer rotation rejects stale pins and interrupts an authorized upload before install",
+      "managed listener rejects old startup pins and retired issuers after a supervisor crash",
+      "issuer audience survives restart before the first grant arrives"
+    ],
+    "drills": [
+      {
+        "version": "v25.2.1",
+        "platform": "darwin",
+        "arch": "arm64",
+        "generations": [
+          1,
+          2,
+          3
+        ],
+        "issuerRotation": {
+          "before": {
+            "original": [
+              "confirmed",
+              "confirmed"
+            ],
+            "replacement": [
+              "unavailable",
+              "unavailable"
+            ]
+          },
+          "during": {
+            "original": [
+              "unavailable",
+              "confirmed"
+            ],
+            "replacement": [
+              "confirmed",
+              "unavailable"
+            ]
+          },
+          "after": {
+            "original": [
+              "unavailable",
+              "unavailable"
+            ],
+            "replacement": [
+              "confirmed",
+              "confirmed"
+            ]
+          }
+        },
+        "replayedAfterReopen": true,
+        "partial": [
+          {
+            "host": "worker0",
+            "state": "confirmed"
+          },
+          {
+            "host": "worker1",
+            "state": "unavailable"
+          }
+        ],
+        "disconnected": [
+          401,
+          200
+        ],
+        "revoked": [
+          401,
+          401
+        ],
+        "elapsedMs": 222
+      },
+      {
+        "version": "v24.15.0",
+        "platform": "linux",
+        "arch": "arm64",
+        "generations": [
+          1,
+          2,
+          3
+        ],
+        "issuerRotation": {
+          "before": {
+            "original": [
+              "confirmed",
+              "confirmed"
+            ],
+            "replacement": [
+              "unavailable",
+              "unavailable"
+            ]
+          },
+          "during": {
+            "original": [
+              "unavailable",
+              "confirmed"
+            ],
+            "replacement": [
+              "confirmed",
+              "unavailable"
+            ]
+          },
+          "after": {
+            "original": [
+              "unavailable",
+              "unavailable"
+            ],
+            "replacement": [
+              "confirmed",
+              "confirmed"
+            ]
+          }
+        },
+        "replayedAfterReopen": true,
+        "partial": [
+          {
+            "host": "worker0",
+            "state": "confirmed"
+          },
+          {
+            "host": "worker1",
+            "state": "unavailable"
+          }
+        ],
+        "disconnected": [
+          401,
+          200
+        ],
+        "revoked": [
+          401,
+          401
+        ],
+        "elapsedMs": 401
+      }
+    ]
+  },
+  "linux": {
+    "counts": {
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "checks": [
+      "issuer rotation rejects stale pins and interrupts an authorized upload before install",
+      "managed listener rejects old startup pins and retired issuers after a supervisor crash",
+      "issuer audience survives restart before the first grant arrives"
+    ],
+    "drills": [
+      {
+        "version": "v24.15.0",
+        "platform": "linux",
+        "arch": "arm64",
+        "generations": [
+          1,
+          2,
+          3
+        ],
+        "issuerRotation": {
+          "before": {
+            "original": [
+              "confirmed",
+              "confirmed"
+            ],
+            "replacement": [
+              "unavailable",
+              "unavailable"
+            ]
+          },
+          "during": {
+            "original": [
+              "unavailable",
+              "confirmed"
+            ],
+            "replacement": [
+              "confirmed",
+              "unavailable"
+            ]
+          },
+          "after": {
+            "original": [
+              "unavailable",
+              "unavailable"
+            ],
+            "replacement": [
+              "confirmed",
+              "confirmed"
+            ]
+          }
+        },
+        "replayedAfterReopen": true,
+        "partial": [
+          {
+            "host": "worker0",
+            "state": "confirmed"
+          },
+          {
+            "host": "worker1",
+            "state": "unavailable"
+          }
+        ],
+        "disconnected": [
+          401,
+          200
+        ],
+        "revoked": [
+          401,
+          401
+        ],
+        "elapsedMs": 348
+      }
+    ]
+  },
+  "notes": [
+    "Both runs checked a partial upload interrupted by rotation and rejected the retired issuer before installation.",
+    "The first Linux invocation omitted the read-only benchmark fixture used by mtls.test.mjs. The complete subset passed once mounted.",
+    "SIGKILL after the local pin transaction preserved both the retired pin and the generation floor. The replacement delivered generation 2 after restart.",
+    "No production credentials, separate physical hosts, CA rollover, backup rollback or live configuration distribution were tested."
+  ]
+}

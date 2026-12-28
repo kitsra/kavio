@@ -1,0 +1,109 @@
+{
+  "cpu": "Apple M1 Max",
+  "frames": 12,
+  "width": 1920,
+  "height": 1080,
+  "scene": "33b03eb0b3cb68ca123632355375bf8ca5836480b7e953c55c9b79e25411d6c5",
+  "binaries": {
+    "baseline": "55f4c4c6a8c7c81bc4314c8a6b5779f2442d1df8c612d8e3cda021aa700ac569",
+    "candidate": "9e5ff5bb9434dd3b52df3a75eb57a761139549f7fc41661aa451b411130adfdb"
+  },
+  "samples": [
+    {
+      "name": "baseline",
+      "round": 0,
+      "warmup": true,
+      "ms": 876.678459,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "candidate",
+      "round": 0,
+      "warmup": true,
+      "ms": 1890.082375,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "candidate",
+      "round": 1,
+      "warmup": false,
+      "ms": 312.2845419999999,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "baseline",
+      "round": 1,
+      "warmup": false,
+      "ms": 462.7349999999997,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "baseline",
+      "round": 2,
+      "warmup": false,
+      "ms": 457.37837500000023,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "candidate",
+      "round": 2,
+      "warmup": false,
+      "ms": 292.3072920000004,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "candidate",
+      "round": 3,
+      "warmup": false,
+      "ms": 298.70487500000036,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "baseline",
+      "round": 3,
+      "warmup": false,
+      "ms": 526.2654160000002,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "baseline",
+      "round": 4,
+      "warmup": false,
+      "ms": 530.4842500000004,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "candidate",
+      "round": 4,
+      "warmup": false,
+      "ms": 293.70637499999975,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "candidate",
+      "round": 5,
+      "warmup": false,
+      "ms": 290.7795420000002,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    },
+    {
+      "name": "baseline",
+      "round": 5,
+      "warmup": false,
+      "ms": 454.8868339999999,
+      "sha256": "e5af56682a99980f8324a8313e2353b04605d1c6e73cf97c3720faa5ede7236f"
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "medianMs": 462.7349999999997,
+      "madMs": 7.848165999999765,
+      "fps": 25.932769295601172
+    },
+    "candidate": {
+      "medianMs": 293.70637499999975,
+      "madMs": 2.926832999999533,
+      "fps": 40.85713154847255
+    }
+  }
+}

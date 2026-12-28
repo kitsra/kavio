@@ -1,0 +1,1167 @@
+{
+  "date": "2026-12-28",
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M1 Max",
+  "node": "v25.2.1",
+  "model": {
+    "name": "gemma4:latest",
+    "think": false,
+    "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+    "quantization": "Q4_K_M",
+    "ollama": "0.40.19"
+  },
+  "engine": "0.4.1",
+  "setup": "Local Ollama, fixed synthetic files, eight scoped editor tools, one profile switch and finish. One saved sibling per turn. Two installed client transports.",
+  "development": [
+    {
+      "trial": 1,
+      "note": "An invalid storyboard call stopped the first turn.",
+      "codex": {
+        "status": "failed",
+        "failure": "action-schema",
+        "verifiedTurns": 0,
+        "decisions": 10,
+        "inputTokens": 17446,
+        "outputTokens": 395,
+        "modelLatencyMs": 17286
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "action-schema",
+        "verifiedTurns": 0,
+        "decisions": 10,
+        "inputTokens": 17446,
+        "outputTokens": 395,
+        "modelLatencyMs": 10034
+      }
+    },
+    {
+      "trial": 2,
+      "note": "Field feedback omitted the allowed length. Too many storyboard indexes exhausted the action budget.",
+      "codex": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 35410,
+        "outputTokens": 905,
+        "modelLatencyMs": 22009
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 35410,
+        "outputTokens": 905,
+        "modelLatencyMs": 22810
+      }
+    },
+    {
+      "trial": 3,
+      "note": "After explicit storyboard bounds, repeated invalid trims and previews exhausted the second turn.",
+      "codex": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 29,
+        "inputTokens": 67629,
+        "outputTokens": 1436,
+        "modelLatencyMs": 40298
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 29,
+        "inputTokens": 67629,
+        "outputTokens": 1436,
+        "modelLatencyMs": 41420
+      }
+    },
+    {
+      "trial": 4,
+      "note": "With public planning errors restored, the model saved the follow-up, then kept attempting more saves.",
+      "codex": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 28,
+        "inputTokens": 66569,
+        "outputTokens": 1403,
+        "modelLatencyMs": 44167
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 28,
+        "inputTokens": 66569,
+        "outputTokens": 1403,
+        "modelLatencyMs": 71870
+      }
+    },
+    {
+      "trial": 5,
+      "note": "The model stopped calling tools after both review checks. An exact-one assertion terminated the loop.",
+      "codex": {
+        "status": "failed",
+        "failure": "one-action",
+        "verifiedTurns": 0,
+        "decisions": 10,
+        "inputTokens": 17859,
+        "outputTokens": 341,
+        "modelLatencyMs": 40741
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "one-action",
+        "verifiedTurns": 0,
+        "decisions": 10,
+        "inputTokens": 17859,
+        "outputTokens": 341,
+        "modelLatencyMs": 15853
+      }
+    },
+    {
+      "trial": 6,
+      "note": "Schema retries did not recover a tool-free end response.",
+      "codex": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 35955,
+        "outputTokens": 365,
+        "modelLatencyMs": 12494
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 0,
+        "decisions": 18,
+        "inputTokens": 35955,
+        "outputTokens": 365,
+        "modelLatencyMs": 12780
+      }
+    },
+    {
+      "trial": 7,
+      "note": "The harness accepted a literal finish response after both checks. A follow-up paired the saved token with the original project.",
+      "codex": {
+        "status": "failed",
+        "failure": "inspection",
+        "verifiedTurns": 1,
+        "decisions": 12,
+        "inputTokens": 21085,
+        "outputTokens": 416,
+        "modelLatencyMs": 12391
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "inspection",
+        "verifiedTurns": 1,
+        "decisions": 12,
+        "inputTokens": 21085,
+        "outputTokens": 416,
+        "modelLatencyMs": 12367
+      }
+    },
+    {
+      "trial": 8,
+      "note": "Inspection feedback prevented wrong dispatch. After saving, the model repeatedly planned against stale state.",
+      "codex": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 28,
+        "inputTokens": 58161,
+        "outputTokens": 1311,
+        "modelLatencyMs": 38974
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "step-limit",
+        "verifiedTurns": 1,
+        "decisions": 28,
+        "inputTokens": 58161,
+        "outputTokens": 1311,
+        "modelLatencyMs": 57818
+      }
+    },
+    {
+      "trial": 9,
+      "note": "A role-based tool history trial skipped the readiness recheck.",
+      "codex": {
+        "status": "failed",
+        "failure": "not-ready",
+        "verifiedTurns": 0,
+        "decisions": 3,
+        "inputTokens": 4607,
+        "outputTokens": 67,
+        "modelLatencyMs": 5723
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "not-ready",
+        "verifiedTurns": 0,
+        "decisions": 3,
+        "inputTokens": 4607,
+        "outputTokens": 67,
+        "modelLatencyMs": 5063
+      }
+    },
+    {
+      "trial": 10,
+      "note": "Not-ready feedback blocked edits. The model still stopped early.",
+      "codex": {
+        "status": "failed",
+        "failure": "incomplete",
+        "verifiedTurns": 0,
+        "decisions": 10,
+        "inputTokens": 17706,
+        "outputTokens": 351,
+        "modelLatencyMs": 29486
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "incomplete",
+        "verifiedTurns": 0,
+        "decisions": 10,
+        "inputTokens": 17706,
+        "outputTokens": 351,
+        "modelLatencyMs": 9750
+      }
+    },
+    {
+      "trial": 11,
+      "note": "Dropping prior events on save caused another ingest attempt.",
+      "codex": {
+        "status": "failed",
+        "failure": "ingest",
+        "verifiedTurns": 0,
+        "decisions": 7,
+        "inputTokens": 11442,
+        "outputTokens": 234,
+        "modelLatencyMs": 5938
+      },
+      "claude": {
+        "status": "failed",
+        "failure": "ingest",
+        "verifiedTurns": 0,
+        "decisions": 7,
+        "inputTokens": 11442,
+        "outputTokens": 234,
+        "modelLatencyMs": 5865
+      }
+    },
+    {
+      "trial": 12,
+      "note": "Kept turn history and retired ingest, planning and apply on save. Both clients verified both outputs.",
+      "codex": {
+        "status": "passed",
+        "verifiedTurns": 2,
+        "decisions": 21,
+        "inputTokens": 34343,
+        "outputTokens": 785,
+        "modelLatencyMs": 23616
+      },
+      "claude": {
+        "status": "passed",
+        "verifiedTurns": 2,
+        "decisions": 21,
+        "inputTokens": 34343,
+        "outputTokens": 785,
+        "modelLatencyMs": 21357
+      }
+    }
+  ],
+  "standalone": {
+    "codex": {
+      "status": "passed",
+      "verifiedTurns": 2,
+      "decisions": 21,
+      "inputTokens": 34343,
+      "outputTokens": 785,
+      "modelLatencyMs": 23616,
+      "version": "codex-cli 0.174.0",
+      "discovered": 33,
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60
+        }
+      ],
+      "successfulMcpCalls": 18,
+      "trace": [
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": [
+            "ffmpeg",
+            "ffprobe"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "switch_path",
+          "missing": [
+            "ffmpeg",
+            "ffprobe"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": []
+        },
+        {
+          "turn": 1,
+          "tool": "ingest_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "finish"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "finish"
+        }
+      ]
+    },
+    "claude": {
+      "status": "passed",
+      "verifiedTurns": 2,
+      "decisions": 21,
+      "inputTokens": 34343,
+      "outputTokens": 785,
+      "modelLatencyMs": 21357,
+      "version": "2.1.295 (Claude Code)",
+      "discovered": 33,
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60
+        }
+      ],
+      "successfulMcpCalls": 18,
+      "trace": [
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": [
+            "ffmpeg",
+            "ffprobe"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "switch_path",
+          "missing": [
+            "ffmpeg",
+            "ffprobe"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": []
+        },
+        {
+          "turn": 1,
+          "tool": "ingest_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "finish"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "finish"
+        }
+      ]
+    }
+  },
+  "packed": {
+    "codex": {
+      "status": "passed",
+      "verifiedTurns": 2,
+      "decisions": 22,
+      "inputTokens": 36398,
+      "outputTokens": 823,
+      "modelLatencyMs": 29469,
+      "version": "codex-cli 0.174.0",
+      "discovered": 33,
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60
+        }
+      ],
+      "successfulMcpCalls": 18,
+      "trace": [
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "switch_path",
+          "missing": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "ingest_edit",
+          "code": "not-ready"
+        },
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": []
+        },
+        {
+          "turn": 1,
+          "tool": "ingest_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "finish",
+          "form": "text"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "finish"
+        }
+      ]
+    },
+    "claude": {
+      "status": "passed",
+      "verifiedTurns": 2,
+      "decisions": 22,
+      "inputTokens": 36398,
+      "outputTokens": 823,
+      "modelLatencyMs": 25937,
+      "version": "2.1.295 (Claude Code)",
+      "discovered": 33,
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60
+        }
+      ],
+      "successfulMcpCalls": 18,
+      "trace": [
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "switch_path",
+          "missing": [
+            "ffmpeg",
+            "ffprobe",
+            "renderer"
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "ingest_edit",
+          "code": "not-ready"
+        },
+        {
+          "turn": 1,
+          "tool": "doctor_edit",
+          "code": "ok",
+          "blockers": []
+        },
+        {
+          "turn": 1,
+          "tool": "ingest_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 1,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 1,
+          "tool": "finish",
+          "form": "text"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "plan_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "apply_edit",
+          "code": "ok",
+          "operations": [
+            {
+              "op": "set_scene_range",
+              "start": 0,
+              "end": 2.5
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "storyboard_edit",
+          "code": "ok",
+          "frames": [
+            0,
+            59
+          ]
+        },
+        {
+          "turn": 2,
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "turn": 2,
+          "tool": "finish"
+        }
+      ]
+    }
+  },
+  "inventory": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "38b33d8c2888047b87d0ee9cc5e1b5f25d91df2d3821dcda4be5e8f2ec012795"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "a745af1408fb2f741ffe1a441d803a2bc93b697375d358a5abdd11ad691a2dde"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "064f21dc97cd4923949265feb892d62e197b8d33d8776ad693375e2600d87db8"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "b07363953b04b143d733cd9b09b60417af8b238ac2912b959a63fefdd629a24a"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "982fe5ef2ad43227bbb02b128ce0560020886ab9a027e03d0fb5d2574f55a26e"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 123,
+      "sha256": "51a4014d02ab8f17be78f6481d1db2276db0beac6ad44287d5393c2244b25ddd"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 28,
+      "sha256": "6122bb8cade837057220f1a484f0e12f82213839b9c85535f79f5a51b33e1b49"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "9dfce0aea8a24c44c32e4eae870a7eb3ca93e1ad5f13badacabcf9629c9e9f3d"
+    }
+  ],
+  "skillSha256": "eb078d939e2a5c80d7f5902957ae909e20d77ec3b995eb0f37a56daa46d80a59",
+  "benchmarkAndMcp": {
+    "tests": 143,
+    "pass": 143,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "initialIntegrated": {
+    "tests": 627,
+    "pass": 625,
+    "fail": 2,
+    "issues": [
+      "Intermittent truncated ducking tail. Separate stress runs failed at attempts 197 and 249 with 35200 of 43200 stereo sample pairs.",
+      "Stale native executable rejected weight 900. Rebuilt offline for the second snapshot."
+    ]
+  },
+  "integratedSnapshot": {
+    "tests": 627,
+    "pass": 627,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "limitations": [
+    "Same model and synthetic task on both clients. No provider inference or arbitrary catalog discovery.",
+    "These are development iterations with different prompts and controls. Counts do not estimate success rates.",
+    "Model latency sums inference request durations. It excludes tool and host time and can include local contention.",
+    "Test counts overlap. Integrated checks exclude the long preset corpus. The packed ten-task runs still require human listening review."
+  ],
+  "afterExportGuard": {
+    "benchmarkAndMcp": {
+      "tests": 144,
+      "pass": 144,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "integratedWithAudioFix": {
+      "tests": 633,
+      "pass": 633,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  }
+}

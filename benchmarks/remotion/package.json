@@ -1,0 +1,14 @@
+{
+  "name": "kavio-remotion-comparison",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.0.9",
+  "dependencies": {
+    "remotion": "4.0.535",
+    "@remotion/renderer": "4.0.535",
+    "@remotion/bundler": "4.0.535",
+    "@remotion/transitions": "4.0.535",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-28",
+  "candidate": "1.0-rc.9",
+  "arch": "arm64",
+  "expectedMatrixSha256": "91cfa376a66797ee228a8340d19c8cf8e19f5ff6bff18001544125ea48beb23d",
+  "macOS": {
+    "node": "v25.2.1",
+    "snapshotSha256": {
+      "native/target/release/kavio-native": "7cb10670a8a2ee21745b88e3c6f3d9ebfbdfae70121efab5a1f8ccc437f03522",
+      "native/target/release/kavio-metal": "b1096327a76e64b11337932d930ea746487e7dc867d72a9b00f3371c92a5b29a",
+      "experiments/composition-1/rc.9.sha256.json": "15c3446b99ac5a5903a5f15c73662ed3377ba5e479b69e1a3bd1b2424ba9bc13"
+    },
+    "full": {
+      "candidate": "1.0-rc.9",
+      "mode": "macos",
+      "scope": "full",
+      "tests": 101,
+      "passed": 101,
+      "skipped": 0,
+      "browser": 20,
+      "poster": true,
+      "cpu": {
+        "playback.test.mjs": 2,
+        "semantics.test.mjs": 7
+      },
+      "nativePresets": 2
+    },
+    "quick": {
+      "candidate": "1.0-rc.9",
+      "mode": "macos",
+      "scope": "quick",
+      "tests": 75,
+      "passed": 75,
+      "skipped": 0,
+      "browser": 0,
+      "poster": false,
+      "cpu": {
+        "playback.test.mjs": 2,
+        "semantics.test.mjs": 7
+      },
+      "nativePresets": 0
+    },
+    "method": "Private snapshot with captured Node events checked by the named reporter. Quick run used the reporter directly. The Metal gallery case verifies rejection."
+  },
+  "linux": {
+    "node": "v24.15.0",
+    "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+    "full": {
+      "candidate": "1.0-rc.9",
+      "mode": "portable",
+      "tests": 90,
+      "passed": 79,
+      "skipped": 11,
+      "browser": 20,
+      "poster": true,
+      "cpu": {
+        "playback.test.mjs": 0,
+        "semantics.test.mjs": 0
+      },
+      "nativePresets": 0
+    },
+    "quick": {
+      "candidate": "1.0-rc.9",
+      "mode": "portable",
+      "scope": "quick",
+      "tests": 66,
+      "passed": 57,
+      "skipped": 9,
+      "browser": 0,
+      "poster": false,
+      "cpu": {
+        "playback.test.mjs": 0,
+        "semantics.test.mjs": 0
+      },
+      "nativePresets": 0
+    },
+    "method": "Network-disabled ARM64 Docker guest. The full run used the named reporter before the quick scope field was added. The same fixtures run in quick mode without the preset corpus.",
+    "invalidRenderer": {
+      "cpuFailures": 9,
+      "skips": 0,
+      "expectedFailure": true,
+      "fixture": "Inert 64-byte ELF header with matching architecture and digest"
+    }
+  },
+  "reporterAndStagingTests": {
+    "macOS": 9,
+    "linux": 9,
+    "scope": "Includes synthetic Node event coverage. Renderer evidence is separate."
+  },
+  "limitations": [
+    "Quick and full checks overlap.",
+    "No working Linux renderer was available. All portable CPU skips remain unqualified.",
+    "Independent review and cross-platform release qualification remain open."
+  ]
+}

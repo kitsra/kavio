@@ -1,0 +1,489 @@
+[
+  {
+    "compositor": "cpu",
+    "helperHashes": {},
+    "isolated": true,
+    "excluded": 0,
+    "binaryHash": "3a939a0e81a153d71d4492c4e46127344b8edbcd26e0a49b5d295e523138dbed",
+    "machine": {
+      "cpu": "Apple M1 Max",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    "nativeVersion": "kavio-native 0.1.0 protocol=2 filmcraft=f03e21556d8e3a7155b91892d958debd5255d7af",
+    "ffmpegVersion": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "frames": 180,
+    "width": 960,
+    "height": 540,
+    "measuredRuns": 3,
+    "summary": [
+      {
+        "fixture": "masked-graphics",
+        "fidelityPassed": true,
+        "fixtureSha256": "b5c37534362b60e5abf81a3c35ac389948584ef83d97863c04292a6b7ec7d5fb",
+        "psnrDb": 39.488033,
+        "nativeFps": 61.82083480622899,
+        "browserFps": 62.85013307206306,
+        "browserMadMs": 2.2448330000006536,
+        "nativeMadMs": 11.964624999998705,
+        "browserMs": 2863.9557499999974,
+        "nativeMs": 2911.639750000002,
+        "speedup": 0.9836229739616638,
+        "ssim": 0.991056
+      }
+    ],
+    "limitations": [
+      "Warm-up excluded; modes alternate order; software H.264 CRF18 through the same FFmpeg.",
+      "Full-frame SSIM includes background; text rasterization is not pixel-identical to Chromium.",
+      "Synthetic motion, three procedural masks, linear fill, blur and text shadow. No footage or image mattes."
+    ],
+    "runs": [
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 0,
+        "warmup": true,
+        "wallMs": 3041.282041,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2920.9447080000004,
+          "browserOpenMs": 293.24129199999993,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 1106.8410039999992,
+          "captureScreenshotMs": 8232.191705999996,
+          "encodeMs": 3034.8669999999993,
+          "checksumMs": 1.4092500000006112,
+          "totalMs": 3040.6211249999997
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 0,
+        "warmup": true,
+        "wallMs": 2876.6814160000004,
+        "decodedFrames": 180,
+        "videoBitrate": 310105,
+        "bytes": 242331,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 2810.9339170000003,
+          "encodeMs": 2867.9916670000002,
+          "checksumMs": 1.1953749999993306,
+          "totalMs": 2876.625916000001
+        },
+        "native": {
+          "compositor": "cpu",
+          "firstFrameMs": 30.11424999999963,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 1,
+        "warmup": false,
+        "wallMs": 2923.604375000001,
+        "decodedFrames": 180,
+        "videoBitrate": 310105,
+        "bytes": 242331,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 2855.015458,
+          "encodeMs": 2916.3652500000007,
+          "checksumMs": 1.2979159999995318,
+          "totalMs": 2923.542125
+        },
+        "native": {
+          "compositor": "cpu",
+          "firstFrameMs": 29.290250000000015,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 1,
+        "warmup": false,
+        "wallMs": 2866.200582999998,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2782.169165999998,
+          "browserOpenMs": 188.11487500000112,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 1042.0789129999994,
+          "captureScreenshotMs": 8368.105007,
+          "encodeMs": 2860.7371249999997,
+          "checksumMs": 1.2647499999984575,
+          "totalMs": 2866.1653339999993
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 2,
+        "warmup": false,
+        "wallMs": 2800.6719589999993,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2722.2075419999965,
+          "browserOpenMs": 180.78841599999942,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 985.4527930000113,
+          "captureScreenshotMs": 8224.936088000017,
+          "encodeMs": 2795.7684580000023,
+          "checksumMs": 1.3567499999990105,
+          "totalMs": 2800.636917
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 2,
+        "warmup": false,
+        "wallMs": 2911.639750000002,
+        "decodedFrames": 180,
+        "videoBitrate": 310105,
+        "bytes": 242331,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 2849.1117919999997,
+          "encodeMs": 2904.0783330000013,
+          "checksumMs": 1.2168749999982538,
+          "totalMs": 2911.5748329999988
+        },
+        "native": {
+          "compositor": "cpu",
+          "firstFrameMs": 29.266124999998283,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 3,
+        "warmup": false,
+        "wallMs": 2886.5970839999973,
+        "decodedFrames": 180,
+        "videoBitrate": 310105,
+        "bytes": 242331,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 2823.8565000000017,
+          "encodeMs": 2879.668125,
+          "checksumMs": 1.1911250000011933,
+          "totalMs": 2886.5502500000002
+        },
+        "native": {
+          "compositor": "cpu",
+          "firstFrameMs": 29.295999999998457,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 3,
+        "warmup": false,
+        "wallMs": 2863.9557499999974,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2759.938542,
+          "browserOpenMs": 182.76216600000043,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 1093.5853709999865,
+          "captureScreenshotMs": 8220.799913000013,
+          "encodeMs": 2858.8825410000027,
+          "checksumMs": 1.355582999996841,
+          "totalMs": 2863.9200409999976
+        }
+      }
+    ],
+    "exclusions": []
+  },
+  {
+    "compositor": "metal",
+    "helperHashes": {
+      "kavio-metal": "c1b30e4361789ff9b6684fc7e71c0e2cfc922a284b38b1528884a7bf7e3d7359",
+      "composite.metal": "58ba65b0cb68854c012d6ec77eb2cea9c294f2d5060f4379808d78d142d64d6e"
+    },
+    "isolated": true,
+    "excluded": 0,
+    "binaryHash": "3a939a0e81a153d71d4492c4e46127344b8edbcd26e0a49b5d295e523138dbed",
+    "machine": {
+      "cpu": "Apple M1 Max",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    "nativeVersion": "kavio-native 0.1.0 protocol=2 filmcraft=f03e21556d8e3a7155b91892d958debd5255d7af",
+    "ffmpegVersion": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "frames": 180,
+    "width": 960,
+    "height": 540,
+    "measuredRuns": 3,
+    "summary": [
+      {
+        "fixture": "masked-graphics",
+        "fidelityPassed": true,
+        "fixtureSha256": "b5c37534362b60e5abf81a3c35ac389948584ef83d97863c04292a6b7ec7d5fb",
+        "psnrDb": 39.484263,
+        "nativeFps": 265.31637024865955,
+        "browserFps": 62.98254635548219,
+        "browserMadMs": 6.4227500000015425,
+        "nativeMadMs": 14.715667000002213,
+        "browserMs": 2857.934624999998,
+        "nativeMs": 678.4353329999976,
+        "speedup": 4.21253800618313,
+        "ssim": 0.991045
+      }
+    ],
+    "limitations": [
+      "Warm-up excluded; modes alternate order; software H.264 CRF18 through the same FFmpeg.",
+      "Full-frame SSIM includes background; text rasterization is not pixel-identical to Chromium.",
+      "Synthetic motion, three procedural masks, linear fill, blur and text shadow. No footage or image mattes."
+    ],
+    "runs": [
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 0,
+        "warmup": true,
+        "wallMs": 2939.946417,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2861.016584,
+          "browserOpenMs": 291.526875,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 1198.1126239999999,
+          "captureScreenshotMs": 8088.462633000001,
+          "encodeMs": 2933.251792,
+          "checksumMs": 1.2670000000007349,
+          "totalMs": 2939.234584
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 0,
+        "warmup": true,
+        "wallMs": 637.4757499999996,
+        "decodedFrames": 180,
+        "videoBitrate": 310265,
+        "bytes": 242451,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 574.4657500000003,
+          "encodeMs": 628.4621669999997,
+          "checksumMs": 0.9960000000000946,
+          "totalMs": 637.4199580000004
+        },
+        "native": {
+          "compositor": "metal",
+          "firstFrameMs": 68.95716600000014,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 1,
+        "warmup": false,
+        "wallMs": 693.1509999999998,
+        "decodedFrames": 180,
+        "videoBitrate": 310265,
+        "bytes": 242451,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 629.1242919999995,
+          "encodeMs": 685.575417,
+          "checksumMs": 1.0321670000002996,
+          "totalMs": 693.0883330000006
+        },
+        "native": {
+          "compositor": "metal",
+          "firstFrameMs": 71.51304099999925,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 1,
+        "warmup": false,
+        "wallMs": 2842.431792000001,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2764.4812500000007,
+          "browserOpenMs": 192.38174999999865,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 901.7633360000091,
+          "captureScreenshotMs": 8277.152287999996,
+          "encodeMs": 2837.7615000000005,
+          "checksumMs": 1.1019590000014432,
+          "totalMs": 2842.395957999999
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 2,
+        "warmup": false,
+        "wallMs": 2864.3573749999996,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2776.4986670000017,
+          "browserOpenMs": 194.56287499999962,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 1094.5798719999948,
+          "captureScreenshotMs": 8146.048080999995,
+          "encodeMs": 2859.574458000001,
+          "checksumMs": 1.2902910000011616,
+          "totalMs": 2864.313709
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 2,
+        "warmup": false,
+        "wallMs": 678.4353329999976,
+        "decodedFrames": 180,
+        "videoBitrate": 310265,
+        "bytes": 242451,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 615.7874169999996,
+          "encodeMs": 670.8091249999998,
+          "checksumMs": 0.9628330000014103,
+          "totalMs": 678.3847920000007
+        },
+        "native": {
+          "compositor": "metal",
+          "firstFrameMs": 69.82866699999795,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "native",
+        "round": 3,
+        "warmup": false,
+        "wallMs": 639.124541000001,
+        "decodedFrames": 180,
+        "videoBitrate": 310265,
+        "bytes": 242451,
+        "timings": {
+          "requestedRenderMode": "native",
+          "backendReason": "Explicitly selected native.",
+          "renderMode": "native",
+          "captureMs": 577.7797080000018,
+          "encodeMs": 632.0743330000005,
+          "checksumMs": 1.0407090000007884,
+          "totalMs": 639.0740000000005
+        },
+        "native": {
+          "compositor": "metal",
+          "firstFrameMs": 71.69254100000035,
+          "protocol": 2,
+          "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+          "rasterizations": 4,
+          "composites": 180
+        }
+      },
+      {
+        "fixture": "masked-graphics",
+        "mode": "browser-overlay",
+        "round": 3,
+        "warmup": false,
+        "wallMs": 2857.934624999998,
+        "decodedFrames": 180,
+        "videoBitrate": 303624,
+        "bytes": 237474,
+        "timings": {
+          "requestedRenderMode": "browser-overlay",
+          "backendReason": "Explicitly selected browser-overlay.",
+          "renderMode": "browser-overlay",
+          "captureMs": 2780.884750000001,
+          "browserOpenMs": 182.50587499999892,
+          "browserLaunches": 4,
+          "captureEvaluateMs": 989.3067960000153,
+          "captureScreenshotMs": 8382.263243999983,
+          "encodeMs": 2853.2761250000003,
+          "checksumMs": 1.1945830000004207,
+          "totalMs": 2857.890457999998
+        }
+      }
+    ],
+    "exclusions": []
+  }
+]

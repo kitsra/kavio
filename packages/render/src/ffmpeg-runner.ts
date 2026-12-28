@@ -25,6 +25,8 @@ export type FfmpegSpawn = (command: string, args: readonly string[]) => FfmpegCh
 
 export interface FfmpegRunOptions {
   onProgress?: (chunk: string) => void;
+  /** Raw stdout for bounded frame analysis. */
+  onBytes?: (chunk: Uint8Array) => void;
   signal?: AbortSignal;
   /**
    * Byte chunks piped to ffmpeg's stdin (e.g. an image2pipe PNG frame stream).
@@ -113,6 +115,16 @@ export function createFfmpegRunner(options: CreateFfmpegRunnerOptions = {}): Ffm
           stderr = `${stderr}${String(chunk)}`.slice(-STDERR_TAIL_LENGTH);
         });
 
+        if (runOptions.onBytes) {
+          child.stdout?.on("data", chunk => {
+            if (settled || !(chunk instanceof Uint8Array)) return;
+            try { runOptions.onBytes!(chunk); }
+            catch (error) {
+              child.kill("SIGKILL");
+              settle(() => reject(error));
+            }
+          });
+        }
         if (runOptions.onProgress !== undefined) {
           const onProgress = runOptions.onProgress;
           child.stdout?.on("data", (chunk) => onProgress(String(chunk)));

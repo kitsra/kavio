@@ -1,0 +1,167 @@
+{
+  "repository": "https://github.com/storytold/filmcraft",
+  "revision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+  "tag": "v0.8.0",
+  "files": [
+    {
+      "path": "ATTRIBUTION.md",
+      "sha256": "e8a1f1ad8335878370b3cd9994a20a1af0bfcf5cb33040496042d831325a703e"
+    },
+    {
+      "path": "LICENSE-APACHE",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "LICENSE-MIT",
+      "sha256": "d2d8416f0883694c23b473e26372506e9e11f5f41b55a92b7388dab921d9a207"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "5761787313b9d6c13dd5f03da2e04209ad7bd08eff8920edfd184141d791195c"
+    },
+    {
+      "path": "assets/fonts/Inter-Bold.ttf",
+      "sha256": "288316099b1e0a47a4716d159098005eef7c0066921f34e3200393dbdb01947f"
+    },
+    {
+      "path": "assets/fonts/Inter-Bold.ttf.attribution",
+      "sha256": "207d44f72d0e4ff451a9dfca26c9da686a06d2cfb3c8e0b02fb2af2aae105405"
+    },
+    {
+      "path": "assets/fonts/Inter-Italic.ttf",
+      "sha256": "bbc051dd204b5019a1aa0bc0ae2aa8a05ab13e7a3f979fa357631dc7feb6833a"
+    },
+    {
+      "path": "assets/fonts/Inter-Italic.ttf.attribution",
+      "sha256": "767ad7b0c79fddb0e1b16dbcac3b57bd59df86f72c2dd98fbe23ac92bdebcb5d"
+    },
+    {
+      "path": "assets/fonts/Inter-Medium.ttf",
+      "sha256": "97ad806f526e41546d46365bb3a393145f75b7b1568913db74549ad8b8dba872"
+    },
+    {
+      "path": "assets/fonts/Inter-Medium.ttf.attribution",
+      "sha256": "ec46a12fd5df95dfd044c675b1a02d414de0d4f3b7f8511f45289c14499459b6"
+    },
+    {
+      "path": "assets/fonts/Inter-Regular.ttf",
+      "sha256": "40d692fce188e4471e2b3cba937be967878f631ad3ebbbdcd587687c7ebe0c82"
+    },
+    {
+      "path": "assets/fonts/Inter-Regular.ttf.attribution",
+      "sha256": "0e6e9b503157c34daeede7c0b0f1ba7f0ebb4e84cd0f05568ed74c618368b52e"
+    },
+    {
+      "path": "assets/fonts/Inter-SemiBold.ttf",
+      "sha256": "78a843fade9d4612a5567302fb595b56976eb5fcebf4fea5a5912d638bafcde3"
+    },
+    {
+      "path": "assets/fonts/Inter-SemiBold.ttf.attribution",
+      "sha256": "019da1edbbe1c6e1bcc036fae249fad1a23c5ba62572b2a7567fbdb98557bc42"
+    },
+    {
+      "path": "assets/fonts/JetBrainsMono-Regular.ttf",
+      "sha256": "e6fd0d7e91550b3ed2b735d4312474362c4716edc4fc0577a0f61ed782d5aed1"
+    },
+    {
+      "path": "assets/fonts/JetBrainsMono-Regular.ttf.attribution",
+      "sha256": "ec548030afc176d90291b6f5ea93df4843184cec2fd8e867e8f453bf4fe83343"
+    },
+    {
+      "path": "assets/fonts/NotoSerif-Regular.ttf",
+      "sha256": "a15cfbbc1539d707115111d672d590a3d70d4f74b4c0a315956da20ae19a14e1"
+    },
+    {
+      "path": "assets/fonts/NotoSerif-Regular.ttf.attribution",
+      "sha256": "e4a5764962e0ef024db4f718b66efc5e7395a7196a3b5abb75de8bee919009b6"
+    },
+    {
+      "path": "assets/fonts/OFL-Inter.txt",
+      "sha256": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a"
+    },
+    {
+      "path": "assets/fonts/OFL-JetBrainsMono.txt",
+      "sha256": "a76abf002c49097d146e86740a3105a5d00450b1592e820a1109a8c5680cd697"
+    },
+    {
+      "path": "assets/fonts/OFL-NotoSerif.txt",
+      "sha256": "cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a"
+    },
+    {
+      "path": "crates/color/Cargo.toml",
+      "sha256": "f70622dd8e401f3e3a531fae833c9532ce9e4016c2ae4dd9688f665f5e3524c1"
+    },
+    {
+      "path": "crates/color/README.md",
+      "sha256": "fc4b068c42966098688184f4391a77f58513d732e6e1d7e331c289f3152d9816"
+    },
+    {
+      "path": "crates/color/src/grade.rs",
+      "sha256": "81e25d621062fd3fa5f4307ba687eeeba349082dc4620effb76a307ea7258d0c"
+    },
+    {
+      "path": "crates/color/src/lib.rs",
+      "sha256": "72bdcbe32c1d0c25d867e9ee564b2662778d104e642ba46fb84a01d48044b3c3"
+    },
+    {
+      "path": "crates/color/src/log.rs",
+      "sha256": "bfda734d73721a23b4ab17be876af991aa2475af18f3923172be8fd10a4727f4"
+    },
+    {
+      "path": "crates/color/src/lut.rs",
+      "sha256": "0830497c7d865c0ad8956ca209dcd7dc2562eec146d898d1c93624650c6c27f6"
+    },
+    {
+      "path": "crates/color/src/spaces.rs",
+      "sha256": "c149b7cd94d049cc7aafa208769c0189faad3238a701c7a5c78d1dcaa0819cac"
+    },
+    {
+      "path": "crates/color/src/transform.rs",
+      "sha256": "ace89501783a5228cd1c40f3b7184a1ad2e1a2e4bce43cdc731e213545da2894"
+    },
+    {
+      "path": "crates/text/Cargo.toml",
+      "sha256": "40fe2f8c17bbd8c7ba70c4bde67df7bc1bbaeeaa61a15d048234b042595911fe"
+    },
+    {
+      "path": "crates/text/README.md",
+      "sha256": "075bb4648a6731c07ff1df594d256b1c16ccc275e189d2129e2cbbc89ad8ad9c"
+    },
+    {
+      "path": "crates/text/build.rs",
+      "sha256": "95073104bb14806a853f5a47e7edbb6134c13961d0ad90f2f6e1dce80605a854"
+    },
+    {
+      "path": "crates/text/src/fonts.rs",
+      "sha256": "43459585d51b8afaebe268f389f1162da1908c307f2377d4bdb20ab271a6fc7b"
+    },
+    {
+      "path": "crates/text/src/layout.rs",
+      "sha256": "bb59ef97a7a68e51abd4052bfa4c83fb638390c7f82889bb1c22ff18957a05a0"
+    },
+    {
+      "path": "crates/text/src/lib.rs",
+      "sha256": "56a265092cf610082f4863ec83551ce75d6c1f606cf085d17ed6d304cc253ee0"
+    },
+    {
+      "path": "crates/text/src/mask.rs",
+      "sha256": "70375c08bac480b8b6ffbd0231de80c40ea19a17d7eb64fcc11aab0e5b93dded"
+    },
+    {
+      "path": "crates/text/src/raster.rs",
+      "sha256": "04949bde73dd949e5f145337e6c9ec8e682dd9129c894714098aab6395e955de"
+    },
+    {
+      "path": "crates/text/src/render.rs",
+      "sha256": "96a3ddbd5b7df8be15591761b5dc9d449f8c4020af57c077522cd330609e4886"
+    },
+    {
+      "path": "crates/text/src/sfnt.rs",
+      "sha256": "82cab840a5f1b39502fe005a2380ede7d6b52973eb4d02fdd5e902048b60416d"
+    },
+    {
+      "path": "crates/text/tests/underline_shift.rs",
+      "sha256": "76d4e2adf6576ab435f050895182e6d4826c6b53346e01baa490be6752affb9b"
+    }
+  ]
+}

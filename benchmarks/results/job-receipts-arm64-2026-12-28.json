@@ -1,0 +1,273 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local development snapshot. The test sets overlap. Statement costs are synthetic, with no external billing or retention approval.",
+  "sources": {
+    "queue.mjs": "90705d87a077278293857c38d833a98edf3332243f3766f35c22ed312546eb91",
+    "usage.mjs": "2d39d6486727d36160c74334d1cb81c114c5cdfdecb410ed3c0845a556b9819c",
+    "profile.mjs": "94c72397b8ad50be6fef95e9070266106e5007475dbf38f7664603cea9ce40dd",
+    "reconcile.mjs": "90d522550d9d2b625c5aedc9c0fb54f3add6cacc2be432496af07ce80af68845",
+    "usage.test.mjs": "3b6b29e665002845c5671ebbcc6f4054caa0b592d3096267765742a61cf250ef"
+  },
+  "macOS": {
+    "tests": 45,
+    "pass": 45,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "dockerEnabled": true
+  },
+  "linux": {
+    "tests": 24,
+    "pass": 24,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "node": "v24.15.0",
+    "arch": "arm64",
+    "network": "none",
+    "suites": [
+      "cancellation",
+      "handler",
+      "usage"
+    ]
+  },
+  "privateRebuild": {
+    "reason": "The shared sync and async decoders rejected mixed frame rates. Rebuilt Apple and Metal helpers from source in a private snapshot.",
+    "presets": {
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "clock": {
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "integrated": {
+      "tests": 676,
+      "pass": 676,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "controls": [
+    "SIGKILL after delivery, replay and single-count settlement",
+    "Expiry during late completion, interrupted history, missing receipts and missing statement entries",
+    "Failed purge rollback, admission limit and paged acknowledgement at 512 KiB",
+    "Synthetic estimate and statement differences of opposite signs, tenant mismatch, duplicate costs and unsafe totals"
+  ],
+  "profile": {
+    "version": 2,
+    "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v25.2.1",
+    "workload": "Two parallel 320x180 synthetic 24 fps MP4 jobs. Both outputs verified frame by frame and tone by tone.",
+    "assumptions": "Illustrative rates per worker second, retained GiB-hour and GiB read. No currency, egress or CPU utilization measurement.",
+    "policy": {
+      "receiptRetentionMs": 60000,
+      "maxReceipts": 2,
+      "microsPerSecond": 10,
+      "microsPerGiBHour": 100,
+      "microsPerGiBRead": 200
+    },
+    "capacity": {
+      "empty": {
+        "incrementalReclaim": true,
+        "databaseBytes": 36864,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "submitted": {
+        "incrementalReclaim": true,
+        "databaseBytes": 86016,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 2,
+        "reservedBytes": 67108864,
+        "retainedBytes": 47413,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "running": {
+        "incrementalReclaim": true,
+        "databaseBytes": 106496,
+        "reusableBytes": 20480,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 2,
+        "reservedBytes": 67108864,
+        "retainedBytes": 47413,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 2
+      },
+      "completed": {
+        "incrementalReclaim": true,
+        "databaseBytes": 114688,
+        "reusableBytes": 20480,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 2,
+        "reservedBytes": 52215,
+        "retainedBytes": 52215,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "purged": {
+        "incrementalReclaim": true,
+        "databaseBytes": 114688,
+        "reusableBytes": 77824,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "reclaimed": {
+        "incrementalReclaim": true,
+        "databaseBytes": 36864,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "reopened": {
+        "incrementalReclaim": true,
+        "databaseBytes": 36864,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      }
+    },
+    "usage": [
+      {
+        "frames": 21,
+        "workerMs": 1497,
+        "outputBytes": 26078,
+        "partial": false,
+        "inputBytes": 23679,
+        "retainedByteMs": 39562989,
+        "outputReads": 1,
+        "outputReadBytes": 26078,
+        "microsPerGiBHour": 100,
+        "microsPerGiBRead": 200,
+        "costMicros": {
+          "worker": 15,
+          "storage": 1,
+          "outputReads": 1
+        },
+        "estimatedMicros": 17
+      },
+      {
+        "frames": 21,
+        "workerMs": 1401,
+        "outputBytes": 26137,
+        "partial": false,
+        "inputBytes": 23734,
+        "retainedByteMs": 43283136,
+        "outputReads": 1,
+        "outputReadBytes": 26137,
+        "microsPerGiBHour": 100,
+        "microsPerGiBRead": 200,
+        "costMicros": {
+          "worker": 15,
+          "storage": 1,
+          "outputReads": 1
+        },
+        "estimatedMicros": 17
+      }
+    ],
+    "finalUsage": [
+      {
+        "workerMs": 1497,
+        "partial": false,
+        "inputBytes": 23679,
+        "retainedByteMs": 43005285,
+        "outputReads": 1,
+        "outputReadBytes": 26078,
+        "microsPerGiBHour": 100,
+        "microsPerGiBRead": 200,
+        "costMicros": {
+          "worker": 15,
+          "storage": 1,
+          "outputReads": 1
+        },
+        "estimatedMicros": 17
+      },
+      {
+        "workerMs": 1401,
+        "partial": false,
+        "inputBytes": 23734,
+        "retainedByteMs": 43335410,
+        "outputReads": 1,
+        "outputReadBytes": 26137,
+        "microsPerGiBHour": 100,
+        "microsPerGiBRead": 200,
+        "costMicros": {
+          "worker": 15,
+          "storage": 1,
+          "outputReads": 1
+        },
+        "estimatedMicros": 17
+      }
+    ],
+    "syntheticSettlement": {
+      "complete": true,
+      "matched": 2,
+      "partial": 0,
+      "missingCosts": 0,
+      "missingReceipts": 0,
+      "unexpectedReceipts": 0,
+      "unexpectedCosts": 0,
+      "replayed": 2,
+      "estimatedMicros": 34,
+      "providerMicros": 30,
+      "differenceMicros": -4,
+      "absoluteErrorMicros": 10
+    },
+    "syntheticMissingJob": {
+      "complete": false,
+      "matched": 1,
+      "partial": 0,
+      "missingCosts": 1,
+      "missingReceipts": 1,
+      "unexpectedReceipts": 0,
+      "unexpectedCosts": 0,
+      "replayed": 0,
+      "estimatedMicros": 17,
+      "providerMicros": 10,
+      "differenceMicros": -7,
+      "absoluteErrorMicros": 7
+    },
+    "receiptsReplayed": 2,
+    "pendingAfterAcknowledgement": 0
+  }
+}

@@ -1,17 +1,23 @@
 import type {
   CompositionTiming,
   KavioCaptionCue,
+  KavioCaptionStyle,
   KavioCaptionHighlight,
   KavioCaptionLayer,
   KavioCaptionSource,
   KavioCaptionWord,
   KavioDocument,
+  KavioEffect,
   KavioError,
   KavioExportPreset,
   KavioLayer,
   KavioLayerMask,
+  KavioMaskDirection,
   KavioLayerOverride,
   KavioTiming,
+  KavioTextMotion,
+  KavioVideoCrop,
+  KavioVideoLayer,
   KavioTrack,
   KavioTrackClip,
   KavioTransitionCorner,
@@ -19,11 +25,97 @@ import type {
   KavioTransition
 } from "@kitsra/kavio-schema";
 
+/** Subject positions use output-local frames even when the source runs backwards. */
+export function evaluateSubjectCropFocus(crop: Extract<KavioVideoCrop, { mode: "subject" }>, localFrame: number): { x: number; y: number } {
+  return createSubjectCropEvaluator(crop)(localFrame);
+}
+
+/** Snapshot a focus track once when evaluating many samples, including random seeks. */
+export function createSubjectCropEvaluator(crop: Extract<KavioVideoCrop, { mode: "subject" }>) {
+  const keys = (crop.keyframes ?? []).map(key => ({...key})).sort((a,b) => a.frame - b.frame);
+  const x = clampUnit(crop.x ?? 0.5), y = clampUnit(crop.y ?? 0.5);
+  return (localFrame: number): { x:number; y:number } => {
+    if (!keys.length) return {x,y};
+    let lo = 0, hi = keys.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (keys[mid]!.frame < localFrame) lo = mid + 1;
+      else hi = mid;
+    }
+    if (!lo || lo === keys.length) {
+      const end = keys[Math.min(lo,keys.length-1)]!;
+      return {x:clampUnit(end.x),y:clampUnit(end.y)};
+    }
+    const previous = keys[lo-1]!, next = keys[lo]!;
+    const t = evaluateEasing(previous.easing ?? "linear",(localFrame-previous.frame)/(next.frame-previous.frame));
+    return {x:clampUnit(lerp(previous.x,next.x,t)),y:clampUnit(lerp(previous.y,next.y,t))};
+  };
+}
+
+function clampUnit(value: number): number {
+  if (!Number.isFinite(value)) {
+    return 0.5;
+  }
+  return Math.min(1, Math.max(0, value));
+}
+
+/** Preview samples use the same half-open source windows as FFmpeg's mix plan.
+ * A full-file loop without trimEndFrames is delegated to the media element. */
+export function evaluateAudioFrame(document: KavioDocument, frame: number) {
+  const active: Array<{
+    id: string; src: string; sourceFrame: number; volume: number; pan?: number; loop: boolean;
+  }> = [];
+  if (frame < 0 || frame >= document.composition.durationFrames) return active;
+  for (const track of document.audio ?? []) {
+    const asset = document.assets[track.asset];
+    const local = frame - track.startFrame;
+    if (asset?.type !== "audio" || local < 0) continue;
+    const start = (asset.trimStartFrames ?? 0) + (track.offsetFrames ?? 0);
+    const available = asset.trimEndFrames == null ? Infinity : asset.trimEndFrames - start;
+    const repeat = !!(track.loop || asset.loop) && track.durationFrames !== undefined;
+    const duration = Math.min(track.durationFrames ?? available, repeat ? Infinity : available);
+    if (available <= 0 || local >= duration) continue;
+    const fadeIn = track.fadeInFrames ? Math.min(1, local / track.fadeInFrames) : 1;
+    const fadeOut = track.fadeOutFrames
+      ? Math.min(1, 1 - (local - Math.max(0, duration - track.fadeOutFrames)) / track.fadeOutFrames) : 1;
+    active.push({ ...(track.pan ? {pan:track.pan} : {}), id:track.id, src:asset.src, sourceFrame:start + local % available,
+      volume:(track.volume ?? 1) * evaluateKeyframes(track.volumeEnvelope,local,1) * fadeIn * fadeOut, loop:repeat && !Number.isFinite(available) && start === 0 });
+  }
+  return active;
+}
+
+/** Map a layer-local output frame onto the normalized video sample grid. */
+export function videoSourceFrame(
+  layer: Pick<KavioVideoLayer, "durationFrames" | "playbackRate" | "reverse" | "offsetFrames">,
+  localFrame: number,
+  trimStartFrames = 0,
+  trimEndFrames?: number | null,
+  loop = false
+): number {
+  const local = Math.min(layer.durationFrames - 1, Math.max(0, localFrame));
+  const index = layer.reverse ? layer.durationFrames - 1 - local : local;
+  const start = trimStartFrames + (layer.offsetFrames ?? 0);
+  const target = start + Math.floor(index * (layer.playbackRate ?? 1));
+  if (trimEndFrames == null) return target;
+  if (!Number.isSafeInteger(trimEndFrames) || trimEndFrames <= start)
+    throw new RangeError("Video trim end must be after the combined source start and layer offset.");
+  // Repeat the selected samples before changing playback rate. Reversing
+  // then walks the exact forward output sequence in the opposite order.
+  if (loop) return start + (target - start) % (trimEndFrames - start);
+  if (target < trimEndFrames) return target;
+  // FFmpeg pads after rate conversion. At 2x, the last selected picture
+  // of a four-frame range is sample 2, even though sample 3 exists.
+  const rate = layer.playbackRate ?? 1;
+  const lastTick = Math.ceil((trimEndFrames - start) / rate) - 1;
+  return Math.min(trimEndFrames - 1, start + Math.floor(lastTick * rate));
+}
+
 export type UnitValue = number | `${number}%` | `${number}%w` | `${number}%h`;
 export type Axis = "x" | "y" | "width" | "height";
 export type AnimatableProperty = "opacity" | "x" | "y" | "scale" | "rotation";
 export type EasingName =
   | "linear"
+  | "hold"
   | "inQuad"
   | "outQuad"
   | "inOutQuad"
@@ -197,7 +289,14 @@ export interface TransitionTransform {
   scaleY: number;
 }
 
+const effectOrder = ["blur","brightness","contrast","saturate","tint"];
+/** Stable ordering shared by the DOM preview and native scene compiler. */
+export function orderedLayerEffects(effects: readonly KavioEffect[]): KavioEffect[] {
+  return [...effects].sort((a,b) => effectOrder.indexOf(a.type) - effectOrder.indexOf(b.type));
+}
+
 export interface TimelineLayer {
+  effects?: KavioEffect[];
   id: string;
   type: string;
   startFrame: number;
@@ -272,6 +371,7 @@ export interface ResolvedLayout {
 }
 
 export interface EvaluatedLayer extends ResolvedLayout {
+  effects?: KavioEffect[];
   id: string;
   type: string;
   localFrame: number;
@@ -455,13 +555,16 @@ export function getLocalFrame(layer: { startFrame: number }, frame: number): num
 export function evaluateLayer(layer: TimelineLayer, frame: number, dimensions: CanvasDimensions): EvaluatedLayer {
   const localFrame = getLocalFrame(layer, frame);
   const visible = isLayerActive(layer, frame);
-  const position = resolvePoint(layer.position, dimensions);
+  const placement = captionPlacement(layer, dimensions);
+  const position = placement?.position ?? resolvePoint(layer.position, dimensions);
   const keyframes = layer.keyframes ?? {};
   const transition = evaluateLayerTransitions(layer, localFrame, dimensions);
-  const x = evaluateKeyframes(keyframes.x, localFrame, position.x) + transition.offset.x;
-  const y = evaluateKeyframes(keyframes.y, localFrame, position.y) + transition.offset.y;
-  const size = resolveSize(layer.size, dimensions);
-  const anchor = resolveAnchor(layer.anchor);
+  // Preserve browser placement for implicit safe areas. An explicit anchor
+  // or position opts into ordinary position keyframes and transition offsets.
+  const x = placement ? position.x : evaluateKeyframes(keyframes.x, localFrame, position.x) + transition.offset.x;
+  const y = placement ? position.y : evaluateKeyframes(keyframes.y, localFrame, position.y) + transition.offset.y;
+  const size = resolveLayerSize(layer, dimensions, placement !== undefined);
+  const anchor = placement?.anchor ?? resolveAnchor(layer.anchor);
   const anchorOffset = {
     x: size.width === null ? null : size.width * anchor.x,
     y: size.height === null ? null : size.height * anchor.y
@@ -503,6 +606,7 @@ export function evaluateLayer(layer: TimelineLayer, frame: number, dimensions: C
   if (!isIdentityTransitionTransform(transition.transform)) {
     evaluated.transform = transition.transform;
   }
+  if (layer.effects?.length) evaluated.effects = orderedLayerEffects(layer.effects);
   if (layer.mask) {
     evaluated.mask = cloneJsonValue(layer.mask);
   }
@@ -743,12 +847,14 @@ export function evaluateCaptionLayer(layer: CaptionTimelineLayer, frame: number)
   return evaluateCaptionState(layer.source, localFrame, { highlightMode: layer.style?.highlight?.mode });
 }
 
+export const DEFAULT_CAPTION_HIGHLIGHT_MODE = "word" as const;
+
 export function evaluateCaptionState(
   source: KavioCaptionSource,
   localFrame: number,
   options: EvaluateCaptionOptions = {}
 ): EvaluatedCaptionState {
-  const highlightMode = options.highlightMode ?? "word";
+  const highlightMode = options.highlightMode ?? DEFAULT_CAPTION_HIGHLIGHT_MODE;
 
   if (source.kind !== "inline") {
     return emptyCaptionState(source.kind, localFrame, highlightMode);
@@ -780,6 +886,34 @@ export function evaluateCaptionState(
     highlightedWordIndex: highlightMode === "word" ? activeWordIndex : null,
     highlightedLineText: highlightMode === "line" ? lineText : null
   };
+}
+
+/**
+ * Untimed text around each word, including the final suffix. Keep the
+ * author's separators when all spoken text aligns. Partial transcripts and
+ * rewritten labels retain the original space-separated word display.
+ */
+export function captionWordGaps(text: string, words: readonly {text: string}[]): string[] {
+  if (!words.length) return [text];
+  const legacy = () => ["", ...Array<string>(words.length - 1).fill(" "), ""];
+  const gaps: string[] = [];
+  let cursor = 0;
+  // Only accept punctuation, whitespace and bidi formatting between exact
+  // matches. Never silently consume an unmatched letter, number or mark.
+  const separator = /^[\s\p{P}\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]*$/u;
+  for (const word of words) {
+    if (!word.text) return legacy();
+    const start = text.indexOf(word.text, cursor);
+    if (start < 0) return legacy();
+    const gap = text.slice(cursor, start);
+    if (!separator.test(gap)) return legacy();
+    gaps.push(gap);
+    cursor = start + word.text.length;
+  }
+  const suffix = text.slice(cursor);
+  if (!separator.test(suffix)) return legacy();
+  gaps.push(suffix);
+  return gaps;
 }
 
 export function evaluateCaptionWords(
@@ -912,13 +1046,115 @@ export function collectCompositionResourceLimitInputs(document: KavioDocument): 
   return inputs;
 }
 
+type LayoutInput = Pick<TimelineLayer, "position" | "anchor" | "size"> & {
+  type?: string;
+  safeArea?: KavioCaptionLayer["safeArea"];
+};
+
+function captionPlacement(layer: LayoutInput, dimensions: CanvasDimensions) {
+  return layer.type === "caption" && layer.position === undefined && layer.anchor === undefined
+    ? resolveCaptionSafeAreaPlacement(layer, dimensions)
+    : undefined;
+}
+
+// Implicit safe-area captions historically occupy 86% of the browser
+// canvas. Resolve that width before computing anchors for every backend.
+function resolveLayerSize(layer: LayoutInput, dimensions: CanvasDimensions, safeArea: boolean) {
+  const size = resolveSize(layer.size, dimensions);
+  if (safeArea && layer.size?.width === undefined) size.width = Math.round(dimensions.width * 0.86);
+  if (layer.type === "caption" && layer.size?.height === undefined && "source" in layer && "style" in layer) {
+    size.height = measureCaptionHeight(layer as KavioCaptionLayer);
+  }
+  return size;
+}
+
+// Bound work in this per-frame evaluator. Keep changing heights and gaps
+// intrinsic rather than reserving a permanent background during silence.
+export function captionHeightPlan(layer: KavioCaptionLayer) {
+  if (layer.size?.height !== undefined) return null;
+  const heights: number[] = [];
+  const maxHeight = measureCaptionHeight(layer, heights);
+  return maxHeight === null ? null : { maxHeight, heights, gapHeight: 2 * (layer.style?.padding ?? 0) };
+}
+
+// The static layout path avoids allocating cue arrays during frame evaluation.
+// Retained renderers may supply an output array to allow variable box heights.
+function measureCaptionHeight(layer: KavioCaptionLayer, heights?: number[]): number | null {
+  const {style,source} = layer;
+  if (style?.wrap !== false || style.lineHeight === undefined || style.maxCharsPerLine ||
+      style.maxLines || source?.kind !== "inline" || !source.cues.length || source.cues.length > (heights ? 4096 : 64)) return null;
+  const line = (style.fontSize ?? 16) * style.lineHeight;
+  const padding = style.padding ?? 0;
+  if (!Number.isSafeInteger(line) || line < 1 || !Number.isSafeInteger(padding) || padding < 0) return null;
+  const mode = style.highlight?.mode ?? DEFAULT_CAPTION_HIGHLIGHT_MODE;
+  const scaled = (style.highlight?.scale ?? 1) !== 1;
+  // The retained plan is bounded once per compile. Layout runs on every
+  // frame, so it only infers short continuous runs.
+  let end = 0, lines = 0, remaining = heights ? 1_048_576 : 16384, wordsLeft = heights ? 32768 : 512;
+  for (const cue of source.cues) {
+    if (cue.startFrame < end || (!heights && cue.startFrame !== end) || cue.endFrame <= cue.startFrame || !cue.text) return null;
+    end = cue.endFrame;
+    remaining -= cue.text.length;
+    if (remaining < 0 || /[\r\n]$/.test(cue.text)) return null;
+    const count = cue.text.split(/\r\n?|\n/).length;
+    if (!heights && lines && count !== lines) return null;
+    lines = Math.max(lines, count);
+    heights?.push(line * count + 2 * padding);
+    if (scaled && count > 1 && mode === "line") return null;
+    if (mode === "word" && cue.words?.length) {
+      // Word spans can carry explicit breaks between timed words.
+      wordsLeft -= cue.words.length;
+      if (scaled || count !== 1 || wordsLeft < 0) return null;
+      for (const word of cue.words) {
+        remaining -= word.text.length;
+        if (remaining < 0 || !word.text || /[\r\n]/.test(word.text)) return null;
+      }
+    }
+  }
+  return heights || end >= layer.durationFrames ? line * lines + 2 * padding : null;
+}
+
+function resolveCaptionSafeAreaPlacement(
+  layer: LayoutInput,
+  dimensions: CanvasDimensions
+): { position: { x: number; y: number }; anchor: { x: number; y: number } } {
+  const safeArea = layer.safeArea ?? "bottom";
+  if (typeof safeArea === "object") {
+    return {
+      position: resolvePoint(safeArea, dimensions),
+      anchor: { x: 0.5, y: 0.5 }
+    };
+  }
+
+  const inset = Math.round(dimensions.height * 0.08);
+  switch (safeArea) {
+    case "top":
+      return {
+        position: { x: dimensions.width / 2, y: inset },
+        anchor: { x: 0.5, y: 0 }
+      };
+    case "center":
+      return {
+        position: { x: dimensions.width / 2, y: dimensions.height / 2 },
+        anchor: { x: 0.5, y: 0.5 }
+      };
+    case "bottom":
+    default:
+      return {
+        position: { x: dimensions.width / 2, y: dimensions.height - inset },
+        anchor: { x: 0.5, y: 1 }
+      };
+  }
+}
+
 export function resolveLayout(
-  layer: Pick<TimelineLayer, "position" | "anchor" | "size">,
+  layer: LayoutInput,
   dimensions: CanvasDimensions
 ): ResolvedLayout {
-  const position = resolvePoint(layer.position, dimensions);
-  const size = resolveSize(layer.size, dimensions);
-  const anchor = resolveAnchor(layer.anchor);
+  const placement = captionPlacement(layer, dimensions);
+  const position = placement?.position ?? resolvePoint(layer.position, dimensions);
+  const size = resolveLayerSize(layer, dimensions, placement !== undefined);
+  const anchor = placement?.anchor ?? resolveAnchor(layer.anchor);
   const anchorOffset = {
     x: size.width === null ? null : size.width * anchor.x,
     y: size.height === null ? null : size.height * anchor.y
@@ -1049,6 +1285,26 @@ function applyTransition(
   const visibleProgress = phase === "in" ? progress : 1 - progress;
 
   switch (transition.type) {
+    case "none":
+      break;
+    case "pushCut":
+      // Each half owns one side of the editorial cut. The punch relaxes away
+      // from the cut; track overlaps use the same in/out recipe.
+      state.opacity *= phase === "in" ? Number(progress >= 0.5) : Number(progress < 0.5);
+      state.scale *= 1 + transitionAmount(transition, 0.08) * (1 - Math.abs(progress * 2 - 1));
+      state.wash = mergeTransitionWash(state.wash, { color: transition.color ?? "#ffffff", opacity: clamp01((1 - Math.abs(progress * 2 - 1) * 5) * transitionIntensity(transition, 0.18)) });
+      break;
+    case "zoomInOut":
+      state.opacity *= visibleProgress;
+      state.scale *= 1 + transitionAmount(transition, 0.3) * hiddenProgress;
+      break;
+    case "dreamyZoom":
+      state.opacity *= visibleProgress;
+      state.scale *= 1 + transitionAmount(transition, 0.2) * hiddenProgress;
+      state.rotation += (phase === "in" ? -1 : 1) * transitionIntensity(transition, 4) * hiddenProgress;
+      state.filter = mergeTransitionFilter(state.filter, { blur: 6 * hiddenProgress });
+      state.wash = mergeTransitionWash(state.wash, { color: transition.color ?? "#ffffff", opacity: clamp01(hiddenProgress * 0.75) });
+      break;
     case "fade":
     case "crossfade":
       state.opacity *= visibleProgress;
@@ -1534,6 +1790,8 @@ export function evaluateEasing(easing: EasingValue, progress: number): number {
   switch (easing) {
     case "linear":
       return t;
+    case "hold":
+      return evaluateStepsTiming({ type: "steps", steps: 1 }, t);
     case "inQuad":
       return t * t;
     case "outQuad":
@@ -2007,8 +2265,9 @@ function mergeOverrideObjects(base: Record<string, unknown>, override: Record<st
     }
 
     const baseValue = merged[key];
+    // A paint is a complete tagged value. Merging a linear angle into a radial paint invalidates it.
     merged[key] =
-      isRecord(baseValue) && isRecord(value)
+      key !== "gradient" && isRecord(baseValue) && isRecord(value)
         ? mergeOverrideObjects(baseValue, value)
         : cloneJsonValue(value);
   }
@@ -2239,4 +2498,284 @@ function cubicBezierCoordinate(parameter: number, point1: number, point2: number
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+/** Shared fragment boundaries and layer-local timing for browser and native text. */
+export interface TextMotionFragment {
+  text: string;
+  animatable: boolean;
+  breakAfter?: boolean;
+}
+
+export function defaultTextMotionSplit(type: KavioTextMotion["type"]): NonNullable<KavioTextMotion["split"]> {
+  switch (type) {
+    case "cascade":
+    case "highlightSweep":
+      return "word";
+    case "typeOn":
+    case "scramble":
+    case "trackingIn":
+      return "char";
+  }
+}
+
+export function splitTextMotionFragments(text: string, split: NonNullable<KavioTextMotion["split"]>): TextMotionFragment[] {
+  switch (split) {
+    case "none":
+      return [{ text, animatable: text.length > 0 }];
+    case "word":
+      return text
+        .split(/(\s+)/u)
+        .filter((part) => part.length > 0)
+        .map((part) => ({ text: part, animatable: !/^\s+$/u.test(part) }));
+    case "char":
+      return Array.from(text).map((character) => ({ text: character, animatable: !/^\s$/u.test(character) }));
+    case "line": {
+      const lines = text.split(/\r\n?|\n/);
+      return lines.map((line, index) => ({ text: line, animatable: line.length > 0, breakAfter: index < lines.length - 1 }));
+    }
+  }
+}
+
+const SCRAMBLE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
+
+export function renderTextMotionFragmentText(
+  text: string,
+  index: number,
+  localFrame: number,
+  motion: KavioTextMotion,
+  count: number
+): string {
+  if (motion.type !== "scramble") {
+    return text;
+  }
+
+  const progress = textMotionFragmentProgress(index, count, localFrame, motion);
+  if (progress >= 1 || localFrame < textMotionDelayFrame(index, count, motion)) {
+    return text;
+  }
+
+  return Array.from(text)
+    .map((character, characterIndex) =>
+      /\s/u.test(character)
+        ? character
+        : SCRAMBLE_ALPHABET[textMotionHash(motion.seed ?? 0, index, characterIndex, localFrame) % SCRAMBLE_ALPHABET.length]
+    )
+    .join("");
+}
+
+function textMotionHash(seed: number, fragmentIndex: number, characterIndex: number, frame: number): number {
+  let value = seed | 0;
+  value = Math.imul(value ^ (fragmentIndex + 1), 2_654_435_761);
+  value = Math.imul(value ^ (characterIndex + 17), 2_246_822_519);
+  value = Math.imul(value ^ (frame + 101), 3_266_489_917);
+  return value >>> 0;
+}
+
+/** Shared highlightSweep band in fragment order, on the layer-local clock. */
+export function textMotionSweep(count: number, localFrame: number, motion: KavioTextMotion) {
+  const duration = motion.durationFrames ?? 18;
+  const raw = duration <= 1 ? 1 : clamp01(localFrame / (duration - 1));
+  const progress = evaluateEasing(motion.easing ?? "outCubic", raw);
+  return { center: progress * Math.max(0, count - 1), radius: Math.max(0.5, motion.intensity ?? 0.75) };
+}
+
+/** Paint an already shaped fragment without changing the resting layout. */
+export function textMotionFragmentPaint(index: number, count: number, progress: number, motion: KavioTextMotion) {
+  const round = (value: number) => Math.round(value * 1_000_000) / 1_000_000;
+  const opacity = round(clamp01(progress));
+  const tracking = motion.type === "trackingIn";
+  const amount = (motion.amount ?? motion.intensity ?? (tracking ? 12 : 24)) * (1 - progress);
+  if (tracking) {
+    const order = textMotionOrderIndex(index, count, motion.origin);
+    const direction = index < (count - 1) / 2 ? -1 : 1;
+    return { x: round(direction * amount * (order + 1)), y: 0, opacity };
+  }
+  switch (motion.direction ?? "up") {
+    case "down": return { x: 0, y: round(-amount), opacity };
+    case "left": return { x: round(amount), y: 0, opacity };
+    case "right": return { x: round(-amount), y: 0, opacity };
+    case "up": return { x: 0, y: round(amount), opacity };
+  }
+}
+
+export function textMotionFragmentProgress(index: number, count: number, localFrame: number, motion: KavioTextMotion): number {
+  const delayFrame = textMotionDelayFrame(index, count, motion);
+  if (localFrame < delayFrame) {
+    return 0;
+  }
+
+  const durationFrames = motion.durationFrames ?? 12;
+  if (durationFrames <= 1) {
+    return 1;
+  }
+
+  const raw = clamp01((localFrame - delayFrame) / (durationFrames - 1));
+  return evaluateEasing(motion.easing ?? "outCubic", raw);
+}
+
+export function textMotionDelayFrame(index: number, count: number, motion: KavioTextMotion): number {
+  const order = textMotionOrderIndex(index, count, motion.origin);
+  const staggerFrames = motion.staggerFrames ?? defaultTextMotionStagger(motion.type);
+  if (staggerFrames > 0) {
+    return Math.round(order * staggerFrames);
+  }
+
+  const durationFrames = motion.durationFrames ?? 1;
+  return count <= 1 ? 0 : Math.round((order / (count - 1)) * Math.max(0, durationFrames - 1));
+}
+
+export function textMotionOrderIndex(index: number, count: number, origin: KavioTextMotion["origin"]): number {
+  switch (origin ?? "start") {
+    case "end":
+      return Math.max(0, count - 1 - index);
+    case "center":
+      return Math.abs(index - (count - 1) / 2);
+    case "start":
+      return index;
+  }
+}
+
+function defaultTextMotionStagger(type: KavioTextMotion["type"]): number {
+  switch (type) {
+    case "highlightSweep":
+      return 0;
+    case "cascade":
+      return 2;
+    case "typeOn":
+    case "scramble":
+    case "trackingIn":
+      return 1;
+  }
+}
+
+/** Apply explicit caption breaks before either renderer measures glyphs. */
+export function wrapCaptionText(text: string, style: KavioCaptionStyle | undefined): string {
+  const maxChars = style?.maxCharsPerLine;
+  const maxLines = style?.maxLines;
+  const sourceLines = text.split(/\r\n?|\n/);
+  const lines =
+    maxChars && maxChars > 0
+      ? sourceLines.flatMap((line) => wrapCaptionLine(line, maxChars))
+      : sourceLines;
+
+  return maxLines && maxLines > 0 ? lines.slice(0, maxLines).join("\n") : lines.join("\n");
+}
+
+function wrapCaptionLine(line: string, maxChars: number): string[] {
+  const words = line.split(/\s+/).filter(Boolean);
+  if (words.length === 0) {
+    return [""];
+  }
+
+  const lines: string[] = [];
+  let current = "";
+  for (const word of words) {
+    const next = current.length === 0 ? word : `${current} ${word}`;
+    if (next.length <= maxChars || current.length === 0) {
+      current = next;
+      continue;
+    }
+
+    lines.push(current);
+    current = word;
+  }
+
+  if (current.length > 0) {
+    lines.push(current);
+  }
+
+  return lines;
+}
+
+/** Resolved CSS stop percentages and pixel periods for all renderers. */
+export type ProceduralMaskPlan =
+  | { shape: "linearGradient"; direction: KavioMaskDirection; edge: number }
+  | { shape: "radialGradient"; edge: number }
+  | { shape: "scanlines"; period: number; offset: number };
+
+export function resolveProceduralMask(
+  source: Extract<KavioLayerMask["source"], {kind: "procedural"}>
+): ProceduralMaskPlan {
+  if (source.type === "scanlines") {
+    const period = Math.max(2, Math.round(source.frequency ?? 8));
+    return {shape: source.type, period, offset: source.seed % period};
+  }
+  const edge = Math.max(0, Math.min(49, Math.round((source.softness ?? 0.12) * 100)));
+  if (source.type === "radialGradient") return {shape: source.type, edge};
+  const directions = ["right", "left", "down", "up"] as const;
+  const direction = source.direction ?? directions[Math.abs(source.seed) % directions.length] ?? "right";
+  return {shape: source.type, direction, edge};
+}
+
+const MAX_COLOR_INPUT = 256;
+const COLOR_NUMBER = "[+-]?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE][+-]?\\d+)?";
+const COLOR_COMPONENT = new RegExp(`^(${COLOR_NUMBER})(%)?$`);
+
+/**
+ * Parse the small, deterministic CSS color subset shared by native, SVG tint and FFmpeg paint.
+ * Keep this deliberately separate from browser parsing: native callers must
+ * know whether a spelling can be represented exactly as RGBA bytes.
+ */
+export function parsePaintColor(value: unknown): number[] | undefined {
+  if (typeof value !== "string" || value.length > MAX_COLOR_INPUT) return undefined;
+  const color = value.trim();
+  if (color.length === 0) return undefined;
+  if (color.toLowerCase() === "transparent") return [0, 0, 0, 0];
+
+  const hex = parseHex(color);
+  if (hex !== undefined) return hex;
+
+  const functionMatch = /^(rgb|rgba)\((.*)\)$/i.exec(color);
+  if (functionMatch === null) return undefined;
+  const body = functionMatch[2]!.trim();
+  if (body.length === 0) return undefined;
+
+  if (body.includes(",")) {
+    if (body.includes("/")) return undefined;
+    const components = body.split(",").map(component => component.trim());
+    if (components.some(component => component.length === 0)) return undefined;
+    if (components.length !== 3 && components.length !== 4) return undefined;
+    const channelPercentages = components.slice(0, 3).map(component => component.endsWith("%"));
+    if (channelPercentages.some(Boolean) && !channelPercentages.every(Boolean)) return undefined;
+    return parseChannels(components.slice(0, 3), components[3]);
+  }
+
+  const slash = body.split("/");
+  if (slash.length > 2 || slash.some(part => part.trim().length === 0)) return undefined;
+  const channels = slash[0]!.trim().split(/\s+/);
+  if (channels.length !== 3) return undefined;
+  return parseChannels(channels, slash[1]?.trim());
+}
+
+function parseHex(color: string): number[] | undefined {
+  if (!/^#[\da-f]{3,4}$|^#[\da-f]{6}(?:[\da-f]{2})?$/i.test(color)) return undefined;
+  const source = color.slice(1);
+  const expanded = source.length <= 4
+    ? [...source].map(component => component + component).join("")
+    : source;
+  const rgba = [
+    Number.parseInt(expanded.slice(0, 2), 16),
+    Number.parseInt(expanded.slice(2, 4), 16),
+    Number.parseInt(expanded.slice(4, 6), 16),
+    expanded.length === 8 ? Number.parseInt(expanded.slice(6, 8), 16) : 255
+  ];
+  return rgba;
+}
+
+function parseChannels(channels: readonly string[], alpha: string | undefined): number[] | undefined {
+  const rgb = channels.map(component => parseComponent(component, 255, 1));
+  if (rgb.some(component => component === undefined)) return undefined;
+  const opacity = alpha === undefined ? 255 : parseComponent(alpha, 255, 255);
+  if (opacity === undefined) return undefined;
+  return [rgb[0]!, rgb[1]!, rgb[2]!, opacity];
+}
+
+function parseComponent(token: string, maximum: number, numberScale: number): number | undefined {
+  const match = COLOR_COMPONENT.exec(token);
+  if (match === null) return undefined;
+  const number = Number(match[1]);
+  if (!Number.isFinite(number)) return undefined;
+  const scaled = match[2] === "%" ? number * maximum / 100 : number * numberScale;
+  return Math.round(Math.min(maximum, Math.max(0, scaled)));
 }

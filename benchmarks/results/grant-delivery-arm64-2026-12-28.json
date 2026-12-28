@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-28",
+  "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "scope": "Disposable credentials on one ARM64 machine. Two loopback listeners per supervisor on macOS, then three separate Linux guests on a temporary internal network. No production service or partner equipment.",
+  "procedure": "Read a queued job with each authorized leaf. Rotate from the first to the second, send an empty signed set with the second control port misconfigured, reopen the issuer journal and replay the identical bytes to the full inventory. HTTP status pairs are in supervisor order. Timings exclude guest startup.",
+  "controls": [
+    "Invalid sender certificate pin, swapped destination pins, altered signature input and rollback did not change live authority.",
+    "An independent test killed a process after local commit and before delivery. Reopening yielded identical signed bytes.",
+    "An expired generation remained the issuance floor. Stale writers, wrong audience, wrong key and a changed generation were rejected."
+  ],
+  "firstIntegrated": {
+    "tests": 642,
+    "pass": 639,
+    "fail": 3,
+    "issues": [
+      "Source monitor and clipboard tests matched both the new program scope and the source edit disclosure. Scoped selectors to the intended panel.",
+      "Stale async helper rejected a 128 by 2304 portrait clip. Rebuilt privately from native/metal/async-decode.m."
+    ]
+  },
+  "focusedRecheck": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "separatePresetCorpus": {
+    "tests": 26,
+    "pass": 26,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "isolatedJobs": {
+    "tests": 37,
+    "pass": 37,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "drills": [
+    {
+      "version": "v25.2.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "replayedAfterReopen": true,
+      "partial": [
+        {
+          "host": "worker0",
+          "state": "confirmed"
+        },
+        {
+          "host": "worker1",
+          "state": "unavailable"
+        }
+      ],
+      "disconnected": [
+        401,
+        200
+      ],
+      "revoked": [
+        401,
+        401
+      ],
+      "elapsedMs": 329
+    },
+    {
+      "version": "v24.15.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "replayedAfterReopen": true,
+      "partial": [
+        {
+          "host": "worker0",
+          "state": "confirmed"
+        },
+        {
+          "host": "worker1",
+          "state": "unavailable"
+        }
+      ],
+      "disconnected": [
+        401,
+        200
+      ],
+      "revoked": [
+        401,
+        401
+      ],
+      "elapsedMs": 308
+    }
+  ],
+  "linuxIssuerAndPolicy": {
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "integrated": {
+    "tests": 642,
+    "pass": 642,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "integratedDrills": [
+    {
+      "version": "v25.2.1",
+      "platform": "darwin",
+      "arch": "arm64",
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "replayedAfterReopen": true,
+      "partial": [
+        {
+          "host": "worker0",
+          "state": "confirmed"
+        },
+        {
+          "host": "worker1",
+          "state": "unavailable"
+        }
+      ],
+      "disconnected": [
+        401,
+        200
+      ],
+      "revoked": [
+        401,
+        401
+      ],
+      "elapsedMs": 237
+    },
+    {
+      "version": "v24.15.0",
+      "platform": "linux",
+      "arch": "arm64",
+      "generations": [
+        1,
+        2,
+        3
+      ],
+      "replayedAfterReopen": true,
+      "partial": [
+        {
+          "host": "worker0",
+          "state": "confirmed"
+        },
+        {
+          "host": "worker1",
+          "state": "unavailable"
+        }
+      ],
+      "disconnected": [
+        401,
+        200
+      ],
+      "revoked": [
+        401,
+        401
+      ],
+      "elapsedMs": 172
+    }
+  ],
+  "limits": [
+    "Overlapping suites. Ran the long preset corpus separately. Two additional wire protocol tests ran in the final isolated-job suite only.",
+    "The outage used a closed control port. No actual machine outage, live issuer, external fencing or physical failover was exercised.",
+    "The local journal assumes trusted storage and synchronized clocks. Restored backups require external reconciliation."
+  ]
+}

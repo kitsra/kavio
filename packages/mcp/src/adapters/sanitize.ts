@@ -4,7 +4,10 @@ const GEMINI_UNSUPPORTED_KEYS = new Set(["$schema", "$id", "additionalProperties
 
 /** Strip JSON Schema keys that Gemini's function-declaration subset rejects. */
 export function stripForGemini(schema: JsonSchema): JsonSchema {
-  return strip(schema) as JsonSchema;
+  // The function declaration subset uses a flat argument object. The
+  // handlers still enforce the mutually exclusive variants at dispatch.
+  const { if: condition, then: consequent, else: alternative, ...flat } = schema;
+  return strip(flat) as JsonSchema;
 }
 
 function strip(value: unknown): unknown {

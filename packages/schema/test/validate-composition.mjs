@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { migrateComposition, migrateComposition01To01, validateComposition } from "../dist/index.js";
+import { migrateComposition, migrateComposition01To01, parseCssFontFamilyStack, validateComposition } from "../dist/index.js";
 
 const fixtureRoot = join(dirname(fileURLToPath(import.meta.url)), "fixtures");
 const repositoryRoot = join(fixtureRoot, "../../../..");
@@ -24,6 +24,17 @@ assert.deepEqual(validateComposition(nativeTransitionsExample), { ok: true, erro
 assert.equal(migrateComposition01To01(validComposition), validComposition);
 assert.equal(migrateComposition(validComposition), validComposition);
 assert.equal(migrateComposition(validComposition, { fromVersion: "0.1", toVersion: "0.1" }), validComposition);
+assert.deepEqual(parseCssFontFamilyStack('"Brand Sans", Noto Serif'), ["Brand Sans", "Noto Serif"]);
+assert.deepEqual(parseCssFontFamilyStack("Inter"), ["Inter"]);
+assert.throws(() => parseCssFontFamilyStack("Inter,"), /must not end with a comma/);
+assert.throws(() => parseCssFontFamilyStack('"Inter'), /unterminated/);
+
+const fontStackComposition = structuredClone(validComposition);
+fontStackComposition.assets.brand = { type: "font", family: "Brand Sans", src: "/tmp/brand.ttf" };
+fontStackComposition.layers[1].style = { fontFamily: '"Brand Sans", Inter' };
+assert.deepEqual(validateComposition(fontStackComposition), { ok: true, errors: [] });
+fontStackComposition.layers[1].style.fontFamily = "Brand Sans, Missing Fallback";
+assert.equal(validateComposition(fontStackComposition).errors.at(-1)?.code, "SCHEMA_FONT_NOT_REGISTERED");
 
 const timedComposition = structuredClone(validComposition);
 timedComposition.layers[1].keyframes = {
@@ -190,3 +201,21 @@ frameOnVideoExport.exports = [{ name: "reel", format: "mp4", codec: "h264", widt
 assert.equal(validateComposition(frameOnVideoExport).ok, false, "frame field is only valid for png exports");
 
 console.log("Schema png export self-checks passed.");
+
+const stylePreset = structuredClone(validComposition);
+const paint = { kind: "linear", angle: 90, stops: [{ offset: 0, color: "#abc" }, { offset: 1, color: "#123" }] };
+const headlineStyle = { fontFamily: "Inter, sans-serif", direction: "rtl", gradient: paint };
+stylePreset.exports[0].layerOverrides = { headline: { style: headlineStyle } };
+assert.deepEqual(validateComposition(stylePreset), { ok: true, errors: [] });
+for (const patch of [
+  { direction: "auto" }, { fontFamily: "Unknown private face" },
+  { gradient: { ...paint, kind: "radial" } }, { gradient: { ...paint, stops: [...paint.stops].reverse() } }
+]) {
+  const invalid = structuredClone(stylePreset);
+  Object.assign(invalid.exports[0].layerOverrides.headline.style, patch);
+  const validation = validateComposition(invalid);
+  assert.ok(validation.errors.some(error => error.path === "exports[0].layerOverrides.headline.style." + Object.keys(patch)[0]),
+    JSON.stringify(validation.errors));
+}
+stylePreset.exports[0].layerOverrides = { clip: { style: headlineStyle } };
+assert.equal(validateComposition(stylePreset).ok, false, "video cannot receive a text style");

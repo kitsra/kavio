@@ -346,11 +346,11 @@
           },
           "evaluation": {
             "anchor": {
-              "x": 0,
-              "y": 0
+              "x": 0.5,
+              "y": 1
             },
             "anchorOffset": {
-              "x": null,
+              "x": 275,
               "y": null
             },
             "caption": {
@@ -427,17 +427,17 @@
             "localFrame": 0,
             "opacity": 1,
             "position": {
-              "x": 0,
-              "y": 0
+              "x": 320,
+              "y": 331
             },
             "rotation": 0,
             "scale": 1,
             "size": {
               "height": null,
-              "width": null
+              "width": 550
             },
             "topLeft": {
-              "x": null,
+              "x": 45,
               "y": null
             },
             "type": "caption",
@@ -1127,11 +1127,11 @@
           },
           "evaluation": {
             "anchor": {
-              "x": 0,
-              "y": 0
+              "x": 0.5,
+              "y": 1
             },
             "anchorOffset": {
-              "x": null,
+              "x": 275,
               "y": null
             },
             "caption": {
@@ -1208,17 +1208,17 @@
             "localFrame": 12,
             "opacity": 1,
             "position": {
-              "x": 0,
-              "y": 0
+              "x": 320,
+              "y": 331
             },
             "rotation": 0,
             "scale": 1,
             "size": {
               "height": null,
-              "width": null
+              "width": 550
             },
             "topLeft": {
-              "x": null,
+              "x": 45,
               "y": null
             },
             "type": "caption",
@@ -1990,11 +1990,11 @@
           },
           "evaluation": {
             "anchor": {
-              "x": 0,
-              "y": 0
+              "x": 0.5,
+              "y": 1
             },
             "anchorOffset": {
-              "x": null,
+              "x": 275,
               "y": null
             },
             "caption": {
@@ -2071,17 +2071,17 @@
             "localFrame": 24,
             "opacity": 1,
             "position": {
-              "x": 0,
-              "y": 0
+              "x": 320,
+              "y": 331
             },
             "rotation": 0,
             "scale": 1,
             "size": {
               "height": null,
-              "width": null
+              "width": 550
             },
             "topLeft": {
-              "x": null,
+              "x": 45,
               "y": null
             },
             "type": "caption",
@@ -2853,11 +2853,11 @@
           },
           "evaluation": {
             "anchor": {
-              "x": 0,
-              "y": 0
+              "x": 0.5,
+              "y": 1
             },
             "anchorOffset": {
-              "x": null,
+              "x": 275,
               "y": null
             },
             "caption": {
@@ -2934,17 +2934,17 @@
             "localFrame": 36,
             "opacity": 1,
             "position": {
-              "x": 0,
-              "y": 0
+              "x": 320,
+              "y": 331
             },
             "rotation": 0,
             "scale": 1,
             "size": {
               "height": null,
-              "width": null
+              "width": 550
             },
             "topLeft": {
-              "x": null,
+              "x": 45,
               "y": null
             },
             "type": "caption",
@@ -3600,11 +3600,11 @@
           },
           "evaluation": {
             "anchor": {
-              "x": 0,
-              "y": 0
+              "x": 0.5,
+              "y": 1
             },
             "anchorOffset": {
-              "x": null,
+              "x": 275,
               "y": null
             },
             "caption": {
@@ -3681,17 +3681,17 @@
             "localFrame": 47,
             "opacity": 1,
             "position": {
-              "x": 0,
-              "y": 0
+              "x": 320,
+              "y": 331
             },
             "rotation": 0,
             "scale": 1,
             "size": {
               "height": null,
-              "width": null
+              "width": 550
             },
             "topLeft": {
-              "x": null,
+              "x": 45,
               "y": null
             },
             "type": "caption",

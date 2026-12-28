@@ -1,0 +1,7 @@
+packages:
+  - .
+minimumReleaseAge: 4320
+minimumReleaseAgeStrict: true
+resolutionMode: time-based
+strictPeerDependencies: true
+ignoreScripts: true

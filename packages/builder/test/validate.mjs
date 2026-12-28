@@ -24,6 +24,11 @@ import {
   videoLayer
 } from "../dist/index.js";
 
+assert.deepEqual(keyframes([[0, 12, easing.hold], [10, 80]]), [
+  {frame: 0, value: 12, easing: "hold"},
+  {frame: 10, value: 80}
+]);
+
 const composition = video({
   width: 1080,
   height: 1920,
@@ -888,3 +893,7 @@ assert.equal(
 const documentTypeResult = validate(null);
 assert.equal(documentTypeResult.ok, false);
 assert.equal(documentTypeResult.errors[0]?.code, "SCHEMA_DOCUMENT_TYPE");
+
+for (const type of ["none", "pushCut", "zoomInOut", "dreamyZoom"]) {
+  assert.deepEqual(transition[type]({ durationFrames: 12 }), { type, durationFrames: 12 });
+}

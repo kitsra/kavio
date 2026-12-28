@@ -1,0 +1,9 @@
+{
+  "apiVersion": 1,
+  "id": "kavio.soft-focus",
+  "revision": 1,
+  "effects": [
+    { "type": "blur", "radius": 8 },
+    { "type": "brightness", "value": 1.1 }
+  ]
+}

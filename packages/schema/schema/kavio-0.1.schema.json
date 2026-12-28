@@ -36,6 +36,7 @@
       },
       "maxItems": 64
     },
+    "audioMix": { "enum": ["normalized", "sum"] },
     "audio": {
       "type": "array",
       "items": {
@@ -226,6 +227,9 @@
           "$ref": "#/$defs/audioAsset"
         },
         {
+          "$ref": "#/$defs/subtitleAsset"
+        },
+        {
           "$ref": "#/$defs/fontAsset"
         }
       ]
@@ -235,7 +239,7 @@
       "required": ["type", "src"],
       "properties": {
         "type": {
-          "enum": ["video", "image", "audio", "font"]
+          "enum": ["video", "image", "audio", "font", "subtitle"]
         },
         "src": {
           "type": "string",
@@ -279,6 +283,13 @@
             }
           }
         }
+      ],
+      "unevaluatedProperties": false
+    },
+    "subtitleAsset": {
+      "allOf": [
+        { "$ref": "#/$defs/assetBase" },
+        { "type": "object", "properties": { "type": { "const": "subtitle" } } }
       ],
       "unevaluatedProperties": false
     },
@@ -392,6 +403,7 @@
         "size": {
           "$ref": "#/$defs/size"
         },
+        "blendMode": { "enum": ["normal", "multiply", "screen", "overlay", "darken", "lighten", "difference", "exclusion", "hard-light"] },
         "opacity": {
           "type": "number",
           "minimum": 0,
@@ -481,9 +493,14 @@
               "minimum": 0,
               "maximum": 1
             },
+            "offsetFrames": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reverse": { "type": "boolean" },
             "playbackRate": {
               "type": "number",
-              "exclusiveMinimum": 0
+              "minimum": 0
             }
           }
         }
@@ -539,6 +556,27 @@
       ],
       "unevaluatedProperties": false
     },
+    "shapeGradient": {
+      "type": "object",
+      "required": ["kind", "stops"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["linear", "radial"] },
+        "angle": { "type": "number", "minimum": -360, "maximum": 360 },
+        "stops": {
+          "type": "array", "minItems": 2, "maxItems": 16,
+          "items": {
+            "type": "object", "required": ["offset", "color"], "additionalProperties": false,
+            "properties": {
+              "offset": { "type": "number", "minimum": 0, "maximum": 1 },
+              "color": { "type": "string", "pattern": "^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$" }
+            }
+          }
+        }
+      },
+      "if": { "properties": { "kind": { "const": "radial" } } },
+      "then": { "not": { "required": ["angle"] } }
+    },
     "shapeLayer": {
       "allOf": [
         {
@@ -547,13 +585,29 @@
         {
           "type": "object",
           "required": ["shape"],
+          "if": { "properties": { "shape": { "const": "circle" } } },
+          "then": {
+            "required": ["size"],
+            "not": { "required": ["radius"] },
+            "properties": {
+              "size": {
+                "type": "object",
+                "required": ["width", "height"],
+                "properties": {
+                  "width": { "type": "number", "exclusiveMinimum": 0 },
+                  "height": { "type": "number", "exclusiveMinimum": 0 }
+                }
+              }
+            }
+          },
           "properties": {
             "type": {
               "const": "shape"
             },
             "shape": {
-              "const": "rect"
+              "enum": ["rect", "circle"]
             },
+            "gradient": { "$ref": "#/$defs/shapeGradient" },
             "fill": {
               "$ref": "#/$defs/color"
             },
@@ -700,7 +754,11 @@
             "cover",
             "reveal",
             "diagonalWipe",
-            "grayscaleDissolve"
+            "grayscaleDissolve",
+            "none",
+            "pushCut",
+            "zoomInOut",
+            "dreamyZoom"
           ]
         },
         "direction": {
@@ -759,6 +817,8 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "gradient": { "$ref": "#/$defs/shapeGradient" },
+        "direction": { "enum": ["ltr", "rtl"] },
         "fontFamily": {
           "type": "string",
           "minLength": 1
@@ -896,6 +956,8 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "gradient": { "$ref": "#/$defs/shapeGradient" },
+        "direction": { "enum": ["ltr", "rtl"] },
         "fontFamily": {
           "type": "string",
           "minLength": 1
@@ -1098,6 +1160,21 @@
           "minimum": 0,
           "maximum": 1
         },
+        "pan": { "type": "number", "minimum": -1, "maximum": 1 },
+        "volumeEnvelope": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "required": ["frame", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "frame": { "type": "integer", "minimum": 0 },
+              "value": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
         "fadeInFrames": {
           "type": "integer",
           "minimum": 0
@@ -1140,16 +1217,20 @@
       "type": "object",
       "required": ["name", "format", "width", "height"],
       "additionalProperties": false,
+      "if": { "properties": { "format": { "const": "png" } } },
+      "then": { "not": { "required": ["codec"] } },
+      "else": { "not": { "required": ["frame"] } },
       "properties": {
+        "frame": { "type": "integer", "minimum": 0 },
         "name": {
           "type": "string",
           "minLength": 1
         },
         "format": {
-          "enum": ["mp4", "webm", "mov", "gif", "png-sequence"]
+          "enum": ["mp4", "webm", "mov", "gif", "png-sequence", "png"]
         },
         "codec": {
-          "enum": ["h264", "hevc", "vp9", "prores"]
+          "enum": ["h264", "hevc", "av1", "vp9", "prores"]
         },
         "width": {
           "type": "integer",
@@ -1298,9 +1379,14 @@
           "minimum": 0,
           "maximum": 1
         },
+        "offsetFrames": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reverse": { "type": "boolean" },
         "playbackRate": {
           "type": "number",
-          "exclusiveMinimum": 0
+          "minimum": 0
         },
         "crop": {
           "$ref": "#/$defs/videoCrop"
@@ -1488,7 +1574,7 @@
               "$ref": "#/$defs/identifier"
             },
             "mode": {
-              "const": "alpha"
+              "enum": ["alpha", "luminance"]
             },
             "resolution": {
               "$ref": "#/$defs/maskResolution"
@@ -1596,7 +1682,11 @@
             "cover",
             "reveal",
             "diagonalWipe",
-            "grayscaleDissolve"
+            "grayscaleDissolve",
+            "none",
+            "pushCut",
+            "zoomInOut",
+            "dreamyZoom"
           ]
         },
         "durationFrames": {
@@ -2077,6 +2167,7 @@
         {
           "enum": [
             "linear",
+            "hold",
             "inQuad",
             "outQuad",
             "inOutQuad",

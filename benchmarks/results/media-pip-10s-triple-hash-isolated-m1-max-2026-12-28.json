@@ -1,0 +1,189 @@
+{
+  "summary": {
+    "fixtureSha256": "996aeb55fafc09bfbdc38afd8a24bbe084fd580462e3a8f2bc89e86637a189ba",
+    "hashNative": true,
+    "hashYuv": true,
+    "sampleResources": false,
+    "sampleGpu": false,
+    "cpu": "Apple M1 Max",
+    "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "height": 720,
+    "fps": 24,
+    "seconds": 10,
+    "encoder": "videotoolbox",
+    "decoder": "software-prefetch",
+    "matched": false,
+    "pip": true,
+    "synthetic": true,
+    "isolated": true,
+    "excluded": 0,
+    "prefetch": true,
+    "identicalYuvFrames": true,
+    "identicalNativeFrames": true,
+    "identicalDecodedFrames": true,
+    "median": 1.3759544590000006,
+    "mad": 0.015021459000000625,
+    "min": 1.360933,
+    "max": 1.454019250000001,
+    "throughput": 174.4243775149537
+  },
+  "rows": [
+    {
+      "round": 0,
+      "prefetch": true,
+      "decodedHash": "SHA256=f44d4e240ebd6c2bab5578fe0bcfaf799ea610b365024a071a07f892baf1d08f",
+      "yuvFrames": 240,
+      "yuvFrameHashesSha256": "c156db93b06b7ecc606c2fe13755cd5e481b325b3e75aee84c1aceb07f00b611",
+      "nativeRgbBytes": 663552000,
+      "nativeRgbSha256": "c6ff9bd30ef5b7f589281cb70c8a99798f8a1e27e79029c6aeda86ac29a1e24e",
+      "warmup": true,
+      "wall": 1.441901375,
+      "fps": 166.4468903082917,
+      "startDeltaMs": 0,
+      "durationDriftMs": 0,
+      "decodedFrames": 240,
+      "bytes": 10043136,
+      "videoBitrate": 7835070,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 1407.2349590000001,
+        "encodeMs": 1424.837792,
+        "checksumMs": 6.566665999999714,
+        "totalMs": 1441.251167
+      },
+      "native": {
+        "videoDecoder": "software-prefetch",
+        "compositor": "cpu",
+        "firstFrameMs": 48.6881249999999,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 3,
+        "composites": 240
+      }
+    },
+    {
+      "round": 1,
+      "prefetch": true,
+      "decodedHash": "SHA256=f44d4e240ebd6c2bab5578fe0bcfaf799ea610b365024a071a07f892baf1d08f",
+      "yuvFrames": 240,
+      "yuvFrameHashesSha256": "c156db93b06b7ecc606c2fe13755cd5e481b325b3e75aee84c1aceb07f00b611",
+      "yuvVsWarmup": {
+        "changed": 0,
+        "first": null,
+        "last": null
+      },
+      "nativeRgbBytes": 663552000,
+      "nativeRgbSha256": "c6ff9bd30ef5b7f589281cb70c8a99798f8a1e27e79029c6aeda86ac29a1e24e",
+      "warmup": false,
+      "wall": 1.360933,
+      "fps": 176.34960721798944,
+      "startDeltaMs": 0,
+      "durationDriftMs": 0,
+      "decodedFrames": 240,
+      "bytes": 10043136,
+      "videoBitrate": 7835070,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 1341.3217919999997,
+        "encodeMs": 1349.7085420000003,
+        "checksumMs": 5.146708000000217,
+        "totalMs": 1360.850292
+      },
+      "native": {
+        "videoDecoder": "software-prefetch",
+        "compositor": "cpu",
+        "firstFrameMs": 48.245999999999185,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 3,
+        "composites": 240
+      }
+    },
+    {
+      "round": 2,
+      "prefetch": true,
+      "decodedHash": "SHA256=f44d4e240ebd6c2bab5578fe0bcfaf799ea610b365024a071a07f892baf1d08f",
+      "yuvFrames": 240,
+      "yuvFrameHashesSha256": "c156db93b06b7ecc606c2fe13755cd5e481b325b3e75aee84c1aceb07f00b611",
+      "yuvVsWarmup": {
+        "changed": 0,
+        "first": null,
+        "last": null
+      },
+      "nativeRgbBytes": 663552000,
+      "nativeRgbSha256": "c6ff9bd30ef5b7f589281cb70c8a99798f8a1e27e79029c6aeda86ac29a1e24e",
+      "warmup": false,
+      "wall": 1.3759544590000006,
+      "fps": 174.4243775149537,
+      "startDeltaMs": 0,
+      "durationDriftMs": 0,
+      "decodedFrames": 240,
+      "bytes": 10043136,
+      "videoBitrate": 7835070,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 1357.3929580000004,
+        "encodeMs": 1367.8039580000004,
+        "checksumMs": 5.695290999999997,
+        "totalMs": 1375.883582999999
+      },
+      "native": {
+        "videoDecoder": "software-prefetch",
+        "compositor": "cpu",
+        "firstFrameMs": 45.90087500000118,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 3,
+        "composites": 240
+      }
+    },
+    {
+      "round": 3,
+      "prefetch": true,
+      "decodedHash": "SHA256=f44d4e240ebd6c2bab5578fe0bcfaf799ea610b365024a071a07f892baf1d08f",
+      "yuvFrames": 240,
+      "yuvFrameHashesSha256": "c156db93b06b7ecc606c2fe13755cd5e481b325b3e75aee84c1aceb07f00b611",
+      "yuvVsWarmup": {
+        "changed": 0,
+        "first": null,
+        "last": null
+      },
+      "nativeRgbBytes": 663552000,
+      "nativeRgbSha256": "c6ff9bd30ef5b7f589281cb70c8a99798f8a1e27e79029c6aeda86ac29a1e24e",
+      "warmup": false,
+      "wall": 1.454019250000001,
+      "fps": 165.0597129302104,
+      "startDeltaMs": 0,
+      "durationDriftMs": 0,
+      "decodedFrames": 240,
+      "bytes": 10043136,
+      "videoBitrate": 7835070,
+      "timings": {
+        "requestedRenderMode": "native",
+        "backendReason": "Explicitly selected native.",
+        "renderMode": "native",
+        "captureMs": 1412.4471250000006,
+        "encodeMs": 1442.8200419999994,
+        "checksumMs": 5.258292000000438,
+        "totalMs": 1453.967125000001
+      },
+      "native": {
+        "videoDecoder": "software-prefetch",
+        "compositor": "cpu",
+        "firstFrameMs": 47.502291999999215,
+        "protocol": 2,
+        "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+        "rasterizations": 3,
+        "composites": 240
+      }
+    }
+  ],
+  "nativeBinarySha256": "be901ea8d231c6a53c77ca22e9211d13c654582e21f817c5d254af32d5b71be9",
+  "retention": "last"
+}

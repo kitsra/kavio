@@ -1,0 +1,62 @@
+{
+  "candidate": "1.0-rc.4",
+  "date": "2026-12-28",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "finalFingerprintFileSha256": "4f0b2a8b29e97b5f89d19f5d10ba0068a24a969a6691bdc97d0e22134f2f458e",
+  "runs": [
+    {
+      "platform": "macOS ARM64",
+      "scope": "initial full with startup tolerance 0.003",
+      "pass": 74,
+      "fail": 5,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "platform": "Linux ARM64",
+      "scope": "initial full with startup tolerance 0.003",
+      "pass": 62,
+      "fail": 3,
+      "cancelled": 0,
+      "skipped": 7
+    },
+    {
+      "platform": "macOS ARM64",
+      "scope": "full after PCM and AAC checks",
+      "pass": 80,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "platform": "Linux ARM64",
+      "scope": "full after PCM and AAC checks",
+      "pass": 66,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 7
+    }
+  ],
+  "coverage": {
+    "documents": 12,
+    "browserPresets": 20,
+    "browserFramesPerDirection": 3465,
+    "additionalPosterFrame": 29,
+    "mix": {
+      "fps": 24,
+      "frames": 24,
+      "channels": 2,
+      "sampleRate": 48000,
+      "windowSamples": 1200,
+      "rawTolerance": 0.000001,
+      "aacFirstActiveTolerance": 0.005,
+      "aacOtherTolerance": 0.001
+    }
+  },
+  "notes": [
+    "Initial AAC startup amplitude at 480 Hz was 0.083694 on macOS and 0.083698 on Linux for authored 0.08. Each failed mix subtest also failed its parent. The final runs add a raw PCM check, a muted-frame negative control, a separate startup budget and tighter later windows.",
+    "Decoded sum mode was unchanged by conversion. Omission matched explicit normalized playback. The two modes produced distinct decoded audio on every tested backend.",
+    "The full runs include nine subtitle interchange tests. The final runs also verify the three historical schema digests. Counts overlap across runs.",
+    "Linux lacks the native CPU renderer. Metal coverage is macOS only. Repeat on a consolidated release commit before promotion."
+  ]
+}

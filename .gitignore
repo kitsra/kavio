@@ -14,3 +14,10 @@ renders/
 *.log
 docs/plan/*
 *.tsbuildinfo
+native/target/
+native/vendor/registry/
+.kavio-scenes/
+.kavio-history-*/
+.kavio-checkout-*/
+
+.kavio-analysis/

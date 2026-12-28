@@ -32,6 +32,7 @@ export async function resolveFfmpegDiagnostics(): Promise<FfmpegBinaryDiagnostic
 
   try {
     const output = execFileSync(binary.path, ["-version"], {
+      timeout: 5000,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"]
     });
@@ -65,8 +66,8 @@ async function resolveFfmpegBinary(): Promise<ResolvedFfmpegBinary> {
     return { path, source: "environment" };
   }
 
-  const systemPath = findSystemFfmpeg();
-  if (systemPath !== null && (await isExecutableFile(systemPath))) {
+  const systemPath = await findSystemFfmpeg();
+  if (systemPath !== null) {
     return { path: systemPath, source: "system" };
   }
 
@@ -85,20 +86,30 @@ async function resolveFfmpegBinary(): Promise<ResolvedFfmpegBinary> {
   return { path: staticPath, source: "ffmpeg-static" };
 }
 
-function findSystemFfmpeg(): string | null {
+async function findSystemFfmpeg(): Promise<string | null> {
+  if (process.platform !== "win32") {
+    // Minimal agent environments often ship the media tools without which.
+    for (const dir of (process.env.PATH ?? "").split(":")) {
+      if (!dir) continue;
+      const path = resolve(dir, "ffmpeg");
+      if (await isExecutableFile(path)) return path;
+    }
+    return null;
+  }
   try {
-    const locator = process.platform === "win32" ? "where" : "which";
-    const output = execFileSync(locator, ["ffmpeg"], {
+    const output = execFileSync("where", ["ffmpeg"], {
+      timeout: 5000,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"]
     });
-    return output.split(/\r?\n/, 1)[0]?.trim() || null;
+    const path = output.split(/\r?\n/, 1)[0]?.trim();
+    return path && await isExecutableFile(path) ? path : null;
   } catch {
     return null;
   }
 }
 
-async function isExecutableFile(path: string): Promise<boolean> {
+export async function isExecutableFile(path: string): Promise<boolean> {
   try {
     const info = await stat(path);
     await access(path, constants.X_OK);
@@ -115,4 +126,21 @@ function missingFfmpeg(): ReturnType<typeof renderError> {
     message: "No usable FFmpeg binary is available.",
     hint: "Set KAVIO_FFMPEG_PATH, install a system ffmpeg, or install render binaries with 'corepack pnpm run install:render-binaries'."
   });
+}
+
+/** Open an actual hardware session on a synthetic frame. Platform checks alone
+ * cannot tell whether this FFmpeg build and host can start the encoder. */
+export async function probeVideoToolbox(codec: "h264" | "hevc") {
+  if (codec !== "h264" && codec !== "hevc") throw new TypeError("Expected h264 or hevc");
+  const encoder = `${codec}_videotoolbox`;
+  if (process.platform !== "darwin") return { available: false, encoder, reason: "VideoToolbox requires macOS" };
+  const path = await resolveFfmpegPath();
+  try {
+    execFileSync(path, ["-nostdin", "-v", "error", "-f", "lavfi", "-i", "color=s=320x180:r=30",
+      "-frames:v", "1", "-c:v", encoder, "-allow_sw", "0", "-b:v", "2M", "-f", "null", "-"],
+      { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 10000 });
+    return { available: true, encoder, path };
+  } catch (error) {
+    return { available: false, encoder, path, reason: String(error) };
+  }
 }

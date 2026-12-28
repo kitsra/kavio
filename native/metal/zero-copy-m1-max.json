@@ -1,0 +1,66 @@
+[
+  {
+    "width": 1920,
+    "height": 1080,
+    "frames": 90,
+    "seconds": {
+      "syncRGBA": [
+        0.9007,
+        0.9028,
+        0.8957
+      ],
+      "asyncRGBA": [
+        1.078,
+        0.981,
+        1.057
+      ],
+      "zeroCopy": [
+        0.6813,
+        0.6699,
+        0.6665
+      ]
+    },
+    "medianSeconds": {
+      "syncRGBA": 0.9007,
+      "asyncRGBA": 1.057,
+      "zeroCopy": 0.6699
+    },
+    "meanFrameSSIM": {
+      "syncRGBA": 1,
+      "asyncRGBA": 1
+    },
+    "decodedAudioMatches": true
+  },
+  {
+    "width": 3840,
+    "height": 2160,
+    "frames": 45,
+    "seconds": {
+      "syncRGBA": [
+        1.7272,
+        1.5748,
+        1.6243
+      ],
+      "asyncRGBA": [
+        1.3827,
+        1.3318,
+        1.3268
+      ],
+      "zeroCopy": [
+        0.883,
+        0.899,
+        0.8743
+      ]
+    },
+    "medianSeconds": {
+      "syncRGBA": 1.6243,
+      "asyncRGBA": 1.3318,
+      "zeroCopy": 0.883
+    },
+    "meanFrameSSIM": {
+      "syncRGBA": 1,
+      "asyncRGBA": 1
+    },
+    "decodedAudioMatches": true
+  }
+]

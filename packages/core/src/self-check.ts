@@ -1,4 +1,5 @@
 import {
+  defaultTextMotionSplit, splitTextMotionFragments, textMotionDelayFrame, textMotionFragmentProgress,
   applyExportPreset,
   collectCompositionResourceLimitInputs,
   collectResourceLimitViolations,
@@ -425,6 +426,14 @@ assertEqual(
   "stagger timing duration includes child offsets"
 );
 
+const heldKeys = [
+  { frame: 2, value: 5, easing: "hold" as const },
+  { frame: 5, value: 25 },
+  { frame: 7, value: 35 }
+];
+for (const [frame, value] of [[0, 5], [2, 5], [4.99, 5], [5, 25], [6, 30], [7, 35]] as const) {
+  assertEqual(evaluateKeyframes(heldKeys, frame, 0), value, "outgoing hold at " + frame);
+}
 const steppedKeyframeValue = evaluateKeyframes(
   [
     { frame: 0, value: 0, timing: { type: "steps", steps: 4 } },
@@ -633,6 +642,15 @@ assertEqual(motionBudgetInputs.textMotionFragments, 8, "composition budget input
 assertEqual(motionBudgetInputs.proceduralMaskPixels, 2073600, "composition budget inputs track procedural mask pixel count");
 assertEqual(motionBudgetInputs.transitionDurationFrames, 12, "composition budget inputs track max transition duration");
 
+const words = splitTextMotionFragments("one  two", defaultTextMotionSplit("cascade"));
+assertEqual(words.filter(part => part.animatable).length, 2, "whitespace does not consume stagger time");
+assertEqual(words[1]?.text, "  ", "spacing survives segmentation");
+assertEqual(splitTextMotionFragments("A😀", "char").length, 2, "surrogate pairs stay intact");
+assertEqual(splitTextMotionFragments("a\r\n\nb", "line").length, 3, "blank lines remain in layout");
+assertEqual(textMotionDelayFrame(0, 3, { type: "typeOn", origin: "end", staggerFrames: 3 }), 6, "reverse order delay");
+assertEqual(textMotionDelayFrame(1, 3, { type: "typeOn", staggerFrames: 0, durationFrames: 9 }), 4, "distributed delay");
+assertEqual(textMotionFragmentProgress(1, 3, 1, { type: "cascade" }), 0, "cascade pending");
+assertEqual(textMotionFragmentProgress(1, 3, 13, { type: "cascade" }), 1, "cascade complete");
 console.log("Core timeline self-checks passed.");
 
 function assert(value: boolean, message: string): asserts value {

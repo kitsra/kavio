@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-28",
+  "scope": "Supplemental CLI task 05 on generated speech. Local working tree and packed CLI. No external provider, live agent or editorial approval.",
+  "source": {
+    "commit": "a4cb922310f8711b18cdfe883bae36611d286349",
+    "dirty": true,
+    "lockSha256": "ac0978ff10524f71cd043e2b6eb9c30b94673e3d1296d3bbb47267831537ce90"
+  },
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "cli": {
+    "name": "cli",
+    "file": "kitsra-kavio-cli-0.4.1.tgz",
+    "version": "0.4.1",
+    "files": 31,
+    "sha256": "b04de1191a18fce109bea206c7dc2dbb3033a92c039e88e28ecbe99183a49ec4"
+  },
+  "model": {
+    "name": "deepdml/faster-whisper-large-v3-turbo-ct2",
+    "weightsSha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+    "compute": "CPU int8",
+    "language": "en"
+  },
+  "controls": {
+    "invalidModel": {
+      "ready": false,
+      "blockers": [
+        "inference"
+      ]
+    },
+    "editReadyWithInvalidModel": true,
+    "missingModelOnLinux": true,
+    "workspaceAndPackedRevisionAndMediaMatch": true,
+    "negativeAudioChecks": [
+      "silence",
+      "reversed neighbor",
+      "50 ms late neighbor"
+    ]
+  },
+  "integrated": {
+    "tests": 681,
+    "pass": 681,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "earlierRuns": [
+    "680 of 681 integrated checks passed with a stale MCP resource missing display rotation metadata.",
+    "The next private preflight failed on the asynchronous frame timing test. The concurrent decoder source changed after that snapshot. All three timing checks passed after rebuilding the updated source."
+  ],
+  "speech": {
+    "task": "05",
+    "fixture": "Samantha 150 wpm, synthetic English",
+    "inference": {
+      "id": "inference",
+      "available": true,
+      "evidence": "offline-inference",
+      "version": "1.2.1"
+    },
+    "beforeWords": 15,
+    "afterWords": 14,
+    "removed": {
+      "index": 5,
+      "start": 1.64,
+      "end": 2.22
+    },
+    "fps": 30,
+    "beforeFrames": 185,
+    "afterFrames": 167,
+    "sampleRate": 8000,
+    "neighbors": [
+      {
+        "correlation": 0.9999966526655872,
+        "offsetSamples": 0
+      },
+      {
+        "correlation": 0.999997045844607,
+        "offsetSamples": -160
+      }
+    ],
+    "revision": "176f7b47da773d2b6eae6b8c35fd581fc269d1497207321895b4825765ee20f3",
+    "sourceSha256": "e9ed71ae3a75306c47982b1913667955472c15ba0e1f2b16f1df7914e80523bd",
+    "outputSha256": "3e937750cfb0a2d7413b524ba43f0b6ebf553746b9a4a3ad0714f8f850dded5e",
+    "calls": [
+      {
+        "command": "doctor",
+        "elapsedMs": 6272
+      },
+      {
+        "command": "edit",
+        "elapsedMs": 6811
+      },
+      {
+        "command": "edit-inspect",
+        "elapsedMs": 169
+      },
+      {
+        "command": "edit-apply",
+        "elapsedMs": 121
+      },
+      {
+        "command": "edit-apply",
+        "elapsedMs": 122
+      },
+      {
+        "command": "edit-render",
+        "elapsedMs": 1248
+      },
+      {
+        "command": "audit-media",
+        "elapsedMs": 249
+      },
+      {
+        "command": "transcribe",
+        "elapsedMs": 9129
+      }
+    ],
+    "pending": "Permissioned natural speech and human review of the join"
+  }
+}

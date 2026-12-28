@@ -1,0 +1,467 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "benchmark": {
+    "version": 1,
+    "mode": "cli",
+    "cliVersion": "0.4.1",
+    "node": "v25.2.1",
+    "cpu": "Apple M1 Max",
+    "platform": "darwin",
+    "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "cache": "empty at start and before task 10, otherwise shared",
+    "results": [
+      {
+        "id": "01",
+        "prompt": "Ingest two recordings with supplied words.",
+        "status": "passed",
+        "calls": 2,
+        "elapsedMs": 282
+      },
+      {
+        "id": "02",
+        "prompt": "Trim the first half second and check sync.",
+        "status": "passed",
+        "calls": 4,
+        "elapsedMs": 1510
+      },
+      {
+        "id": "03",
+        "prompt": "Move the silent blue recording first.",
+        "status": "passed",
+        "calls": 4,
+        "elapsedMs": 1459
+      },
+      {
+        "id": "04",
+        "prompt": "Correct Kay to Kai without changing timing.",
+        "status": "passed",
+        "calls": 4,
+        "elapsedMs": 1310
+      },
+      {
+        "id": "05",
+        "prompt": "Remove only the hesitation.",
+        "status": "pending",
+        "pending": "Human review of natural speech join on permissioned footage",
+        "calls": 7,
+        "elapsedMs": 672
+      },
+      {
+        "id": "06",
+        "prompt": "Disable captions without changing source audio.",
+        "status": "passed",
+        "calls": 3,
+        "elapsedMs": 703
+      },
+      {
+        "id": "07",
+        "prompt": "Recover from a stale revision.",
+        "status": "passed",
+        "calls": 4,
+        "elapsedMs": 324
+      },
+      {
+        "id": "08",
+        "prompt": "Reject the whole batch when a scene ID is unknown.",
+        "status": "passed",
+        "calls": 2,
+        "elapsedMs": 163
+      },
+      {
+        "id": "09",
+        "prompt": "Detect and repair seeded text overflow.",
+        "status": "passed",
+        "calls": 3,
+        "elapsedMs": 1180
+      },
+      {
+        "id": "10",
+        "prompt": "Re-export a corrected name and reuse the unchanged scene.",
+        "status": "passed",
+        "calls": 4,
+        "elapsedMs": 2474
+      }
+    ]
+  },
+  "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+  "followUp": "64e4adf70c31e4c2f7a5828fc90188dbacf7f24ba835b87ed8277ded23b5846a",
+  "decoded": [
+    "0,v,SHA256=0226b32c924dd8aa8a5a75660adbe80af883f0c21c978348ef749ee07b7e7c89",
+    "1,a,SHA256=edc6f822d6a51499860ce8faa23cc1aadf2eb3e5c1370ea1da991dbc83ea8b66"
+  ],
+  "linux": {
+    "benchmark": {
+      "version": 1,
+      "mode": "cli",
+      "cliVersion": "0.4.1",
+      "node": "v24.15.0",
+      "cpu": "unknown",
+      "platform": "linux",
+      "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
+      "cache": "empty at start and before task 10, otherwise shared",
+      "results": [
+        {
+          "id": "01",
+          "prompt": "Ingest two recordings with supplied words.",
+          "status": "passed",
+          "calls": 2,
+          "elapsedMs": 190
+        },
+        {
+          "id": "02",
+          "prompt": "Trim the first half second and check sync.",
+          "status": "passed",
+          "calls": 4,
+          "elapsedMs": 1255
+        },
+        {
+          "id": "03",
+          "prompt": "Move the silent blue recording first.",
+          "status": "passed",
+          "calls": 4,
+          "elapsedMs": 1128
+        },
+        {
+          "id": "04",
+          "prompt": "Correct Kay to Kai without changing timing.",
+          "status": "passed",
+          "calls": 4,
+          "elapsedMs": 1164
+        },
+        {
+          "id": "05",
+          "prompt": "Remove only the hesitation.",
+          "status": "pending",
+          "pending": "Human review of natural speech join on permissioned footage",
+          "calls": 7,
+          "elapsedMs": 560
+        },
+        {
+          "id": "06",
+          "prompt": "Disable captions without changing source audio.",
+          "status": "passed",
+          "calls": 3,
+          "elapsedMs": 506
+        },
+        {
+          "id": "07",
+          "prompt": "Recover from a stale revision.",
+          "status": "passed",
+          "calls": 4,
+          "elapsedMs": 290
+        },
+        {
+          "id": "08",
+          "prompt": "Reject the whole batch when a scene ID is unknown.",
+          "status": "passed",
+          "calls": 2,
+          "elapsedMs": 148
+        },
+        {
+          "id": "09",
+          "prompt": "Detect and repair seeded text overflow.",
+          "status": "passed",
+          "calls": 3,
+          "elapsedMs": 989
+        },
+        {
+          "id": "10",
+          "prompt": "Re-export a corrected name and reuse the unchanged scene.",
+          "status": "passed",
+          "calls": 4,
+          "elapsedMs": 1981
+        }
+      ]
+    },
+    "platform": "linux",
+    "arch": "arm64",
+    "node": "v24.15.0",
+    "checks": [
+      {
+        "id": "node",
+        "available": true,
+        "version": "24.15.0"
+      },
+      {
+        "id": "ffmpeg",
+        "available": true,
+        "version": "8.1.2",
+        "source": "PATH"
+      },
+      {
+        "id": "ffprobe",
+        "available": true,
+        "version": "8.1.2",
+        "source": "PATH"
+      },
+      {
+        "id": "renderer",
+        "available": true,
+        "source": "system",
+        "version": "8.1.2"
+      },
+      {
+        "id": "chromium",
+        "available": true,
+        "version": "141.0.7390.37",
+        "source": "environment",
+        "evidence": "captured-frame"
+      },
+      {
+        "id": "editor",
+        "available": true,
+        "evidence": "files"
+      },
+      {
+        "id": "python",
+        "available": false,
+        "code": "ENOENT",
+        "hint": "Set KAVIO_WHISPER_PYTHON to an existing Faster Whisper interpreter or pass --words or --no-speech."
+      },
+      {
+        "id": "model",
+        "available": false,
+        "code": "ENOENT",
+        "hint": "Set KAVIO_WHISPER_MODEL to a local CTranslate2 model folder or pass --words or --no-speech."
+      },
+      {
+        "id": "worker",
+        "available": true,
+        "evidence": "files"
+      },
+      {
+        "id": "native",
+        "available": false,
+        "code": "ENOENT",
+        "hint": "Set KAVIO_NATIVE_BINARY to a compiled renderer or use the browser backend."
+      }
+    ],
+    "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+    "followUp": "64e4adf70c31e4c2f7a5828fc90188dbacf7f24ba835b87ed8277ded23b5846a",
+    "decoded": [
+      "0,v,SHA256=008186d3b85c86427afde3d52e67acd3bc987e4874a2470ad8f8ac17d60236b4",
+      "1,a,SHA256=b4a62239de6c06b9b1939eafc8ad3d1c1c09d8f5d963286af6be6acfac053c87"
+    ],
+    "ingestRevision": "5db355383529d25e605b55a011606f22bcf86000889fd717ccb8787cbc3383d8",
+    "tools": [
+      "doctor_edit",
+      "ingest_edit",
+      "edit_history",
+      "commit_edit",
+      "checkout_edit",
+      "inspect_edit",
+      "read_analysis",
+      "identify_edit",
+      "analyze_edit",
+      "reframe_edit",
+      "suggest_edits",
+      "search_transcript",
+      "read_transcript",
+      "plan_edit",
+      "apply_edit",
+      "audit_edit",
+      "storyboard_edit",
+      "audit_edit_export",
+      "render_edit",
+      "validate_composition",
+      "inspect_composition",
+      "migrate_composition",
+      "resolve_props",
+      "list_export_presets",
+      "inspect_html",
+      "convert_otio",
+      "convert_subtitles",
+      "inspect_audio_loudness",
+      "inspect_video_frame",
+      "create_video_proxy",
+      "plan_render",
+      "render"
+    ],
+    "python": {
+      "version": "3.12.3",
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632"
+    },
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    }
+  },
+  "pnpm": "11.0.9",
+  "minimumReleaseAge": 4320,
+  "inventory": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "1b30618cd2ef7687ebea322b82e537c66d4f85c4ebe1a7765e9cbeca321be729"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "8b3368b4200f45e4850a1857dc8e04447b68413ad7582b658d9bd316ac15e324"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "a1a28c9366b379b8255fdfe293f147e05b41fe682bbd3f4c81a309fa2307d334"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "0585a041b8bef1caaf6648370c5e8fc315a236ba543fb688df37c8abe7528364"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "0744575b9bb1b465dedd4e00859a61bfd79f8d608f2e529971f386b89adfd80e"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 105,
+      "sha256": "b4992d782b164a67e5af8e16f1fad3d111ad7143f648a98054d70d80d543becf"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 26,
+      "sha256": "87e12b9652424819002b88b171eaf5d32444a80e82d2f2d38fca02e92a6754e8"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "65ae36257983c389300a201476d0d73b99112a3240adbff5361c030c42a161d3"
+    }
+  ],
+  "checks": [
+    {
+      "id": "node",
+      "available": true,
+      "version": "25.2.1"
+    },
+    {
+      "id": "ffmpeg",
+      "available": true,
+      "version": "8.1.1",
+      "source": "PATH"
+    },
+    {
+      "id": "ffprobe",
+      "available": true,
+      "version": "8.1.1",
+      "source": "PATH"
+    },
+    {
+      "id": "renderer",
+      "available": true,
+      "source": "system",
+      "version": "8.1.1"
+    },
+    {
+      "id": "chromium",
+      "available": true,
+      "version": "133.0.6943.16",
+      "source": "playwright",
+      "evidence": "captured-frame"
+    },
+    {
+      "id": "editor",
+      "available": true,
+      "evidence": "files"
+    },
+    {
+      "id": "python",
+      "available": false,
+      "code": "ENOENT",
+      "hint": "Set KAVIO_WHISPER_PYTHON to an existing Faster Whisper interpreter or pass --words or --no-speech."
+    },
+    {
+      "id": "model",
+      "available": false,
+      "code": "ENOENT",
+      "hint": "Set KAVIO_WHISPER_MODEL to a local CTranslate2 model folder or pass --words or --no-speech."
+    },
+    {
+      "id": "worker",
+      "available": true,
+      "evidence": "files"
+    },
+    {
+      "id": "native",
+      "available": false,
+      "code": "ENOENT",
+      "hint": "Set KAVIO_NATIVE_BINARY to a compiled renderer or use the browser backend."
+    }
+  ],
+  "tools": [
+    "doctor_edit",
+    "ingest_edit",
+    "edit_history",
+    "commit_edit",
+    "checkout_edit",
+    "inspect_edit",
+    "read_analysis",
+    "identify_edit",
+    "analyze_edit",
+    "reframe_edit",
+    "suggest_edits",
+    "search_transcript",
+    "read_transcript",
+    "plan_edit",
+    "apply_edit",
+    "audit_edit",
+    "storyboard_edit",
+    "audit_edit_export",
+    "render_edit",
+    "validate_composition",
+    "inspect_composition",
+    "migrate_composition",
+    "resolve_props",
+    "list_export_presets",
+    "inspect_html",
+    "convert_otio",
+    "convert_subtitles",
+    "inspect_audio_loudness",
+    "inspect_video_frame",
+    "create_video_proxy",
+    "plan_render",
+    "render"
+  ],
+  "python": {
+    "version": "3.9.6",
+    "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632"
+  },
+  "pythonSha256": "bb362c70e1d30dc01c950e6d652835aa1557adb5107daa5e4a3484e3093b2a0c",
+  "workflows": [
+    "no-speech",
+    "supplied-words",
+    "MCP stdio ingest",
+    "MCP follow-up and decoded playback",
+    "portable skill",
+    "Python zipimport revision"
+  ]
+}

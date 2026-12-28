@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-28",
+  "candidate": "1.0-rc.5",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "fingerprintFileSha256": "5e71d7ea4585727ba2d0b32c4f9a1c408d08aa8c78a5c22e288eb922c9b42b04",
+  "runs": [
+    {
+      "platform": "macOS ARM64",
+      "pass": 85,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    {
+      "platform": "Linux ARM64",
+      "pass": 69,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 8
+    }
+  ],
+  "coverage": {
+    "documents": 12,
+    "browserPresets": 20,
+    "browserFramesPerDirection": 3465,
+    "additionalPosterFrame": 29,
+    "previousSchemasChecked": 4
+  },
+  "notes": [
+    "A prior integrated run detected validator drift after text and shape changes. The fifth reader adds circle and paragraph direction fields to JSON Schema and guards against unsupported layout downgrades.",
+    "An initial standalone layout fixture used the system sans-serif fallback and was rejected by native CPU and Metal. The final fixture registers the repository Noto Serif font for the U+01C4 glyph absent from Inter.",
+    "Each tested compositor compared the entire decoded grayscale PNG, circle corners, center and visible label ink. Directional shaping tests are separate.",
+    "The runs include nine subtitle interchange tests. The Linux image lacks native CPU. Metal was exercised on macOS only. Repeat on the consolidated release commit before promotion."
+  ]
+}

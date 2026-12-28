@@ -1,0 +1,13 @@
+[package]
+name = "filmcraft-color"
+version = "0.8.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+serde = { version = "=1.0.229", features = ["derive"] }
+

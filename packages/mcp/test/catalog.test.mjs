@@ -14,11 +14,16 @@ const valid = {
   exports: [{ name: "reels", format: "mp4", codec: "h264", width: 1080, height: 1920 }]
 };
 
-test("catalog has 7 tools, 5 resources, 3 prompts", () => {
+test("catalog exposes composition and editing tools, 5 resources, 4 prompts", () => {
   const c = createCatalog();
-  assert.equal(c.tools.length, 7);
+  const names = new Set(c.tools.map(tool => tool.name));
+  for (const name of [
+    "audit_edit", "audit_edit_export", "inspect_edit", "read_transcript", "plan_edit", "apply_edit", "render_edit",
+    "validate_composition", "inspect_composition", "migrate_composition", "resolve_props",
+    "list_export_presets", "inspect_video_frame", "create_video_proxy", "plan_render", "render"
+  ]) assert.ok(names.has(name), name);
   assert.equal(c.resources.length, 5);
-  assert.equal(c.prompts.length, 3);
+  assert.equal(c.prompts.length, 4);
   for (const t of c.tools) {
     assert.equal(typeof t.name, "string");
     assert.equal(typeof t.description, "string");
@@ -39,4 +44,21 @@ test("render tool uses injected deps", async () => {
   const r = await tool.handler({ document: valid, outDir });
   assert.equal(r.ok, true);
   await rm(resolve("renders", outDir), { recursive: true, force: true });
+});
+
+test("subtitle conversion preserves frame boundaries and reports lost word timing", async () => {
+  const convert = createCatalog().tools.find(t => t.name === "convert_subtitles").handler;
+  const cues = [{ startFrame:12, endFrame:24, text:"Dublin", words:[{startFrame:12,endFrame:24,text:"Dublin"}] }];
+  for (const format of ["srt","vtt","ass"]) {
+    const request = { fps:24, format };
+    const output = await convert({ ...request, cues });
+    assert.ok(output.ok,JSON.stringify(output));
+    assert.ok(output.data.warnings.length > 0);
+    const parsed = await convert({ ...request, text:output.data.text });
+    assert.equal(parsed.data.kind,"inline");
+    assert.deepEqual(parsed.data.cues,[{startFrame:12,endFrame:24,text:"Dublin"}]);
+    for (const invalid of [{cues, text:""}, {cues:[null]}, {text:"broken"}, {cues, fps:0}]) {
+      assert.equal((await convert({...request,...invalid})).ok,false);
+    }
+  }
 });

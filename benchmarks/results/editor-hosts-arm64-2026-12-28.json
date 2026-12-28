@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-28",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "dispatch": "Codex app-server RPC and Claude Code loopback fixture",
+  "inference": "none",
+  "builds": [
+    {
+      "name": "schema",
+      "version": "0.4.1",
+      "sha256": "3147d65bc64dd30aa51ceee88e9e1d0fe448939877d67355daf827231fea6271"
+    },
+    {
+      "name": "core",
+      "version": "0.4.1",
+      "sha256": "cda1cb346b4edf6d67f1c0e71357029730054f57035fed4786896f3a06e0fa0b"
+    },
+    {
+      "name": "builder",
+      "version": "0.4.1",
+      "sha256": "a0478dffc865d054febf4b30c619512399b0ac383c7425a68f950b912a1b9753"
+    },
+    {
+      "name": "browser-renderer",
+      "version": "0.4.1",
+      "sha256": "f66b6b54969733659094b2060bb701e4aafc50dc35e24dc57866ac42e87478f3"
+    },
+    {
+      "name": "render-worker",
+      "version": "0.4.1",
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "version": "0.4.1",
+      "sha256": "30e40576d8ce178d597123834197e48a4f2b02c056069c42b515a7074a14f246"
+    },
+    {
+      "name": "render",
+      "version": "0.4.1",
+      "sha256": "4fc83877b2310777a58791aa32b0c87c73c938819185e47397008fcd11877f27"
+    },
+    {
+      "name": "cli",
+      "version": "0.4.1",
+      "sha256": "5a0e8e3c94ecfc914dbf27e67755112c285c1ea2e03da1d75f875ca56f840648"
+    },
+    {
+      "name": "mcp",
+      "version": "0.4.1",
+      "sha256": "629300b8241d7663bef1f33e2f1af56de45e0882a230362c1fc8dbbd9205509a"
+    }
+  ],
+  "hosts": [
+    {
+      "version": "codex-cli 0.174.0",
+      "discovery": "passed",
+      "tools": 32
+    },
+    {
+      "version": "2.1.295 (Claude Code)",
+      "discovery": "passed",
+      "tools": 32
+    }
+  ],
+  "sharedTools": [
+    "analyze_edit",
+    "apply_edit",
+    "audit_edit",
+    "audit_edit_export",
+    "checkout_edit",
+    "commit_edit",
+    "convert_otio",
+    "convert_subtitles",
+    "create_video_proxy",
+    "doctor_edit",
+    "edit_history",
+    "identify_edit",
+    "ingest_edit",
+    "inspect_audio_loudness",
+    "inspect_composition",
+    "inspect_edit",
+    "inspect_html",
+    "inspect_video_frame",
+    "list_export_presets",
+    "migrate_composition",
+    "plan_edit",
+    "plan_render",
+    "read_analysis",
+    "read_transcript",
+    "reframe_edit",
+    "render",
+    "render_edit",
+    "resolve_props",
+    "search_transcript",
+    "storyboard_edit",
+    "suggest_edits",
+    "validate_composition"
+  ],
+  "verifiedPerHost": {
+    "calls": [
+      {
+        "tool": "doctor_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "doctor_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "ingest_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "inspect_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "apply_edit",
+        "code": "INVALID_EDIT"
+      },
+      {
+        "tool": "plan_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "apply_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "render_edit",
+        "code": "EDIT_FAILED"
+      },
+      {
+        "tool": "render_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "audit_edit_export",
+        "code": "ok"
+      },
+      {
+        "tool": "storyboard_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "inspect_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "apply_edit",
+        "code": "STALE_REVISION"
+      },
+      {
+        "tool": "plan_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "apply_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "render_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "audit_edit_export",
+        "code": "ok"
+      },
+      {
+        "tool": "storyboard_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "inspect_edit",
+        "code": "ok"
+      },
+      {
+        "tool": "convert_subtitles",
+        "code": "ok"
+      },
+      {
+        "tool": "convert_subtitles",
+        "code": "ok"
+      },
+      {
+        "tool": "convert_otio",
+        "code": "ok"
+      },
+      {
+        "tool": "convert_otio",
+        "code": "ok"
+      },
+      {
+        "tool": "create_video_proxy",
+        "code": "MCP_INPUT_INVALID"
+      }
+    ],
+    "original": "49a99874b6cd07c3d43225e50ac518c3cbd5c226d682db035e1c24163d570e06",
+    "edits": [
+      {
+        "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+        "firstFrame": 12,
+        "lastFrame": 71,
+        "frames": 60,
+        "backends": {
+          "ffmpeg-direct": 1,
+          "browser-overlay": 0
+        }
+      },
+      {
+        "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+        "firstFrame": 0,
+        "lastFrame": 59,
+        "frames": 60,
+        "backends": {
+          "ffmpeg-direct": 1,
+          "browser-overlay": 0
+        }
+      }
+    ],
+    "sourceAndProjectUnchanged": true,
+    "missingFfmpeg": {
+      "blocked": true,
+      "recoveryHint": true,
+      "exportAbsent": true
+    }
+  },
+  "attempts": [
+    "Claude Code mcp list reported a healthy connection. Its control interface exposed 29 of 32 tools. The missing tools were convert_otio, convert_subtitles and create_video_proxy.",
+    "An initial scripted call rejected a flattened Claude MCP error block. Normalized the text representation and kept the is_error check.",
+    "The original schemas failed host name equality. Replacing the three root unions with conditional constraints restored all 32 names. The final run compared both clients with the packed SDK catalog.",
+    "The 24 calls per host include four deliberate negative cases. The proxy case exercises relative-source rejection only."
+  ],
+  "benchmark": [
+    {
+      "platform": "darwin",
+      "passed": 9,
+      "pending": 1
+    },
+    {
+      "platform": "linux",
+      "passed": 9,
+      "pending": 1
+    }
+  ],
+  "pending": [
+    "Provider-backed planning and recovery in both hosts",
+    "Natural-speech join listening",
+    "Requalification on the release commit"
+  ],
+  "python": {
+    "sha256": "8c262361246ebb6581e85d36cfa0569e1aaecffa9c2f097704dde09c6bb49595",
+    "mac": "3.9.6",
+    "linux": "3.12.3",
+    "staleExportRejected": true,
+    "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632"
+  },
+  "command": "KAVIO_TEST_HOSTS=1 KAVIO_TEST_PYTHON=1 KAVIO_TEST_BENCHMARK=1 node scripts/verify-editor-packages.mjs",
+  "linuxEnvironment": "See docs/editor-release.md for the two Linux image and browser variables. Host CLIs ran on macOS only."
+}

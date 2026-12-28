@@ -1,0 +1,30 @@
+{
+  "version": "0.1",
+  "composition": { "width": 960, "height": 540, "fps": 30, "durationFrames": 180, "background": "#102030" },
+  "assets": {},
+  "layers": [
+    {
+      "id": "accent", "type": "shape", "shape": "rect", "fill": "#f8c456",
+      "startFrame": 0, "durationFrames": 180,
+      "position": { "x": 480, "y": 340 }, "anchor": "center", "size": { "width": 640, "height": 4 },
+      "transitionIn": { "type": "fade", "durationFrames": 20 }
+    },
+    {
+      "id": "title", "type": "text", "text": "Kavio, rendered in Rust",
+      "startFrame": 0, "durationFrames": 180,
+      "position": { "x": 480, "y": 235 }, "anchor": "center", "size": { "width": 800, "height": 100 },
+      "style": { "fontFamily": "Inter", "fontSize": 52, "color": "#ffffff", "align": "center", "lineHeight": 1.2 },
+      "transitionIn": { "type": "fade", "durationFrames": 20 },
+      "keyframes": { "y": [{ "frame": 0, "value": 255 }, { "frame": 29, "value": 235, "easing": "outCubic" }] }
+    },
+    {
+      "id": "subtitle", "type": "text", "text": "Same JSON. Retained surfaces. No browser capture.",
+      "startFrame": 0, "durationFrames": 180,
+      "position": { "x": 480, "y": 300 }, "anchor": "center", "size": { "width": 800, "height": 60 },
+      "style": { "fontFamily": "Inter", "fontSize": 26, "color": "#d8e1e8", "align": "center", "lineHeight": 1.2 },
+      "transitionIn": { "type": "fade", "durationFrames": 30 }
+    }
+  ],
+  "audio": [],
+  "exports": [{ "name": "native-demo", "format": "mp4", "codec": "h264", "width": 960, "height": 540, "crf": 18 }]
+}

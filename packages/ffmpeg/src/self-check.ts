@@ -23,6 +23,16 @@ function assertEqual<T>(actual: T, expected: T, message: string): void {
   }
 }
 
+function assertThrows(run: () => unknown, expected: RegExp, message: string): void {
+  try {
+    run();
+  } catch (error) {
+    if (expected.test(String(error))) return;
+    throw new Error(`${message}: expected ${expected}, got ${String(error)}`);
+  }
+  throw new Error(`${message}: expected an exception`);
+}
+
 const basePlan = planBaseVideo({
   asset: {
     src: "input.mp4",
@@ -42,7 +52,61 @@ const basePlan = planBaseVideo({
 assertEqual(basePlan.steps.length, 2, "base video planning emits input and filter steps");
 assertEqual(basePlan.steps[0]?.kind, "input", "first base video step is inspectable as input");
 assert(renderFfmpegArgs(basePlan).includes("-filter_complex"), "base plan renders filter_complex args");
-assert(renderFfmpegArgs(basePlan).join(" ").includes("setpts=PTS-STARTPTS,fps=30"), "base video normalizes source timing to the render fps");
+assert(renderFfmpegArgs(basePlan).join(" ").includes("fps=30:start_time=0"), "base video normalizes source timing to the render fps");
+
+const offsetPlan = planBaseVideo({
+  asset: { src: "take.mp4", trimStartFrames: 15 },
+  layer: { id: "cut", asset: "take", durationFrames: 23, offsetFrames: 30 },
+  output: { width: 160, height: 90 },
+  fps: 30
+});
+const offsetArgs = renderFfmpegArgs(offsetPlan);
+assertEqual(offsetArgs[offsetArgs.indexOf("-ss") + 1], "1.5", "layer offset adds to the asset trim");
+assert(offsetArgs.join(" ").includes("trim=end_frame=23"), "each resampled clip ends on its requested frame");
+
+const trimmedVideoLoopPlan = planBaseVideo({
+  asset: { src: "take.mp4", trimStartFrames: 30, trimEndFrames: 60, loop: true },
+  layer: { id: "looped cut", asset: "take", durationFrames: 90, offsetFrames: 0, playbackRate: 1, fit: "fill" },
+  output: { width: 160, height: 90 },
+  fps: 30
+});
+const trimmedVideoLoopArgs = renderFfmpegArgs(trimmedVideoLoopPlan).join(" ");
+assert(!trimmedVideoLoopArgs.includes("-ss 1"), "trimmed video loops avoid keyframe seek preroll");
+assert(trimmedVideoLoopArgs.includes("fps=30:start_time=0:round=up:eof_action=pass,trim=start_frame=30:end_frame=60,setpts=N"), "trimmed video loops select the exact normalized source interval");
+assert(trimmedVideoLoopArgs.includes("loop=loop=-1:size=30:start=0,trim=end_frame=90,settb=expr=intb/10000,setpts=floor(N*10000/1)"), "video loop precedes exact integer-tick playback-rate conversion");
+
+const wholeVideoLoopPlan = planBaseVideo({
+  asset: { src: "whole.mp4", loop: true },
+  layer: { id: "whole loop", asset: "whole", durationFrames: 90, fit: "fill" },
+  output: { width: 160, height: 90 },
+  fps: 30
+});
+assert(renderFfmpegArgs(wholeVideoLoopPlan).join(" ").includes("-stream_loop -1 -t 3 -i whole.mp4"),
+  "whole-file video loops use FFmpeg input looping without a buffered loop filter");
+
+const shortLoopPlan = planBaseVideo({
+  asset: { src: "short.mp4", trimEndFrames: 60, loop: true },
+  layer: { id: "short loop", asset: "short", durationFrames: 30, fit: "fill" },
+  output: { width: 160, height: 90 },
+  fps: 30
+});
+assert(!renderFfmpegArgs(shortLoopPlan).join(" ").includes("loop=loop=-1"), "a loop that fits once does not allocate a loop buffer");
+
+assertThrows(() => planBaseVideo({
+  asset: { src: "offset.mp4", trimStartFrames: 1, loop: true },
+  layer: { id: "offset loop", asset: "offset", durationFrames: 60, fit: "fill" },
+  output: { width: 160, height: 90 }, fps: 30
+}), /requires trimEndFrames/, "whole-file loops reject a nonzero source start without a repeat boundary");
+assertThrows(() => planBaseVideo({
+  asset: { src: "huge.mp4", trimEndFrames: 17, loop: true },
+  layer: { id: "huge loop", asset: "huge", durationFrames: 34, fit: "fill" },
+  output: { width: 1920, height: 1080 }, fps: 30
+}), /128 MiB/, "video loops refuse an infeasible interval buffer");
+assertThrows(() => planBaseVideo({
+  asset: { src: "tracked.mp4", trimEndFrames: 30, loop: true },
+  layer: { id: "tracked loop", asset: "tracked", durationFrames: 60, fit: "cover", crop: { mode: "subject", keyframes: [{ frame: 0, x: 0.5, y: 0.5 }, { frame: 10, x: 0.7, y: 0.5 }] } },
+  output: { width: 160, height: 90 }, fps: 30
+}), /animated subject crop/, "looped video refuses a crop whose keys would repeat on the wrong clock");
 
 const subjectCropPlan = planBaseVideo({
   asset: {
@@ -177,6 +241,8 @@ const audioPlan = planAudioMix({
   outputLabel: "audio_out"
 });
 const audioArgs = renderFfmpegArgs(audioPlan).join(" ");
+assert(audioArgs.includes("aresample=async=1:first_pts=0") && !audioArgs.includes("asetpts=PTS-STARTPTS"),
+  "audio tracks keep leading silence relative to the input seek");
 assert(audioArgs.includes("afade=t=in:st=0:d=0.5"), "audio plan includes fade-in filters");
 assert(audioArgs.includes("afade=t=out:st=7:d=1"), "audio plan includes fade-out filters");
 assert(audioArgs.includes("asplit=outputs=2"), "audio plan splits the sidechain track for compression and mixing");
@@ -219,7 +285,7 @@ const trimmedLoopPlan = planAudioMix({
 const trimmedLoopArgs = renderFfmpegArgs(trimmedLoopPlan).join(" ");
 assert(trimmedLoopArgs.includes("-ss 1 -t 1 -i bed.wav"), "trimmed loops read exactly one source segment");
 assert(
-  trimmedLoopArgs.includes("aresample=48000:async=1,aloop=loop=-1:size=48000,atrim=duration=3"),
+  trimmedLoopArgs.includes("aresample=48000:async=1:first_pts=0,aloop=loop=-1:size=48000,atrim=duration=3"),
   "trimmed loops repeat the source segment and bound it to the requested duration"
 );
 
@@ -296,7 +362,8 @@ const pipFilterText = pipPlan.steps
   .join(";");
 assert(pipFilterText.includes("scale="), "pip overlay plan normalizes the pip video to its layer size");
 assert(pipFilterText.includes("overlay=x=1320:y=90"), "pip overlay plan positions the pip plane");
-assert(pipFilterText.includes("enable='between("), "pip overlay plan bounds the pip plane to its frame window");
+assert(pipFilterText.includes("setpts=N+30"), "delayed pip starts at its first source sample");
+assert(pipFilterText.includes("enable='between(n,30,89)'"), "pip overlay ends on the last included frame");
 assert(pipFilterText.includes("[base_video]"), "pip overlay plan composites over the provided base label");
 assert(pipFilterText.includes("[pip_out]"), "pip overlay plan emits the requested output label");
 

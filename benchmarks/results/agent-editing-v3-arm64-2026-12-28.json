@@ -1,0 +1,2019 @@
+{
+  "version": 3,
+  "sharedChecks": "Video stripes, source tone, audio frame marker and decoded A/V timestamps",
+  "cpu": "Apple M1 Max",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "versions": {
+    "kavio": "0.4.1",
+    "remotion": "4.0.535",
+    "hyperframes": "0.10.69",
+    "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "conditions": "Fresh project per render, 320x180 24 fps H.264 yuv420p AAC. Native 4:2:0 and common libx264 CRF 18 AAC 128k mono delivery checked. No timing ranking.",
+  "results": [
+    {
+      "engine": "kavio",
+      "id": "01",
+      "prompt": "Ingest two recordings with supplied words.",
+      "status": "passed",
+      "calls": 2,
+      "elapsedMs": 249
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "01",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "01",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "01",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "02",
+      "prompt": "Trim the first half second and check sync.",
+      "status": "passed",
+      "calls": 4,
+      "elapsedMs": 1335
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "02",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "02",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "02",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "03",
+      "prompt": "Move the silent blue recording first.",
+      "status": "passed",
+      "calls": 4,
+      "elapsedMs": 1287
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "03",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "03",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "03",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "04",
+      "prompt": "Correct Kay to Kai without changing timing.",
+      "status": "passed",
+      "calls": 4,
+      "elapsedMs": 1322
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "04",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "04",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "04",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "05",
+      "prompt": "Remove only the hesitation.",
+      "status": "pending",
+      "pending": "Human review of natural speech join on permissioned footage",
+      "calls": 7,
+      "elapsedMs": 657
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "05",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "05",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "05",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "06",
+      "prompt": "Disable captions without changing source audio.",
+      "status": "passed",
+      "calls": 3,
+      "elapsedMs": 688
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "06",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "06",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "06",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "07",
+      "prompt": "Recover from a stale revision.",
+      "status": "passed",
+      "calls": 4,
+      "elapsedMs": 323
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "07",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "07",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "07",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "08",
+      "prompt": "Reject the whole batch when a scene ID is unknown.",
+      "status": "passed",
+      "calls": 2,
+      "elapsedMs": 161
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "08",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "08",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "08",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "09",
+      "prompt": "Detect and repair seeded text overflow.",
+      "status": "passed",
+      "calls": 3,
+      "elapsedMs": 1131
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "09",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "09",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "09",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "kavio",
+      "id": "10",
+      "prompt": "Re-export a corrected name and reuse the unchanged scene.",
+      "status": "passed",
+      "calls": 4,
+      "elapsedMs": 2296
+    },
+    {
+      "engine": "ffmpeg",
+      "id": "10",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "remotion",
+      "id": "10",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "engine": "hyperframes",
+      "id": "10",
+      "status": "unsupported",
+      "reason": "No adapter for this Kavio CLI workflow"
+    },
+    {
+      "id": "11",
+      "prompt": "Keep the entire first take",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 432,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "11",
+      "prompt": "Keep the entire first take",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 57,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "11",
+      "prompt": "Keep the entire first take",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 5554,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "11",
+      "prompt": "Keep the entire first take",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 4596,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "12",
+      "prompt": "Remove a six-frame slate",
+      "ranges": [
+        [
+          1,
+          6,
+          42
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 428,
+      "frames": 42,
+      "status": "passed"
+    },
+    {
+      "id": "12",
+      "prompt": "Remove a six-frame slate",
+      "ranges": [
+        [
+          1,
+          6,
+          42
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 61,
+      "frames": 42,
+      "status": "passed"
+    },
+    {
+      "id": "12",
+      "prompt": "Remove a six-frame slate",
+      "ranges": [
+        [
+          1,
+          6,
+          42
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 4713,
+      "frames": 42,
+      "status": "passed"
+    },
+    {
+      "id": "12",
+      "prompt": "Remove a six-frame slate",
+      "ranges": [
+        [
+          1,
+          6,
+          42
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 4613,
+      "frames": 42,
+      "status": "passed"
+    },
+    {
+      "id": "13",
+      "prompt": "Drop the final nine frames",
+      "ranges": [
+        [
+          2,
+          0,
+          39
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 409,
+      "frames": 39,
+      "status": "passed"
+    },
+    {
+      "id": "13",
+      "prompt": "Drop the final nine frames",
+      "ranges": [
+        [
+          2,
+          0,
+          39
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 54,
+      "frames": 39,
+      "status": "passed"
+    },
+    {
+      "id": "13",
+      "prompt": "Drop the final nine frames",
+      "ranges": [
+        [
+          2,
+          0,
+          39
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 4535,
+      "frames": 39,
+      "status": "passed"
+    },
+    {
+      "id": "13",
+      "prompt": "Drop the final nine frames",
+      "ranges": [
+        [
+          2,
+          0,
+          39
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 4517,
+      "frames": 39,
+      "status": "passed"
+    },
+    {
+      "id": "14",
+      "prompt": "Isolate an interior phrase",
+      "ranges": [
+        [
+          0,
+          11,
+          24
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 431,
+      "frames": 24,
+      "status": "passed"
+    },
+    {
+      "id": "14",
+      "prompt": "Isolate an interior phrase",
+      "ranges": [
+        [
+          0,
+          11,
+          24
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 51,
+      "frames": 24,
+      "status": "passed"
+    },
+    {
+      "id": "14",
+      "prompt": "Isolate an interior phrase",
+      "ranges": [
+        [
+          0,
+          11,
+          24
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 3847,
+      "frames": 24,
+      "status": "passed"
+    },
+    {
+      "id": "14",
+      "prompt": "Isolate an interior phrase",
+      "ranges": [
+        [
+          0,
+          11,
+          24
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 5849,
+      "frames": 24,
+      "status": "passed"
+    },
+    {
+      "id": "15",
+      "prompt": "Use the last half second",
+      "ranges": [
+        [
+          1,
+          36,
+          12
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 674,
+      "frames": 12,
+      "status": "passed"
+    },
+    {
+      "id": "15",
+      "prompt": "Use the last half second",
+      "ranges": [
+        [
+          1,
+          36,
+          12
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 51,
+      "frames": 12,
+      "status": "passed"
+    },
+    {
+      "id": "15",
+      "prompt": "Use the last half second",
+      "ranges": [
+        [
+          1,
+          36,
+          12
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 3349,
+      "frames": 12,
+      "status": "passed"
+    },
+    {
+      "id": "15",
+      "prompt": "Use the last half second",
+      "ranges": [
+        [
+          1,
+          36,
+          12
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 4662,
+      "frames": 12,
+      "status": "passed"
+    },
+    {
+      "id": "16",
+      "prompt": "Join two full recordings",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ],
+        [
+          1,
+          0,
+          48
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 661,
+      "frames": 96,
+      "status": "passed"
+    },
+    {
+      "id": "16",
+      "prompt": "Join two full recordings",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ],
+        [
+          1,
+          0,
+          48
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 78,
+      "frames": 96,
+      "status": "passed"
+    },
+    {
+      "id": "16",
+      "prompt": "Join two full recordings",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ],
+        [
+          1,
+          0,
+          48
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 8667,
+      "frames": 96,
+      "status": "passed"
+    },
+    {
+      "id": "16",
+      "prompt": "Join two full recordings",
+      "ranges": [
+        [
+          0,
+          0,
+          48
+        ],
+        [
+          1,
+          0,
+          48
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 6577,
+      "frames": 96,
+      "status": "passed"
+    },
+    {
+      "id": "17",
+      "prompt": "Lead with the second speaker",
+      "ranges": [
+        [
+          1,
+          12,
+          24
+        ],
+        [
+          0,
+          6,
+          24
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 533,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "17",
+      "prompt": "Lead with the second speaker",
+      "ranges": [
+        [
+          1,
+          12,
+          24
+        ],
+        [
+          0,
+          6,
+          24
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 68,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "17",
+      "prompt": "Lead with the second speaker",
+      "ranges": [
+        [
+          1,
+          12,
+          24
+        ],
+        [
+          0,
+          6,
+          24
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 5391,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "17",
+      "prompt": "Lead with the second speaker",
+      "ranges": [
+        [
+          1,
+          12,
+          24
+        ],
+        [
+          0,
+          6,
+          24
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 6230,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "18",
+      "prompt": "Cut a pause from one recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          29,
+          19
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 519,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "18",
+      "prompt": "Cut a pause from one recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          29,
+          19
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 58,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "18",
+      "prompt": "Cut a pause from one recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          29,
+          19
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 4257,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "18",
+      "prompt": "Cut a pause from one recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          0,
+          29,
+          19
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 4653,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "19",
+      "prompt": "Loop a reaction",
+      "ranges": [
+        [
+          2,
+          8,
+          16
+        ],
+        [
+          2,
+          8,
+          16
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 398,
+      "frames": 32,
+      "status": "passed"
+    },
+    {
+      "id": "19",
+      "prompt": "Loop a reaction",
+      "ranges": [
+        [
+          2,
+          8,
+          16
+        ],
+        [
+          2,
+          8,
+          16
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 57,
+      "frames": 32,
+      "status": "passed"
+    },
+    {
+      "id": "19",
+      "prompt": "Loop a reaction",
+      "ranges": [
+        [
+          2,
+          8,
+          16
+        ],
+        [
+          2,
+          8,
+          16
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 4170,
+      "frames": 32,
+      "status": "passed"
+    },
+    {
+      "id": "19",
+      "prompt": "Loop a reaction",
+      "ranges": [
+        [
+          2,
+          8,
+          16
+        ],
+        [
+          2,
+          8,
+          16
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 6514,
+      "frames": 32,
+      "status": "passed"
+    },
+    {
+      "id": "20",
+      "prompt": "Reorder two halves",
+      "ranges": [
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          0,
+          24
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 639,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "20",
+      "prompt": "Reorder two halves",
+      "ranges": [
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          0,
+          24
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 139,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "20",
+      "prompt": "Reorder two halves",
+      "ranges": [
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          0,
+          24
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 6597,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "20",
+      "prompt": "Reorder two halves",
+      "ranges": [
+        [
+          1,
+          24,
+          24
+        ],
+        [
+          1,
+          0,
+          24
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 7827,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "21",
+      "prompt": "Return to the presenter after a cutaway",
+      "ranges": [
+        [
+          0,
+          0,
+          18
+        ],
+        [
+          2,
+          4,
+          12
+        ],
+        [
+          0,
+          30,
+          18
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 798,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "21",
+      "prompt": "Return to the presenter after a cutaway",
+      "ranges": [
+        [
+          0,
+          0,
+          18
+        ],
+        [
+          2,
+          4,
+          12
+        ],
+        [
+          0,
+          30,
+          18
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 83,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "21",
+      "prompt": "Return to the presenter after a cutaway",
+      "ranges": [
+        [
+          0,
+          0,
+          18
+        ],
+        [
+          2,
+          4,
+          12
+        ],
+        [
+          0,
+          30,
+          18
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 5535,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "21",
+      "prompt": "Return to the presenter after a cutaway",
+      "ranges": [
+        [
+          0,
+          0,
+          18
+        ],
+        [
+          2,
+          4,
+          12
+        ],
+        [
+          0,
+          30,
+          18
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 5209,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "22",
+      "prompt": "Insert a quote without overwriting",
+      "ranges": [
+        [
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          3,
+          18
+        ],
+        [
+          0,
+          24,
+          24
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 680,
+      "frames": 66,
+      "status": "passed"
+    },
+    {
+      "id": "22",
+      "prompt": "Insert a quote without overwriting",
+      "ranges": [
+        [
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          3,
+          18
+        ],
+        [
+          0,
+          24,
+          24
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 73,
+      "frames": 66,
+      "status": "passed"
+    },
+    {
+      "id": "22",
+      "prompt": "Insert a quote without overwriting",
+      "ranges": [
+        [
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          3,
+          18
+        ],
+        [
+          0,
+          24,
+          24
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 6696,
+      "frames": 66,
+      "status": "passed"
+    },
+    {
+      "id": "22",
+      "prompt": "Insert a quote without overwriting",
+      "ranges": [
+        [
+          0,
+          0,
+          24
+        ],
+        [
+          1,
+          3,
+          18
+        ],
+        [
+          0,
+          24,
+          24
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 6666,
+      "frames": 66,
+      "status": "passed"
+    },
+    {
+      "id": "23",
+      "prompt": "Play three synchronized takes in sequence",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 726,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "23",
+      "prompt": "Play three synchronized takes in sequence",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 65,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "23",
+      "prompt": "Play three synchronized takes in sequence",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 5273,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "23",
+      "prompt": "Play three synchronized takes in sequence",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 4961,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "24",
+      "prompt": "Roll the first join five frames later",
+      "ranges": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          21,
+          11
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 637,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "24",
+      "prompt": "Roll the first join five frames later",
+      "ranges": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          21,
+          11
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 65,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "24",
+      "prompt": "Roll the first join five frames later",
+      "ranges": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          21,
+          11
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 5234,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "24",
+      "prompt": "Roll the first join five frames later",
+      "ranges": [
+        [
+          0,
+          0,
+          21
+        ],
+        [
+          1,
+          21,
+          11
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 5302,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "25",
+      "prompt": "Slip the middle recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          19,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 801,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "25",
+      "prompt": "Slip the middle recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          19,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 67,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "25",
+      "prompt": "Slip the middle recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          19,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 5243,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "25",
+      "prompt": "Slip the middle recording",
+      "ranges": [
+        [
+          0,
+          0,
+          16
+        ],
+        [
+          1,
+          19,
+          16
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 5311,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "26",
+      "prompt": "Slide the middle shot left",
+      "ranges": [
+        [
+          0,
+          0,
+          13
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          29,
+          19
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 842,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "26",
+      "prompt": "Slide the middle shot left",
+      "ranges": [
+        [
+          0,
+          0,
+          13
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          29,
+          19
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 73,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "26",
+      "prompt": "Slide the middle shot left",
+      "ranges": [
+        [
+          0,
+          0,
+          13
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          29,
+          19
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 6165,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "26",
+      "prompt": "Slide the middle shot left",
+      "ranges": [
+        [
+          0,
+          0,
+          13
+        ],
+        [
+          1,
+          16,
+          16
+        ],
+        [
+          2,
+          29,
+          19
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 11517,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "27",
+      "prompt": "Build a reverse-order highlight reel",
+      "ranges": [
+        [
+          2,
+          31,
+          17
+        ],
+        [
+          1,
+          13,
+          18
+        ],
+        [
+          0,
+          0,
+          13
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 1046,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "27",
+      "prompt": "Build a reverse-order highlight reel",
+      "ranges": [
+        [
+          2,
+          31,
+          17
+        ],
+        [
+          1,
+          13,
+          18
+        ],
+        [
+          0,
+          0,
+          13
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 100,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "27",
+      "prompt": "Build a reverse-order highlight reel",
+      "ranges": [
+        [
+          2,
+          31,
+          17
+        ],
+        [
+          1,
+          13,
+          18
+        ],
+        [
+          0,
+          0,
+          13
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 6259,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "27",
+      "prompt": "Build a reverse-order highlight reel",
+      "ranges": [
+        [
+          2,
+          31,
+          17
+        ],
+        [
+          1,
+          13,
+          18
+        ],
+        [
+          0,
+          0,
+          13
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 6546,
+      "frames": 48,
+      "status": "passed"
+    },
+    {
+      "id": "28",
+      "prompt": "Alternate speakers on odd boundaries",
+      "ranges": [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          1,
+          12,
+          13
+        ],
+        [
+          0,
+          15,
+          15
+        ],
+        [
+          1,
+          27,
+          17
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 741,
+      "frames": 56,
+      "status": "passed"
+    },
+    {
+      "id": "28",
+      "prompt": "Alternate speakers on odd boundaries",
+      "ranges": [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          1,
+          12,
+          13
+        ],
+        [
+          0,
+          15,
+          15
+        ],
+        [
+          1,
+          27,
+          17
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 69,
+      "frames": 56,
+      "status": "passed"
+    },
+    {
+      "id": "28",
+      "prompt": "Alternate speakers on odd boundaries",
+      "ranges": [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          1,
+          12,
+          13
+        ],
+        [
+          0,
+          15,
+          15
+        ],
+        [
+          1,
+          27,
+          17
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 5968,
+      "frames": 56,
+      "status": "passed"
+    },
+    {
+      "id": "28",
+      "prompt": "Alternate speakers on odd boundaries",
+      "ranges": [
+        [
+          0,
+          2,
+          11
+        ],
+        [
+          1,
+          12,
+          13
+        ],
+        [
+          0,
+          15,
+          15
+        ],
+        [
+          1,
+          27,
+          17
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 5599,
+      "frames": 56,
+      "status": "passed"
+    },
+    {
+      "id": "29",
+      "prompt": "Cut two pauses from a monologue",
+      "ranges": [
+        [
+          2,
+          0,
+          10
+        ],
+        [
+          2,
+          14,
+          9
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 627,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "29",
+      "prompt": "Cut two pauses from a monologue",
+      "ranges": [
+        [
+          2,
+          0,
+          10
+        ],
+        [
+          2,
+          14,
+          9
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 62,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "29",
+      "prompt": "Cut two pauses from a monologue",
+      "ranges": [
+        [
+          2,
+          0,
+          10
+        ],
+        [
+          2,
+          14,
+          9
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 4731,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "29",
+      "prompt": "Cut two pauses from a monologue",
+      "ranges": [
+        [
+          2,
+          0,
+          10
+        ],
+        [
+          2,
+          14,
+          9
+        ],
+        [
+          2,
+          32,
+          16
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 4861,
+      "frames": 35,
+      "status": "passed"
+    },
+    {
+      "id": "30",
+      "prompt": "Close with a reprise of the opener",
+      "ranges": [
+        [
+          1,
+          6,
+          12
+        ],
+        [
+          0,
+          0,
+          17
+        ],
+        [
+          2,
+          19,
+          23
+        ],
+        [
+          1,
+          6,
+          12
+        ]
+      ],
+      "engine": "kavio",
+      "renderMs": 626,
+      "frames": 64,
+      "status": "passed"
+    },
+    {
+      "id": "30",
+      "prompt": "Close with a reprise of the opener",
+      "ranges": [
+        [
+          1,
+          6,
+          12
+        ],
+        [
+          0,
+          0,
+          17
+        ],
+        [
+          2,
+          19,
+          23
+        ],
+        [
+          1,
+          6,
+          12
+        ]
+      ],
+      "engine": "ffmpeg",
+      "renderMs": 72,
+      "frames": 64,
+      "status": "passed"
+    },
+    {
+      "id": "30",
+      "prompt": "Close with a reprise of the opener",
+      "ranges": [
+        [
+          1,
+          6,
+          12
+        ],
+        [
+          0,
+          0,
+          17
+        ],
+        [
+          2,
+          19,
+          23
+        ],
+        [
+          1,
+          6,
+          12
+        ]
+      ],
+      "engine": "remotion",
+      "renderMs": 6347,
+      "frames": 64,
+      "status": "passed"
+    },
+    {
+      "id": "30",
+      "prompt": "Close with a reprise of the opener",
+      "ranges": [
+        [
+          1,
+          6,
+          12
+        ],
+        [
+          0,
+          0,
+          17
+        ],
+        [
+          2,
+          19,
+          23
+        ],
+        [
+          1,
+          6,
+          12
+        ]
+      ],
+      "engine": "hyperframes",
+      "renderMs": 6051,
+      "frames": 64,
+      "status": "passed"
+    }
+  ],
+  "baselineCache": "empty at start and before task 10, otherwise shared"
+}

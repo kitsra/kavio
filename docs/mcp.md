@@ -14,6 +14,12 @@ The catalog is intentionally backed by the same schema, presets, builder, and
 render packages used by the CLI. Agent-facing behavior should stay aligned with
 local Kavio workflows.
 
+`render` and `plan_render` accept `auto`, `browser-overlay`, `ffmpeg-direct`,
+or experimental `native` as `renderMode`. Both tools default to `auto`. Earlier execution defaulted to browser capture even when the plan selected direct export. Set `browser-overlay` explicitly to retain that behavior. Local HTML always uses browser capture. Execution reports the resolved mode, the selection reason in `timings.backendReason` and stage timings per output. Native and automatic jobs accept [`nativeTimeoutMs`](rendering.md#native-generation-deadlines) for the native generation stage. Native planning checks supported
+features, the 256 MiB surface budget and the 100,000-state limit without
+starting a process. Rendering requires a separately built executable. See
+[the native renderer guide](../native/README.md) for supported features and setup.
+
 Use MCP when the target vendor or host supports it. Use the skill path when an
 agent can load local skills but cannot, or should not, run an MCP server.
 
@@ -40,6 +46,170 @@ After the package is published, MCP hosts can run the package binary:
 ```
 
 The server uses stdio. It does not start an HTTP listener.
+
+## Recording projects
+
+Set `KAVIO_EDIT_ROOT` to a dedicated directory containing only authorized
+local projects and their trusted media, or pass `createCatalog({ editRoot })`.
+Without a root the project tools return EDIT_ROOT_REQUIRED. This setting
+applies specifically to these tools. It does not sandbox other tools on the host.
+
+Call `doctor_edit` with `{}` before ingest. It runs the SDK media probes,
+including a synthetic browser capture, without opening project files.
+Check `workflows.edit.ready` for ingest, `workflows["render-video"].ready`
+for plain cuts and `workflows.render.ready` for overlays. A successful tool
+response can still report blockers. Match each blocker to a check ID and
+report its recovery hint. The tool accepts no executable paths.
+
+To start from authorized recordings, call `ingest_edit` with a fresh project
+path in an existing directory. All paths are relative to the configured root.
+
+```json
+{"project":"cut/edit.json","recordings":["intro.mp4","interview.webm"],"transcripts":["intro.json","interview.json"],"fps":30}
+```
+
+Each transcript is an array of timed words in recording-local seconds or
+a [recording-bound transcript](recording-analysis.md#reuse-a-transcript).
+A mismatched source returns `TRANSCRIPT_MISMATCH` before publication.
+Supply
+one per recording, using an empty array for a silent take. To omit speech
+analysis entirely, replace the transcripts field with `"noSpeech":true`.
+Only one mode is allowed. Set `"captions":false` to keep timed words without
+displaying captions. No speech worker runs. Ingest returns the initial
+inspection, creates only the editable JSON and never replaces an existing
+file. Skip step 1 if using that inspection immediately.
+
+Ingest accepts at most 64 recordings, 512 MiB of media and 8 MiB of transcript
+files in aggregate, two hours of source duration, 216,000 source frames at
+the selected rate and 3840 × 2160 pixels per source frame. MP4, MOV, WebM and
+MKV inputs are checked against the allowed local demuxers. Use trusted media.
+
+1. Call `inspect_edit` with `{"project":"cut/edit.json"}` to obtain a revision.
+2. If transcript access is authorized, call `read_transcript` with project,
+   baseRevision, offset and limit. Source words include removed passages.
+3. Call `plan_edit` with project, baseRevision and
+   [operations](agent-edits.md#request-contract). Check the diff and `review.frames`.
+   Optionally set `auditChanges: true` to [check the candidate](agent-edits.md#review-a-proposed-edit)
+   before saving. This requires local media access.
+4. Call `apply_edit` with the same project, baseRevision and operations plus `"filename":"v2.json"`.
+   Compare the returned revision to the plan. On STALE_REVISION inspect again.
+5. Call `render_edit` with `"project":"cut/v2.json"`, its new baseRevision
+   and `"filename":"preview.mp4"`. Check the decoded result before delivery.
+
+To [pin the recordings](agent-edits.md#pin-the-recordings), call
+`identify_edit` on the authorized project before approving its media.
+Keep `sourceDigest` and pass it as `expectedSourceDigest` to `render_edit`
+along with the saved revision. Check the returned `sourceDigest`. The
+optional pinned path uses private copies with a 512 MiB aggregate input
+limit, counting repeated entries. On `SOURCE_MISMATCH` review the source
+changes before retrying. The MP4 has its own separate `sha256`.
+
+For a follow-up that restores the opening, use `set_scene_range` with
+the original scene ID and the desired cumulative source seconds. For
+example, after shortening a three-second recording to [0.5, 3), use
+`{"op":"set_scene_range","id":"s1","start":0,"end":2.5}` to keep [0, 2.5).
+Use the ID from inspection. `trim_scene` only shortens an existing cut.
+
+For [shot and speaker analysis](recording-analysis.md#analyze-through-mcp)
+use `identify_edit`, `analyze_edit`, `read_analysis` and `search_transcript`.
+Speaker-aware queries recheck both project revision and recording hashes.
+
+For [picture clip audio](agent-edits.md#sound-on-a-picture-clip), inspect the
+authored controls and pass `set_scene_audio` to `plan_edit`. Review
+`diff.sceneAudioChanged` before using the same operations in `apply_edit`
+or `commit_edit`. A mute affects one occurrence. Independent tracks remain
+audible.
+
+For [shared history](agent-edits.md#shared-project-history), call `edit_history`
+on the original project, then `checkout_edit` with its head generation and
+a fresh sibling filename. Plan on that snapshot. Call `commit_edit` on the
+original with generation, baseRevision, requestId and either operations or
+restoreGeneration. Retry the exact request after a lost response. Check out
+the committed generation before rendering.
+
+MCP limits each journal to 256 committed generations and 128 MiB of
+published snapshots and receipts by default. Inspect `edit_history.storage`
+for usage and limits. A trusted host can configure either cap with
+`createCatalog({editRoot, editHistoryLimits: {maxGenerations: 80, maxHistoryBytes: 67108864}})`.
+Tool arguments cannot change these settings. At `HISTORY_LIMIT` the
+original journal stays readable. Retry a lost receipt with its original
+request ID or use `checkout_edit` to continue on a fresh sibling. See
+[storage accounting](agent-edits.md#storage-limits) for scope and exclusions.
+
+Use [reframe_edit](vertical-framing.md#agent-integration) to save a portrait revision from sibling framing and analysis files.
+
+Use [search_transcript](recording-analysis.md) with project, baseRevision and query for authorized timestamped phrase lookup. Results include removed passages.
+
+Use [select_excerpts](recording-analysis.md#cli-and-mcp-selection) for
+authorized transcript quotes and revision-bound, independent clip requests.
+The first call returns quote text. The second resolves selected IDs without
+writing projects or media.
+
+Use [audit_edit, audit_edit_export and storyboard_edit](quality-audit.md#sdk-and-agents) to check the revision and its output.
+Save the `sha256` returned by `render_edit` with its revision and filename.
+Pass that value as `expectedSha256` on both MP4 checks. Treat
+`EXPORT_MISMATCH` as a failed review and locate or regenerate the correct file.
+
+Project paths are relative to the configured root. Output names are sibling
+filenames and existing files are preserved. For rendering, source files must
+resolve inside the same root without symlinks. Use a private, trusted directory
+with no concurrent untrusted filesystem writers. By default each export uses
+an isolated temporary cache that is removed afterwards. The response includes
+`rendered` and `reused` scene IDs alongside backend counts.
+
+For repeated revisions on a trusted POSIX host, provision a separate empty
+directory owned by the process user with mode 0700. Set `KAVIO_EDIT_CACHE`
+to its absolute path or pass `createCatalog({editRoot, editCache})`. Neither
+directory may contain the other. The host chooses the cache. Tool arguments
+cannot change it. Use one directory per authorized workspace and never share
+it between tenants. The cache holds rendered video, PCM and mixed audio.
+The SDK validates scene keys and checksums and serializes access with its
+writer lock. After each render attempt the server prunes recognized entries
+to 512 MiB by last use. Active work, partial files and unrecognized files can
+exceed this amount. Use a volume quota and delete the directory once all
+writers stop when its retention period ends. SDK owners can inspect or prune
+with `manageCache(path, {maxBytes, apply})`. Omit `apply` for a dry run.
+
+Limits per request include 128 KiB of arguments, 8 MiB project JSON, 2,000
+scenes, 100,000 words, 100 operations and 100 words per page (64 KiB).
+Planning and rendering accept up to 64 sources and 216,000 output frames.
+Rendering accepts MP4, MOV, WebM and MKV files up to 512 MiB each, limits
+the output to 112 billion pixels across all frames and checks the final MP4
+against 512 MiB before publication. Temporary disk usage can exceed that size.
+
+## Bind a read-only planner to one revision
+
+An application using the package directly can keep filesystem paths and
+revision strings out of model arguments. Bind the latest inspected snapshot
+in trusted host code. The resulting definition exposes only `operations`
+and works with the OpenAI, Anthropic and Gemini catalog adapters.
+
+```js
+import { createEditPlanner, toOpenAITools } from "@kitsra/kavio-mcp";
+
+const planner = createEditPlanner({
+  editRoot, project, baseRevision: inspection.revision,
+  sceneIds: inspection.scenes.map(scene => scene.id)
+});
+const tools = toOpenAITools([planner]);
+// Give the provider only authorized scene metadata and the request.
+// After checking that exactly one plan_edit call was returned, validate it.
+const preview = await planner.handler(predictedArguments);
+```
+
+Optional `sceneIds` lists 1–100 distinct IDs, each up to 128 characters.
+Use only IDs authorized for disclosure. Provider schemas expose these choices
+and the handler checks explicit operation IDs against a private copy. This
+helps prevent invented IDs. It does not restrict which scenes a range edit
+can affect. Review the whole diff. Omit this option when planning against
+a larger catalog or addressing newly created scenes in the same batch.
+
+The planner never saves or renders a result. It rejects extra arguments,
+including project, output and revision overrides. A stale snapshot requires
+a new inspection and a new binding. Review the proposed diff and timing
+before passing the same operations and original revision to `apply_edit`.
+Treat a valid plan as a proposal. It can still select the wrong interval.
+See the [local prediction benchmark](../benchmarks/agent-editing/README.md#local-tool-prediction).
 
 ## Tools
 
@@ -100,10 +270,14 @@ a single row of prop values.
 Returns the standard social export presets shared with `@kitsra/kavio-builder`, such as
 Reels, TikTok, Shorts, square feed, and landscape feed presets.
 
+### `convert_otio`
+
+Supply `project` and `urls` to export or `timeline` and `catalog` to import. Conversion runs in memory and returns loss diagnostics. See [OpenTimelineIO boundaries](otio.md).
+
 ### `plan_render`
 
 Expands `template x rows x presets` without rendering. Each job includes a
-machine-readable `renderMode` (`ffmpeg-direct` or `browser-overlay`), an
+machine-readable `renderMode` (`ffmpeg-direct`, `native` or `browser-overlay`), an
 actionable `reason`, and FFmpeg arguments for that selected path. Eligibility
 is evaluated after props and export overrides are applied, so jobs from the
 same template may select different paths. The tool is pure and does not require
@@ -177,6 +351,17 @@ shapes, and use the basic example as a compact structural reference.
 
 ## Prompts
 
+### `revise_recording`
+
+Provide `project`, a root-relative edit JSON path, and `brief`, the requested
+revision. The prompt walks the host through readiness, inspection, planning,
+stale revision recovery and verification of a new export. A preview-only
+brief stops at the plan. For an export, pass the optional `sourceDigest`
+from a previously approved `identify_edit` result. The prompt tells the
+host to check the recording list before editing and use the same value as
+`expectedSourceDigest` on `render_edit`. The prompt itself performs no file
+operations. The caller must pass the digest to enforce it during rendering.
+
 ### `author_kavio_video`
 
 Generates a Kavio composition from a natural-language brief. The prompt directs
@@ -228,7 +413,12 @@ This writes:
 - `gemini.tools.json`
 
 The adapters are generated from the same tool definitions used by the MCP
-server, so descriptions and input schemas stay synchronized.
+server. The [host qualification](editor-release.md#host-discovery-and-follow-up-checks)
+compares the packed catalog with the tools visible in Codex and Claude Code.
+Keep the root input schema an object. In a local Claude Code 2.1.295 run,
+top-level `oneOf` hid three tools. The subtitle, OTIO and proxy tools now use
+conditional schemas to keep their alternatives exclusive. Gemini declarations
+omit these conditions. The handlers still validate the selected argument pair.
 
 ## Portable Skill And Plugin
 
@@ -289,7 +479,7 @@ entry at the published Kavio package:
 {
   "name": "kavio-ai",
   "displayName": "Kavio",
-  "description": "Author validated Kavio video templates from natural-language briefs.",
+  "description": "Edit recordings locally, revise transcript cuts, verify video exports and author Kavio templates.",
   "category": "design",
   "source": {
     "source": "npm",
@@ -366,3 +556,26 @@ Validation repair keeps changing unrelated fields:
 
 Use the `repair_kavio_json` prompt and pass the exact `errors` array returned by
 `validate_composition`.
+
+Both `plan_render` and `render` accept `encoder` set to `software` or `videotoolbox`. Explicit hardware requests require a compatible macOS MP4 or MOV preset. The plan checks platform and codec, and execution opens the device. Composition inspection includes `nativeRender` with preflight status and a failing path when applicable. File access, device availability and font coverage require runtime checks.
+
+`create_video_proxy` accepts an absolute local `source`, a simple `filename` ending in .mp4 and optional `maxEdge`. It creates a new file under renders. Relative source paths, network URLs and path separators in the filename are rejected. To create [adaptive editing copies](preview.md#generate-adaptive-editing-copies), supply a simple `directory` name and optional `maxEdges` in place of the single-file options. The result includes a variant manifest.
+
+The render tool accepts `html`, `htmlAssets` and [`htmlBlocks`](html-blocks.md) for [static browser imports](rendering.md#static-html-and-native-video), or `renderMode: "native"` with `decoder: "videotoolbox"` for supported macOS H.264 inputs and [eligible HEVC device surfaces](../native/metal/zero-copy.md). On macOS, VideoToolbox accepts subject crop and [buffered reverse playback](render-backend-capabilities.md#reverse-video). Reverse requires the standalone decoder. Selecting zero-copy video input explicitly rejects reverse before rendering. The separate `create_video_proxy` tool produces a smaller MP4 without replacing the original.
+
+## Inspection and frame edits
+
+Use `inspect_html` with a document, local HTML path and optional sample frames. Use `inspect_video_frame` with an absolute local source path and zero-based frame, optionally requesting a histogram. Use `inspect_audio_loudness` with an absolute local source for integrated loudness, range, true peak, duration and silence status. The MCP response omits local binary diagnostics.
+
+The edit tools accept the [shared edit operations](agent-edits.md), including source insert, overwrite, extract and frame trims. Planning checks the expanded revision against project, frame and transcript budgets before compiling it.
+
+### Per-export backend inspection
+
+`inspect_composition` includes `renderBackends` for the default props. Each
+resolved preset reports its dimensions, direct and native support, and automatic
+routing reason. Use `plan_render` with actual props for a specific job. Native
+PNG still plans include a half-open `frameWindow` and raw RGB pipe arguments.
+PNG sequence plans target a numbered directory. A browser PNG with footage
+includes FFmpeg assembly arguments, while pure browser graphics need no encoder.
+
+See [resuming a native CPU export](native-checkpoints.md) for opt-in range reuse, limits and cache storage.

@@ -4,15 +4,14 @@
   <img src="site/assets/brand/kavio-frame-stack-lockup.svg" alt="Kavio" width="360" />
 </p>
 
-Kavio is a JSON-first programmable video engine for automation, AI-generated
-templates, and future visual editing. It is the video-engine expansion of
-Kitsra, but the source and packages use the Kavio name and `@kitsra/kavio-*` package
-scope.
+Kavio is an agent-first, local video engine. Agents can inspect a recording,
+[plan and review edits](docs/agent-edits.md), save a new revision and verify
+the export. People can inspect and refine the same cut in the
+[local editor](docs/local-editor.md). Kavio packages use the `@kitsra/kavio-*` scope.
 
-The core idea is that video templates should be portable data, not locked to one
-UI, cloud API, or authoring runtime. Raw JSON, a TypeScript builder, browser
-preview, AI generation, and future editor surfaces should all compile to the
-same versioned Kavio composition format.
+Recording projects compile to versioned JSON compositions. Raw JSON, the
+TypeScript builder and generated templates share the same rendering contract.
+See the [agent-first backlog](docs/agentic-video-roadmap.md) for priorities.
 
 ## Status
 
@@ -55,6 +54,9 @@ secrets, and how consumers provision the optional render binaries.
 ## Documentation
 
 - [Presentation site](site/index.html)
+- [Run 20 editable video recipes and the two-turn demo](examples/agent-editing/README.md)
+- [Agentic editing engineering and GTM roadmap](docs/agentic-video-roadmap.md)
+- [Inspect and revise a recording with the CLI](docs/agent-edits.md)
 - [Docs home](docs/index.md)
 - [Getting started](docs/getting-started.md)
 - [Concepts](docs/concepts.md)
@@ -93,6 +95,11 @@ node packages/cli/dist/index.js render examples/kavio-promo/generated/all-motion
 ```
 
 ## Packages
+
+An optional [Rust renderer prototype](native/README.md) is available through
+`--render-mode native` for a bounded image/text/rectangle subset. It reuses
+Filmcraft text/color primitives, retains surfaces, and streams raw frames to
+FFmpeg without Chromium capture. Existing render modes remain available.
 
 - `@kitsra/kavio-schema`: JSON Schema, shared types, validation, and migration scaffold.
 - `@kitsra/kavio-core`: pure timeline evaluation, frame math, easing, prop resolution,

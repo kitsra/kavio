@@ -1,0 +1,152 @@
+[
+  {
+    "cpu": "Apple M1 Max",
+    "node": "v25.2.1",
+    "intrinsic": false,
+    "gaps": false,
+    "fps": 60,
+    "seconds": 1800,
+    "durationFrames": 108000,
+    "cues": 1800,
+    "median": 49.74279200000001,
+    "mad": 1.078875000000039,
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "ms": 59.418082999999996,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "ms": 49.74279200000001,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "ms": 53.286625000000015,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "ms": 48.66391699999997,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 4,
+        "warmup": false,
+        "ms": 49.98108400000001,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      },
+      {
+        "round": 5,
+        "warmup": false,
+        "ms": 48.532167000000015,
+        "hash": "c534e1cf9c01e31af817786085f117b41013870e7550e881d6b331a4d975404b"
+      }
+    ]
+  },
+  {
+    "cpu": "Apple M1 Max",
+    "node": "v25.2.1",
+    "intrinsic": false,
+    "gaps": true,
+    "fps": 60,
+    "seconds": 1800,
+    "durationFrames": 108000,
+    "cues": 1800,
+    "median": 75.07387500000002,
+    "mad": 4.520665999999977,
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "ms": 82.43366599999999,
+        "hash": "c4387eacc9b2e575c32f80d93c8cd9ef0c2f86bc1853e6206f2b877e34ae8e10"
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "ms": 75.07387500000002,
+        "hash": "c4387eacc9b2e575c32f80d93c8cd9ef0c2f86bc1853e6206f2b877e34ae8e10"
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "ms": 83.03437500000001,
+        "hash": "c4387eacc9b2e575c32f80d93c8cd9ef0c2f86bc1853e6206f2b877e34ae8e10"
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "ms": 76.17024999999995,
+        "hash": "c4387eacc9b2e575c32f80d93c8cd9ef0c2f86bc1853e6206f2b877e34ae8e10"
+      },
+      {
+        "round": 4,
+        "warmup": false,
+        "ms": 70.55320900000004,
+        "hash": "c4387eacc9b2e575c32f80d93c8cd9ef0c2f86bc1853e6206f2b877e34ae8e10"
+      },
+      {
+        "round": 5,
+        "warmup": false,
+        "ms": 43.05875000000003,
+        "hash": "c4387eacc9b2e575c32f80d93c8cd9ef0c2f86bc1853e6206f2b877e34ae8e10"
+      }
+    ]
+  },
+  {
+    "cpu": "Apple M1 Max",
+    "node": "v25.2.1",
+    "intrinsic": true,
+    "gaps": true,
+    "fps": 60,
+    "seconds": 1800,
+    "durationFrames": 108000,
+    "cues": 1800,
+    "median": 74.19412499999999,
+    "mad": 2.804708000000005,
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "ms": 85.89825000000002,
+        "hash": "fca8ac458928d2fe8ed6b691d9ddb44fe0e441c324cc3949ef34a4e4b2da0fee"
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "ms": 76.246792,
+        "hash": "fca8ac458928d2fe8ed6b691d9ddb44fe0e441c324cc3949ef34a4e4b2da0fee"
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "ms": 76.99883299999999,
+        "hash": "fca8ac458928d2fe8ed6b691d9ddb44fe0e441c324cc3949ef34a4e4b2da0fee"
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "ms": 74.19412499999999,
+        "hash": "fca8ac458928d2fe8ed6b691d9ddb44fe0e441c324cc3949ef34a4e4b2da0fee"
+      },
+      {
+        "round": 4,
+        "warmup": false,
+        "ms": 70.750584,
+        "hash": "fca8ac458928d2fe8ed6b691d9ddb44fe0e441c324cc3949ef34a4e4b2da0fee"
+      },
+      {
+        "round": 5,
+        "warmup": false,
+        "ms": 43.39024999999998,
+        "hash": "fca8ac458928d2fe8ed6b691d9ddb44fe0e441c324cc3949ef34a4e4b2da0fee"
+      }
+    ]
+  }
+]

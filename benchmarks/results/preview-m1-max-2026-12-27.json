@@ -1,0 +1,156 @@
+{
+  "interval": {
+    "summary": {
+      "cpu": "Apple M1 Max",
+      "chromium": "133.0.6943.16",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "durationFrames": 120,
+      "medianFps": 56.72206190478073,
+      "madFps": 0.44067792477343914
+    },
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "elapsedMs": 2006.0999999046326,
+        "observedFrames": 115,
+        "lastFrame": 119,
+        "observedFps": 57.32515827000994,
+        "p95GapMs": 19.600000381469727
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "elapsedMs": 2011.8000001907349,
+        "observedFrames": 115,
+        "lastFrame": 119,
+        "observedFps": 57.16273982955417,
+        "p95GapMs": 19
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "elapsedMs": 2009.7999997138977,
+        "observedFrames": 114,
+        "lastFrame": 119,
+        "observedFps": 56.72206190478073,
+        "p95GapMs": 31.40000009536743
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "elapsedMs": 2013,
+        "observedFrames": 112,
+        "lastFrame": 119,
+        "observedFps": 55.63835072031793,
+        "p95GapMs": 33.40000009536743
+      }
+    ],
+    "quality": [
+      {
+        "frame": 0,
+        "ssim": 0.999869,
+        "psnrDb": 62.11
+      },
+      {
+        "frame": 23,
+        "ssim": 0.999919,
+        "psnrDb": 62.42
+      },
+      {
+        "frame": 59,
+        "ssim": 0.999938,
+        "psnrDb": 67.87
+      },
+      {
+        "frame": 80,
+        "ssim": 0.999906,
+        "psnrDb": 64.26
+      },
+      {
+        "frame": 119,
+        "ssim": 0.999925,
+        "psnrDb": 66.45
+      }
+    ]
+  },
+  "animationFrame": {
+    "summary": {
+      "cpu": "Apple M1 Max",
+      "chromium": "133.0.6943.16",
+      "width": 1280,
+      "height": 720,
+      "fps": 60,
+      "durationFrames": 120,
+      "medianFps": 59.55630552102847,
+      "madFps": 1.4094325706537347e-08
+    },
+    "rows": [
+      {
+        "round": 0,
+        "warmup": true,
+        "elapsedMs": 2006.0999999046326,
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.817556455662555,
+        "p95GapMs": 18.199999809265137
+      },
+      {
+        "round": 1,
+        "warmup": false,
+        "elapsedMs": 2014.8999996185303,
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.556305535122796,
+        "p95GapMs": 18.399999618530273
+      },
+      {
+        "round": 2,
+        "warmup": false,
+        "elapsedMs": 2015.0999999046326,
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.55039452418201,
+        "p95GapMs": 18.199999809265137
+      },
+      {
+        "round": 3,
+        "warmup": false,
+        "elapsedMs": 2014.9000000953674,
+        "observedFrames": 120,
+        "lastFrame": 119,
+        "observedFps": 59.55630552102847,
+        "p95GapMs": 18.300000190734863
+      }
+    ],
+    "quality": [
+      {
+        "frame": 0,
+        "ssim": 0.999869,
+        "psnrDb": 62.11
+      },
+      {
+        "frame": 23,
+        "ssim": 0.999919,
+        "psnrDb": 62.42
+      },
+      {
+        "frame": 59,
+        "ssim": 0.999938,
+        "psnrDb": 67.87
+      },
+      {
+        "frame": 80,
+        "ssim": 0.999906,
+        "psnrDb": 64.26
+      },
+      {
+        "frame": 119,
+        "ssim": 0.999925,
+        "psnrDb": 66.45
+      }
+    ]
+  }
+}

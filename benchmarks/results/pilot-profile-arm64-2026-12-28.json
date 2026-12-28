@@ -1,0 +1,1014 @@
+{
+  "date": "2026-12-28",
+  "scope": "Generated 30-minute 1080p H.264 recording with repeated ramps and distinct tone frequencies. Three one-second excerpts at 25 fps. Each run renders 75 cold, 75 repeat and 70 revised frames. The original source has 45000 frames.",
+  "macOS": {
+    "exports": 18,
+    "frames": 1320,
+    "maxFrameMeanLumaError": 0,
+    "maxChannelWaveformRms": 129.82909994855692,
+    "maxRelativeWaveformError": 0.07385288085275067,
+    "comparison": {
+      "version": 1,
+      "platform": "darwin",
+      "arch": "arm64",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "fps": 25,
+      "workload": "local-recording",
+      "sources": [
+        {
+          "codec": "h264",
+          "duration": 1800,
+          "width": 1920,
+          "height": 1080,
+          "bytes": 32149392
+        }
+      ],
+      "cachedScenes": 4,
+      "order": [
+        "auto",
+        "browser-overlay",
+        "browser-overlay",
+        "auto",
+        "auto",
+        "browser-overlay"
+      ],
+      "summary": {
+        "auto": {
+          "cold": {
+            "medianMs": 1153,
+            "medianPeakKiB": 557840
+          },
+          "repeat": {
+            "medianMs": 328,
+            "medianPeakKiB": 102864
+          },
+          "revision": {
+            "medianMs": 594,
+            "medianPeakKiB": 356512,
+            "medianApplyAndExportMs": 705
+          }
+        },
+        "browser-overlay": {
+          "cold": {
+            "medianMs": 1717,
+            "medianPeakKiB": 912848
+          },
+          "repeat": {
+            "medianMs": 326,
+            "medianPeakKiB": 107712
+          },
+          "revision": {
+            "medianMs": 905,
+            "medianPeakKiB": 696704,
+            "medianApplyAndExportMs": 996
+          }
+        }
+      },
+      "measurements": {
+        "auto": [
+          [
+            {
+              "name": "ingest",
+              "elapsedMs": 2216,
+              "peakKiB": 105888,
+              "samples": 21
+            },
+            {
+              "name": "inspect",
+              "elapsedMs": 91,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "cold",
+              "elapsedMs": 1160,
+              "peakKiB": 557840,
+              "samples": 11,
+              "frames": 75,
+              "rendered": 3,
+              "reused": 0,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "repeat",
+              "elapsedMs": 355,
+              "peakKiB": 121488,
+              "samples": 3,
+              "frames": 75,
+              "rendered": 0,
+              "reused": 3,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "apply",
+              "elapsedMs": 127,
+              "peakKiB": 66512,
+              "samples": 1
+            },
+            {
+              "name": "revision",
+              "elapsedMs": 594,
+              "peakKiB": 356512,
+              "samples": 5,
+              "frames": 70,
+              "rendered": 1,
+              "reused": 2,
+              "audioDurationSeconds": 2.8,
+              "bytes": 79536,
+              "sourceCheck": {
+                "frames": 70,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 140,
+                    "rmsError": 49.32865177030093,
+                    "relativeError": 0.0280604505712693,
+                    "waveformRms": 129.82909994855692,
+                    "relativeWaveform": 0.07385288085275067
+                  },
+                  {
+                    "windows": 140,
+                    "rmsError": 0.9894331478939264,
+                    "relativeError": 0.0006581858796437462,
+                    "waveformRms": 3.132577717274051,
+                    "relativeWaveform": 0.002083838028658264
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "name": "ingest",
+              "elapsedMs": 2145,
+              "peakKiB": 104608,
+              "samples": 20
+            },
+            {
+              "name": "inspect",
+              "elapsedMs": 84,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "cold",
+              "elapsedMs": 1148,
+              "peakKiB": 512288,
+              "samples": 11,
+              "frames": 75,
+              "rendered": 3,
+              "reused": 0,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "repeat",
+              "elapsedMs": 328,
+              "peakKiB": 102864,
+              "samples": 3,
+              "frames": 75,
+              "rendered": 0,
+              "reused": 3,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "apply",
+              "elapsedMs": 95,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "revision",
+              "elapsedMs": 551,
+              "peakKiB": 356544,
+              "samples": 5,
+              "frames": 70,
+              "rendered": 1,
+              "reused": 2,
+              "audioDurationSeconds": 2.8,
+              "bytes": 79536,
+              "sourceCheck": {
+                "frames": 70,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 140,
+                    "rmsError": 49.32865177030093,
+                    "relativeError": 0.0280604505712693,
+                    "waveformRms": 129.82909994855692,
+                    "relativeWaveform": 0.07385288085275067
+                  },
+                  {
+                    "windows": 140,
+                    "rmsError": 0.9894331478939264,
+                    "relativeError": 0.0006581858796437462,
+                    "waveformRms": 3.132577717274051,
+                    "relativeWaveform": 0.002083838028658264
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "name": "ingest",
+              "elapsedMs": 2207,
+              "peakKiB": 105280,
+              "samples": 21
+            },
+            {
+              "name": "inspect",
+              "elapsedMs": 94,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "cold",
+              "elapsedMs": 1153,
+              "peakKiB": 583904,
+              "samples": 11,
+              "frames": 75,
+              "rendered": 3,
+              "reused": 0,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "repeat",
+              "elapsedMs": 328,
+              "peakKiB": 97376,
+              "samples": 3,
+              "frames": 75,
+              "rendered": 0,
+              "reused": 3,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "apply",
+              "elapsedMs": 98,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "revision",
+              "elapsedMs": 607,
+              "peakKiB": 355424,
+              "samples": 5,
+              "frames": 70,
+              "rendered": 1,
+              "reused": 2,
+              "audioDurationSeconds": 2.8,
+              "bytes": 79536,
+              "sourceCheck": {
+                "frames": 70,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 140,
+                    "rmsError": 49.32865177030093,
+                    "relativeError": 0.0280604505712693,
+                    "waveformRms": 129.82909994855692,
+                    "relativeWaveform": 0.07385288085275067
+                  },
+                  {
+                    "windows": 140,
+                    "rmsError": 0.9894331478939264,
+                    "relativeError": 0.0006581858796437462,
+                    "waveformRms": 3.132577717274051,
+                    "relativeWaveform": 0.002083838028658264
+                  }
+                ]
+              }
+            }
+          ]
+        ],
+        "browser-overlay": [
+          [
+            {
+              "name": "ingest",
+              "elapsedMs": 2113,
+              "peakKiB": 108400,
+              "samples": 20
+            },
+            {
+              "name": "inspect",
+              "elapsedMs": 83,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "cold",
+              "elapsedMs": 1855,
+              "peakKiB": 912848,
+              "samples": 18,
+              "frames": 75,
+              "rendered": 3,
+              "reused": 0,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "repeat",
+              "elapsedMs": 326,
+              "peakKiB": 107712,
+              "samples": 3,
+              "frames": 75,
+              "rendered": 0,
+              "reused": 3,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "apply",
+              "elapsedMs": 91,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "revision",
+              "elapsedMs": 905,
+              "peakKiB": 696704,
+              "samples": 8,
+              "frames": 70,
+              "rendered": 1,
+              "reused": 2,
+              "audioDurationSeconds": 2.8,
+              "bytes": 79536,
+              "sourceCheck": {
+                "frames": 70,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 140,
+                    "rmsError": 49.32865177030093,
+                    "relativeError": 0.0280604505712693,
+                    "waveformRms": 129.82909994855692,
+                    "relativeWaveform": 0.07385288085275067
+                  },
+                  {
+                    "windows": 140,
+                    "rmsError": 0.9894331478939264,
+                    "relativeError": 0.0006581858796437462,
+                    "waveformRms": 3.132577717274051,
+                    "relativeWaveform": 0.002083838028658264
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "name": "ingest",
+              "elapsedMs": 2035,
+              "peakKiB": 108544,
+              "samples": 20
+            },
+            {
+              "name": "inspect",
+              "elapsedMs": 84,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "cold",
+              "elapsedMs": 1717,
+              "peakKiB": 913312,
+              "samples": 16,
+              "frames": 75,
+              "rendered": 3,
+              "reused": 0,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "repeat",
+              "elapsedMs": 327,
+              "peakKiB": 108160,
+              "samples": 3,
+              "frames": 75,
+              "rendered": 0,
+              "reused": 3,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "apply",
+              "elapsedMs": 88,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "revision",
+              "elapsedMs": 895,
+              "peakKiB": 712976,
+              "samples": 8,
+              "frames": 70,
+              "rendered": 1,
+              "reused": 2,
+              "audioDurationSeconds": 2.8,
+              "bytes": 79536,
+              "sourceCheck": {
+                "frames": 70,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 140,
+                    "rmsError": 49.32865177030093,
+                    "relativeError": 0.0280604505712693,
+                    "waveformRms": 129.82909994855692,
+                    "relativeWaveform": 0.07385288085275067
+                  },
+                  {
+                    "windows": 140,
+                    "rmsError": 0.9894331478939264,
+                    "relativeError": 0.0006581858796437462,
+                    "waveformRms": 3.132577717274051,
+                    "relativeWaveform": 0.002083838028658264
+                  }
+                ]
+              }
+            }
+          ],
+          [
+            {
+              "name": "ingest",
+              "elapsedMs": 2513,
+              "peakKiB": 108320,
+              "samples": 24
+            },
+            {
+              "name": "inspect",
+              "elapsedMs": 89,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "cold",
+              "elapsedMs": 1676,
+              "peakKiB": 837072,
+              "samples": 16,
+              "frames": 75,
+              "rendered": 3,
+              "reused": 0,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "repeat",
+              "elapsedMs": 326,
+              "peakKiB": 104656,
+              "samples": 2,
+              "frames": 75,
+              "rendered": 0,
+              "reused": 3,
+              "audioDurationSeconds": 3,
+              "bytes": 84829,
+              "sourceCheck": {
+                "frames": 75,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 150,
+                    "rmsError": 48.01531306157416,
+                    "relativeError": 0.02681493204877817,
+                    "waveformRms": 125.43616141399488,
+                    "relativeWaveform": 0.0700518632558421
+                  },
+                  {
+                    "windows": 150,
+                    "rmsError": 0.9625916198789163,
+                    "relativeError": 0.0006572738395166884,
+                    "waveformRms": 2.865119495278028,
+                    "relativeWaveform": 0.0019563520525686566
+                  }
+                ]
+              }
+            },
+            {
+              "name": "apply",
+              "elapsedMs": 92,
+              "peakKiB": null,
+              "samples": 0
+            },
+            {
+              "name": "revision",
+              "elapsedMs": 987,
+              "peakKiB": 690992,
+              "samples": 9,
+              "frames": 70,
+              "rendered": 1,
+              "reused": 2,
+              "audioDurationSeconds": 2.8,
+              "bytes": 79536,
+              "sourceCheck": {
+                "frames": 70,
+                "maxFrameMeanLumaError": 0,
+                "channels": [
+                  {
+                    "windows": 140,
+                    "rmsError": 49.32865177030093,
+                    "relativeError": 0.0280604505712693,
+                    "waveformRms": 129.82909994855692,
+                    "relativeWaveform": 0.07385288085275067
+                  },
+                  {
+                    "windows": 140,
+                    "rmsError": 0.9894331478939264,
+                    "relativeError": 0.0006581858796437462,
+                    "waveformRms": 3.132577717274051,
+                    "relativeWaveform": 0.002083838028658264
+                  }
+                ]
+              }
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "linux": {
+    "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+    "exports": 3,
+    "frames": 220,
+    "maxFrameMeanLumaError": 0,
+    "maxChannelWaveformRms": 129.85452706550035,
+    "maxRelativeWaveformError": 0.07386734498936409,
+    "trial": {
+      "version": 1,
+      "platform": "linux",
+      "arch": "arm64",
+      "cpu": "unknown",
+      "node": "v24.15.0",
+      "ffmpeg": "ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers",
+      "fps": 25,
+      "sceneRenderer": "auto",
+      "workload": "local-recording",
+      "runs": [
+        {
+          "name": "ingest",
+          "elapsedMs": 6094,
+          "peakKiB": 119752,
+          "samples": 60
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 98,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 1468,
+          "peakKiB": 482400,
+          "samples": 14,
+          "frames": 75,
+          "rendered": 3,
+          "reused": 0,
+          "audioDurationSeconds": 3,
+          "bytes": 84563,
+          "sourceCheck": {
+            "frames": 75,
+            "maxFrameMeanLumaError": 0,
+            "channels": [
+              {
+                "windows": 150,
+                "rmsError": 48.05774495397299,
+                "relativeError": 0.02683862882880159,
+                "waveformRms": 125.46071809423945,
+                "relativeWaveform": 0.07006557733308362
+              },
+              {
+                "windows": 150,
+                "rmsError": 0.9625879528701743,
+                "relativeError": 0.0006572713356210949,
+                "waveformRms": 2.8527715568470526,
+                "relativeWaveform": 0.001947920671352535
+              }
+            ]
+          }
+        },
+        {
+          "name": "repeat",
+          "elapsedMs": 466,
+          "peakKiB": 130680,
+          "samples": 4,
+          "frames": 75,
+          "rendered": 0,
+          "reused": 3,
+          "audioDurationSeconds": 3,
+          "bytes": 84563,
+          "sourceCheck": {
+            "frames": 75,
+            "maxFrameMeanLumaError": 0,
+            "channels": [
+              {
+                "windows": 150,
+                "rmsError": 48.05774495397299,
+                "relativeError": 0.02683862882880159,
+                "waveformRms": 125.46071809423945,
+                "relativeWaveform": 0.07006557733308362
+              },
+              {
+                "windows": 150,
+                "rmsError": 0.9625879528701743,
+                "relativeError": 0.0006572713356210949,
+                "waveformRms": 2.8527715568470526,
+                "relativeWaveform": 0.001947920671352535
+              }
+            ]
+          }
+        },
+        {
+          "name": "apply",
+          "elapsedMs": 109,
+          "peakKiB": 54192,
+          "samples": 1
+        },
+        {
+          "name": "revision",
+          "elapsedMs": 612,
+          "peakKiB": 397648,
+          "samples": 5,
+          "frames": 70,
+          "rendered": 1,
+          "reused": 2,
+          "audioDurationSeconds": 2.8,
+          "bytes": 79521,
+          "sourceCheck": {
+            "frames": 70,
+            "maxFrameMeanLumaError": 0,
+            "channels": [
+              {
+                "windows": 140,
+                "rmsError": 49.37282718329455,
+                "relativeError": 0.02808557961794475,
+                "waveformRms": 129.85452706550035,
+                "relativeWaveform": 0.07386734498936409
+              },
+              {
+                "windows": 140,
+                "rmsError": 0.9895175046907858,
+                "relativeError": 0.0006582419950595912,
+                "waveformRms": 3.132185785935925,
+                "relativeWaveform": 0.0020835773100103252
+              }
+            ]
+          }
+        }
+      ],
+      "sources": [
+        {
+          "codec": "h264",
+          "duration": 1800,
+          "width": 1920,
+          "height": 1080,
+          "bytes": 32149392
+        }
+      ],
+      "cachedScenes": 4
+    }
+  },
+  "otherControls": {
+    "description": "Repository landscape picture with generated gated stereo tones, then a short VFR test pattern with delayed 44.1 kHz audio and its silent counterpart.",
+    "checks": {
+      "direct-final": {
+        "exports": 3,
+        "frames": 220,
+        "maxFrameMeanLumaError": 0.022569444444444444,
+        "maxChannelWaveformRms": 52.208760995664136,
+        "maxRelativeWaveformError": 0.029630727145791264
+      },
+      "browser-final": {
+        "exports": 3,
+        "frames": 220,
+        "maxFrameMeanLumaError": 0.04513888888888889,
+        "maxChannelWaveformRms": 52.208760995664136,
+        "maxRelativeWaveformError": 0.029630727145791264
+      },
+      "variable-final": {
+        "exports": 3,
+        "frames": 220,
+        "maxFrameMeanLumaError": 0.026041666666666668,
+        "maxChannelWaveformRms": 4.012108718497994,
+        "maxRelativeWaveformError": 0.0021649115440019583
+      },
+      "variable-browser-final": {
+        "exports": 3,
+        "frames": 220,
+        "maxFrameMeanLumaError": 0.2222222222222222,
+        "maxChannelWaveformRms": 4.012108718497994,
+        "maxRelativeWaveformError": 0.0021649115440019583
+      },
+      "silent": {
+        "exports": 3,
+        "frames": 220,
+        "maxFrameMeanLumaError": 0.026041666666666668,
+        "maxChannelWaveformRms": 0,
+        "maxRelativeWaveformError": 0
+      }
+    },
+    "mixedCodecBaseline": [
+      {
+        "name": "cold",
+        "frames": 75,
+        "maxFrameMeanLumaError": 0.016
+      },
+      {
+        "name": "repeat",
+        "frames": 75,
+        "maxFrameMeanLumaError": 0.016
+      },
+      {
+        "name": "revision",
+        "frames": 70,
+        "maxFrameMeanLumaError": 0.016
+      }
+    ],
+    "intentionallyMissingBrowser": {
+      "version": 1,
+      "passed": false,
+      "machineMs": 417,
+      "runs": [
+        {
+          "name": "ingest",
+          "elapsedMs": 173,
+          "peakKiB": 65952,
+          "samples": 1
+        },
+        {
+          "name": "inspect",
+          "elapsedMs": 85,
+          "peakKiB": null,
+          "samples": 0
+        },
+        {
+          "name": "cold",
+          "elapsedMs": 159,
+          "peakKiB": 74144,
+          "samples": 1
+        }
+      ],
+      "sceneRenderer": "browser-overlay",
+      "failedStage": "cold"
+    }
+  },
+  "tests": {
+    "mac": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "linux": {
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "integrated": {
+      "tests": 662,
+      "pass": 662,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "acceptance": null,
+  "actualCosts": null,
+  "limitations": [
+    "All content was synthetic or repository picture. No pilot hardware, consented interview or human acceptance data.",
+    "The memory sampler can miss short peaks and count shared mappings more than once. Timing includes local contention.",
+    "The 32 by 18 luma and stereo checks are coarse diagnostics. Independent review is required. Integrated suite excludes the long composition preset corpus. Counts overlap."
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "cpu": "Apple M1 Max",
+  "encoder": "videotoolbox",
+  "summary": [
+    {
+      "fps": 24,
+      "medianSeconds": 0.39626874999999995,
+      "madSeconds": 0.005524416999999837,
+      "throughput": 126.17699477942686,
+      "maxAbsDeltaMs": 0.08333333333333333
+    },
+    {
+      "fps": 30,
+      "medianSeconds": 0.4232157909999996,
+      "madSeconds": 0.00410758299999997,
+      "throughput": 146.4973692345049,
+      "maxAbsDeltaMs": 0.10416666666666667
+    },
+    {
+      "fps": 60,
+      "medianSeconds": 0.6068000000000002,
+      "madSeconds": 0.0038017500000006033,
+      "throughput": 201.05471324983512,
+      "maxAbsDeltaMs": 0.10416666666666667
+    }
+  ],
+  "rows": [
+    {
+      "fps": 24,
+      "round": 0,
+      "warmup": true,
+      "seconds": 0.39367662499999995,
+      "frames": 50,
+      "flashes": [
+        9,
+        21,
+        33,
+        45
+      ],
+      "pulses": [
+        18004,
+        42004,
+        66002,
+        90002
+      ],
+      "deltasMs": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 11083,
+      "firstFrameMs": 46.79220800000002,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 382.14099999999996,
+        "encodeMs": 385.99079200000006,
+        "checksumMs": 1.5218750000000227,
+        "totalMs": 393.2122499999999
+      }
+    },
+    {
+      "fps": 24,
+      "round": 1,
+      "warmup": false,
+      "seconds": 0.43925895800000003,
+      "frames": 50,
+      "flashes": [
+        9,
+        21,
+        33,
+        45
+      ],
+      "pulses": [
+        18004,
+        42004,
+        66002,
+        90002
+      ],
+      "deltasMs": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 11083,
+      "firstFrameMs": 46.326541999999904,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 430.94045800000004,
+        "encodeMs": 434.676375,
+        "checksumMs": 0.35341700000003584,
+        "totalMs": 439.249333
+      }
+    },
+    {
+      "fps": 24,
+      "round": 2,
+      "warmup": false,
+      "seconds": 0.39626874999999995,
+      "frames": 50,
+      "flashes": [
+        9,
+        21,
+        33,
+        45
+      ],
+      "pulses": [
+        18004,
+        42004,
+        66002,
+        90002
+      ],
+      "deltasMs": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 11083,
+      "firstFrameMs": 45.63320799999997,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 390.5329999999999,
+        "encodeMs": 395.185375,
+        "checksumMs": 0.3052500000001146,
+        "totalMs": 396.256584
+      }
+    },
+    {
+      "fps": 24,
+      "round": 3,
+      "warmup": false,
+      "seconds": 0.3907443330000001,
+      "frames": 50,
+      "flashes": [
+        9,
+        21,
+        33,
+        45
+      ],
+      "pulses": [
+        18004,
+        42004,
+        66002,
+        90002
+      ],
+      "deltasMs": [
+        0.08333333333333333,
+        0.08333333333333333,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 11083,
+      "firstFrameMs": 46.35783300000003,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 384.32216700000004,
+        "encodeMs": 389.36420799999996,
+        "checksumMs": 0.49937499999987267,
+        "totalMs": 390.72675000000004
+      }
+    },
+    {
+      "fps": 30,
+      "round": 0,
+      "warmup": true,
+      "seconds": 0.4419601670000002,
+      "frames": 62,
+      "flashes": [
+        12,
+        27,
+        42,
+        57
+      ],
+      "pulses": [
+        19205,
+        43205,
+        67202,
+        91202
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 12944,
+      "firstFrameMs": 46.601708000000144,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 435.79025,
+        "encodeMs": 440.7564160000002,
+        "checksumMs": 0.4550829999998314,
+        "totalMs": 441.95212500000025
+      }
+    },
+    {
+      "fps": 30,
+      "round": 1,
+      "warmup": false,
+      "seconds": 0.43585516700000015,
+      "frames": 62,
+      "flashes": [
+        12,
+        27,
+        42,
+        57
+      ],
+      "pulses": [
+        19205,
+        43205,
+        67202,
+        91202
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 12944,
+      "firstFrameMs": 46.74787500000002,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 429.35462499999994,
+        "encodeMs": 434.6042500000003,
+        "checksumMs": 0.358791999999994,
+        "totalMs": 435.84516699999995
+      }
+    },
+    {
+      "fps": 30,
+      "round": 2,
+      "warmup": false,
+      "seconds": 0.4232157909999996,
+      "frames": 62,
+      "flashes": [
+        12,
+        27,
+        42,
+        57
+      ],
+      "pulses": [
+        19205,
+        43205,
+        67202,
+        91202
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 12944,
+      "firstFrameMs": 47.921749999999975,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 416.66954199999964,
+        "encodeMs": 422.118958,
+        "checksumMs": 0.29950000000008004,
+        "totalMs": 423.2042080000001
+      }
+    },
+    {
+      "fps": 30,
+      "round": 3,
+      "warmup": false,
+      "seconds": 0.41910820799999965,
+      "frames": 62,
+      "flashes": [
+        12,
+        27,
+        42,
+        57
+      ],
+      "pulses": [
+        19205,
+        43205,
+        67202,
+        91202
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 12944,
+      "firstFrameMs": 44.83100000000013,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 412.98208399999976,
+        "encodeMs": 418.14508300000034,
+        "checksumMs": 0.30962499999986903,
+        "totalMs": 419.0877910000004
+      }
+    },
+    {
+      "fps": 60,
+      "round": 0,
+      "warmup": true,
+      "seconds": 0.6107153750000007,
+      "frames": 122,
+      "flashes": [
+        27,
+        57,
+        87,
+        117
+      ],
+      "pulses": [
+        21605,
+        45605,
+        69602,
+        93602
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 18704,
+      "firstFrameMs": 46.264624999999796,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 604.3742499999998,
+        "encodeMs": 609.5043749999995,
+        "checksumMs": 0.38654200000019046,
+        "totalMs": 610.686541
+      }
+    },
+    {
+      "fps": 60,
+      "round": 1,
+      "warmup": false,
+      "seconds": 0.6160249590000003,
+      "frames": 122,
+      "flashes": [
+        27,
+        57,
+        87,
+        117
+      ],
+      "pulses": [
+        21605,
+        45605,
+        69602,
+        93602
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 18704,
+      "firstFrameMs": 45.72383300000001,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 609.9479170000004,
+        "encodeMs": 615.0011249999998,
+        "checksumMs": 0.30320800000026793,
+        "totalMs": 616.0097500000002
+      }
+    },
+    {
+      "fps": 60,
+      "round": 2,
+      "warmup": false,
+      "seconds": 0.6029982499999996,
+      "frames": 122,
+      "flashes": [
+        27,
+        57,
+        87,
+        117
+      ],
+      "pulses": [
+        21605,
+        45605,
+        69602,
+        93602
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 18704,
+      "firstFrameMs": 45.63804199999959,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 596.3180000000002,
+        "encodeMs": 601.2833330000003,
+        "checksumMs": 0.26079200000003766,
+        "totalMs": 602.9822919999997
+      }
+    },
+    {
+      "fps": 60,
+      "round": 3,
+      "warmup": false,
+      "seconds": 0.6068000000000002,
+      "frames": 122,
+      "flashes": [
+        27,
+        57,
+        87,
+        117
+      ],
+      "pulses": [
+        21605,
+        45605,
+        69602,
+        93602
+      ],
+      "deltasMs": [
+        0.10416666666666667,
+        0.10416666666666667,
+        0.041666666666666664,
+        0.041666666666666664
+      ],
+      "bytes": 18704,
+      "firstFrameMs": 45.2972920000002,
+      "timings": {
+        "requestedRenderMode": "native",
+        "renderMode": "native",
+        "captureMs": 599.7765829999998,
+        "encodeMs": 605.0606250000001,
+        "checksumMs": 0.2836670000006052,
+        "totalMs": 606.7947089999998
+      }
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "candidate": "1.0-rc.2",
+  "date": "2026-12-28",
+  "linuxImage": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "runs": [
+    {
+      "scope": "macOS ARM64 preset corpus",
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "scope": "Linux ARM64 portable matrix",
+      "pass": 44,
+      "fail": 0,
+      "skipped": 4,
+      "cancelled": 0
+    },
+    {
+      "scope": "macOS ARM64 revised contract, playback, semantics and Linux input validation",
+      "pass": 29,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    },
+    {
+      "scope": "Linux ARM64 revised contract, playback, semantics and independent subtitle checks",
+      "pass": 32,
+      "fail": 0,
+      "skipped": 2,
+      "cancelled": 0
+    },
+    {
+      "scope": "macOS ARM64 independent subtitle checks",
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0
+    }
+  ],
+  "notes": [
+    "Runs overlap. Do not sum counts. Both preset runs started before the mix limit and explicit downgrade paths were added. The following contract runs cover those additions separately.",
+    "The first candidate rejected the new 0.1 volumeEnvelope field. Its schema remains frozen. The second candidate preserves this field.",
+    "The validator changed during verification. The new 512-key limit was isolated by reproducing the previous source hash without those six lines. Tests now exercise 512 and 513 keys.",
+    "A macOS binary failed the Linux header check. An inert ELF header failed both Linux quick CPU cases with zero skips. No working Linux ARM64 renderer was available."
+  ],
+  "comparedBrowserPresetsAndPoster": [
+    "valid-basic reels",
+    "valid-masks preview",
+    "native-transitions transition-gallery",
+    "native-renderer native-demo",
+    "quote-card square-card",
+    "quote-card story-card",
+    "quote-card transparent-card",
+    "visual-fixtures/fixed-frame golden-sequence",
+    "visual-fixtures/fixed-frame poster",
+    "transition-series transition-series",
+    "masks-text-motion masks-text-motion",
+    "motion-showcase motion-showcase",
+    "video-pip pip-landscape",
+    "basic-json instagram-reels-9x16",
+    "basic-json tiktok-9x16",
+    "basic-json youtube-shorts-9x16",
+    "basic-json facebook-reels-9x16",
+    "basic-json square-1x1",
+    "basic-json portrait-4x5",
+    "basic-json landscape-16x9",
+    "kavio-promo/generated kavio-instagram-reel-source"
+  ],
+  "declaredBrowserFramesPerDirection": 3465
+}

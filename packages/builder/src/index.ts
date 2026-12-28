@@ -30,6 +30,7 @@ export type Anchor =
   | { x: number; y: number };
 export type EasingName =
   | "linear"
+  | "hold"
   | "inQuad"
   | "outQuad"
   | "inOutQuad"
@@ -55,39 +56,7 @@ export type EasingName =
   | "inOutBounce"
   | `cubic-bezier(${number},${number},${number},${number})`;
 export type AnimatableProperty = "opacity" | "x" | "y" | "scale" | "rotation";
-export type TransitionType =
-  | "fade"
-  | "slide"
-  | "wipe"
-  | "crossfade"
-  | "zoom"
-  | "push"
-  | "spin"
-  | "rotate"
-  | "flip"
-  | "blurDissolve"
-  | "colorDissolve"
-  | "dip"
-  | "iris"
-  | "stretch"
-  | "squeeze"
-  | "clockWipe"
-  | "barWipe"
-  | "gridWipe"
-  | "tileReveal"
-  | "radialBlur"
-  | "zoomBlur"
-  | "bookFlip"
-  | "pageCurlLite"
-  | "skewSlide"
-  | "expandMask"
-  | "letterboxReveal"
-  | "filmFlash"
-  | "cameraWhip"
-  | "cover"
-  | "reveal"
-  | "diagonalWipe"
-  | "grayscaleDissolve";
+export type TransitionType = import("@kitsra/kavio-schema").KavioTransitionType;
 export type TransitionDirection = "up" | "down" | "left" | "right";
 export type TransitionAxis = "x" | "y";
 export type TransitionShape = "circle" | "diamond";
@@ -130,6 +99,7 @@ export interface AssetOptions {
 }
 
 export interface CommonLayerOptions {
+  blendMode?: AuthorValue;
   startFrame: number;
   durationFrames: number;
   x?: AuthorValue;
@@ -157,7 +127,10 @@ export interface VideoLayerOptions extends CommonLayerOptions {
   crop?: AuthorValue;
   muted?: boolean;
   volume?: number;
+  offsetFrames?: number;
   playbackRate?: number;
+  /** Play the sampled picture sequence backwards. Explicit audio tracks keep their own clocks. */
+  reverse?: boolean;
 }
 
 export type PictureInPicturePlacement = "top-left" | "top-right" | "bottom-left" | "bottom-right";
@@ -184,8 +157,9 @@ export interface TextLayerOptions extends CommonLayerOptions {
 }
 
 export interface ShapeLayerOptions extends CommonLayerOptions {
-  shape?: "rect";
+  shape?: "rect" | "circle";
   fill?: AuthorValue;
+  gradient?: AuthorValue;
   stroke?: AuthorValue;
   radius?: AuthorValue;
 }
@@ -203,6 +177,7 @@ export interface AudioOptions {
   startFrame?: number;
   durationFrames?: number;
   volume?: number;
+  volumeEnvelope?: Array<{frame:number; value:number}>;
   fadeInFrames?: number;
   fadeOutFrames?: number;
   [key: string]: AuthorValue;
@@ -1045,6 +1020,19 @@ export const layers = {
 } as const;
 
 export const transition = {
+  none(options: TransitionOptions = { durationFrames: 12 }): TransitionDefinition {
+    return transitionDefinition("none", options);
+  },
+  pushCut(options: TransitionOptions = { durationFrames: 12 }): TransitionDefinition {
+    return transitionDefinition("pushCut", options);
+  },
+  zoomInOut(options: TransitionOptions = { durationFrames: 12 }): TransitionDefinition {
+    return transitionDefinition("zoomInOut", options);
+  },
+  dreamyZoom(options: TransitionOptions = { durationFrames: 12 }): TransitionDefinition {
+    return transitionDefinition("dreamyZoom", options);
+  },
+
   fade(options: TransitionOptions): TransitionDefinition {
     return transitionDefinition("fade", options);
   },
@@ -1842,6 +1830,7 @@ export function keyframes(frames: readonly KeyframeInput[]): Keyframe[] {
 
 export const easing = {
   linear: "linear",
+  hold: "hold",
   inQuad: "inQuad",
   outQuad: "outQuad",
   inOutQuad: "inOutQuad",

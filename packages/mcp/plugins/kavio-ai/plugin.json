@@ -1,7 +1,7 @@
 {
   "name": "kavio-ai",
   "version": "0.1.0",
-  "description": "Author validated Kavio video templates from natural-language briefs.",
+  "description": "Edit recordings locally, revise transcript cuts, verify video exports and author Kavio templates.",
   "author": {
     "name": "Kitsra"
   },

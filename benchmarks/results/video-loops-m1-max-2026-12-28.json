@@ -1,0 +1,931 @@
+{
+  "fixture": "1080p30 2s generated B-frames with captions, 10-frame video repeat, continuous AAC track, CPU compositor, VideoToolbox encoder",
+  "crossDecoderLastExports": {
+    "frames": 60,
+    "ssim": 0.991117,
+    "psnrDb": 41.419508
+  },
+  "runs": {
+    "grid-software": {
+      "key": "1080p30-2s-single-bframes-loop10-videotoolbox-matched-software",
+      "nativeBinarySha256": "57a9e4546c65cbd876a4512199938fca1187e6be916af298f06496a9a6ac6a73",
+      "stats": {
+        "samples": 3,
+        "medianSeconds": 0.9086413749999992,
+        "madSeconds": 0.0037375839999985727,
+        "distinctHashes": 1,
+        "fidelity": {
+          "decodedMatch": true,
+          "nativeMatch": true,
+          "yuvMatch": true,
+          "review": false,
+          "firstDifference": null
+        },
+        "metrics": {
+          "firstFrameMs": {
+            "median": 92.26908399999957,
+            "mad": 1.8932090000016615
+          },
+          "captureMs": {
+            "median": 710.5589580000014,
+            "mad": 1.6683330000014394
+          },
+          "encodeMs": {
+            "median": 900.4502500000017,
+            "mad": 3.2136670000036247
+          },
+          "outputBytes": {
+            "median": 1922225,
+            "mad": 0
+          },
+          "videoBitrate": {
+            "median": 7482268,
+            "mad": 0
+          },
+          "peakRssKiB": {
+            "median": 450272,
+            "mad": 8848
+          },
+          "meanCpuPercent": {
+            "median": 142.70000000000002,
+            "mad": 10.799999999999983
+          },
+          "systemGpuPercent": null,
+          "maxStartDeltaMs": 0,
+          "maxDurationDriftMs": 0
+        }
+      },
+      "summary": {
+        "fixtureSha256": "76730673c2ede59674077eafd16b8e095a650c90dda00aa134f75a689ff8f6e7",
+        "hashNative": true,
+        "hashYuv": true,
+        "sampleResources": true,
+        "sampleGpu": false,
+        "cpu": "Apple M1 Max",
+        "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "height": 1080,
+        "fps": 30,
+        "seconds": 2,
+        "encoder": "videotoolbox",
+        "decoder": "software",
+        "matched": true,
+        "pip": false,
+        "reverse": false,
+        "loopFrames": 10,
+        "bframes": true,
+        "synthetic": true,
+        "isolated": true,
+        "excluded": 0,
+        "prefetch": false,
+        "identicalYuvFrames": true,
+        "identicalNativeFrames": true,
+        "identicalDecodedFrames": true,
+        "median": 0.9086413749999992,
+        "mad": 0.0037375839999985727,
+        "min": 0.9049037910000006,
+        "max": 0.9285180000000001,
+        "throughput": 66.03265232116472
+      },
+      "rows": [
+        {
+          "round": 0,
+          "prefetch": false,
+          "decodedHash": "SHA256=89b9ead33f719f18ccb0247642bd316da71cf6bd6ffb8d9d67cbcb028b9dce6d",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "62965b006113d0abe48b20aefb01b9e36e9c1f65839933b6f78d303ab5cfc0f5",
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "1983c629aa464b74a5f5ed067715c627c18b9d9ee92898350c1c76e1aa54ffc5",
+          "samples": 2,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 200528,
+            "native": 97056,
+            "ffmpegChild": 153232,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 200528,
+            "native": 97056,
+            "ffmpegChild": 153232,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 450816,
+          "sampledMeanCpuPercent": 90.3,
+          "warmup": true,
+          "wall": 1.322435042000001,
+          "fps": 45.37084854410562,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1922225,
+          "videoBitrate": 7482268,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 1166.6951670000017,
+            "encodeMs": 1311.3502910000025,
+            "checksumMs": 2.11158400000204,
+            "totalMs": 1321.4880410000005
+          },
+          "native": {
+            "videoDecoder": "software",
+            "compositor": "cpu",
+            "firstFrameMs": 500.14966600000116,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 1,
+          "prefetch": false,
+          "decodedHash": "SHA256=89b9ead33f719f18ccb0247642bd316da71cf6bd6ffb8d9d67cbcb028b9dce6d",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "62965b006113d0abe48b20aefb01b9e36e9c1f65839933b6f78d303ab5cfc0f5",
+          "yuvVsWarmup": {
+            "changed": 0,
+            "first": null,
+            "last": null
+          },
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "1983c629aa464b74a5f5ed067715c627c18b9d9ee92898350c1c76e1aa54ffc5",
+          "samples": 1,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 206160,
+            "native": 95424,
+            "ffmpegChild": 139840,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 206160,
+            "native": 95424,
+            "ffmpegChild": 139840,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 441424,
+          "sampledMeanCpuPercent": 142.70000000000002,
+          "warmup": false,
+          "wall": 0.9285180000000001,
+          "fps": 64.61910269913992,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1922225,
+          "videoBitrate": 7482268,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 735.5255419999994,
+            "encodeMs": 920.9938750000001,
+            "checksumMs": 1.5028330000022834,
+            "totalMs": 928.1593749999993
+          },
+          "native": {
+            "videoDecoder": "software",
+            "compositor": "cpu",
+            "firstFrameMs": 110.27483299999949,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 2,
+          "prefetch": false,
+          "decodedHash": "SHA256=89b9ead33f719f18ccb0247642bd316da71cf6bd6ffb8d9d67cbcb028b9dce6d",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "62965b006113d0abe48b20aefb01b9e36e9c1f65839933b6f78d303ab5cfc0f5",
+          "yuvVsWarmup": {
+            "changed": 0,
+            "first": null,
+            "last": null
+          },
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "1983c629aa464b74a5f5ed067715c627c18b9d9ee92898350c1c76e1aa54ffc5",
+          "samples": 1,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 211040,
+            "native": 95456,
+            "ffmpegChild": 143776,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 211040,
+            "native": 95456,
+            "ffmpegChild": 143776,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 450272,
+          "sampledMeanCpuPercent": 153.5,
+          "warmup": false,
+          "wall": 0.9049037910000006,
+          "fps": 66.30539135402954,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1922225,
+          "videoBitrate": 7482268,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 708.890625,
+            "encodeMs": 897.2365829999981,
+            "checksumMs": 1.8835830000025453,
+            "totalMs": 904.6022499999999
+          },
+          "native": {
+            "videoDecoder": "software",
+            "compositor": "cpu",
+            "firstFrameMs": 90.3758749999979,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 3,
+          "prefetch": false,
+          "decodedHash": "SHA256=89b9ead33f719f18ccb0247642bd316da71cf6bd6ffb8d9d67cbcb028b9dce6d",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "62965b006113d0abe48b20aefb01b9e36e9c1f65839933b6f78d303ab5cfc0f5",
+          "yuvVsWarmup": {
+            "changed": 0,
+            "first": null,
+            "last": null
+          },
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "1983c629aa464b74a5f5ed067715c627c18b9d9ee92898350c1c76e1aa54ffc5",
+          "samples": 1,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 220144,
+            "native": 98384,
+            "ffmpegChild": 148336,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 220144,
+            "native": 98384,
+            "ffmpegChild": 148336,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 466864,
+          "sampledMeanCpuPercent": 123.5,
+          "warmup": false,
+          "wall": 0.9086413749999992,
+          "fps": 66.03265232116472,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1922225,
+          "videoBitrate": 7482268,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 710.5589580000014,
+            "encodeMs": 900.4502500000017,
+            "checksumMs": 2.0450000000018917,
+            "totalMs": 908.3410000000003
+          },
+          "native": {
+            "videoDecoder": "software",
+            "compositor": "cpu",
+            "firstFrameMs": 92.26908399999957,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        }
+      ]
+    },
+    "grid-videotoolbox": {
+      "key": "1080p30-2s-single-bframes-loop10-videotoolbox-matched-videotoolbox",
+      "nativeBinarySha256": "57a9e4546c65cbd876a4512199938fca1187e6be916af298f06496a9a6ac6a73",
+      "decoderHelperSha256": "b453a10856f44fcb9030631dafc0c888cb5508820bce80377bbc271a6f6401ee",
+      "stats": {
+        "samples": 3,
+        "medianSeconds": 1.046811834,
+        "madSeconds": 0.000598666999999331,
+        "distinctHashes": 1,
+        "fidelity": {
+          "decodedMatch": true,
+          "nativeMatch": true,
+          "yuvMatch": true,
+          "review": false,
+          "firstDifference": null
+        },
+        "metrics": {
+          "firstFrameMs": {
+            "median": 206.29954199999884,
+            "mad": 1.33733299999858
+          },
+          "captureMs": {
+            "median": 844.630416,
+            "mad": 9.517541999999594
+          },
+          "encodeMs": {
+            "median": 1039.2759999999998,
+            "mad": 0.6019580000001952
+          },
+          "outputBytes": {
+            "median": 1921010,
+            "mad": 0
+          },
+          "videoBitrate": {
+            "median": 7477408,
+            "mad": 0
+          },
+          "peakRssKiB": {
+            "median": 409680,
+            "mad": 560
+          },
+          "meanCpuPercent": {
+            "median": 56.00000000000001,
+            "mad": 19.20000000000001
+          },
+          "systemGpuPercent": null,
+          "maxStartDeltaMs": 0,
+          "maxDurationDriftMs": 0
+        }
+      },
+      "summary": {
+        "fixtureSha256": "76730673c2ede59674077eafd16b8e095a650c90dda00aa134f75a689ff8f6e7",
+        "hashNative": true,
+        "hashYuv": true,
+        "sampleResources": true,
+        "sampleGpu": false,
+        "cpu": "Apple M1 Max",
+        "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "height": 1080,
+        "fps": 30,
+        "seconds": 2,
+        "encoder": "videotoolbox",
+        "decoder": "videotoolbox",
+        "matched": true,
+        "pip": false,
+        "reverse": false,
+        "loopFrames": 10,
+        "bframes": true,
+        "decoderHelper": "kavio-vt-decode",
+        "synthetic": true,
+        "isolated": true,
+        "excluded": 0,
+        "prefetch": false,
+        "identicalYuvFrames": true,
+        "identicalNativeFrames": true,
+        "identicalDecodedFrames": true,
+        "median": 1.046811834,
+        "mad": 0.000598666999999331,
+        "min": 1.0462131670000008,
+        "max": 1.0485462499999993,
+        "throughput": 57.31689120358186
+      },
+      "rows": [
+        {
+          "round": 0,
+          "prefetch": false,
+          "decodedHash": "SHA256=afed425906e5b7e4f9eb04d72ab87486d4047c68f59c619c2cd39783816b7708",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "c3d0f0fef090f2041433b76bbf29b44138128cdcbe76e567dec44c0efee487ea",
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "068cf32857b67c812c4ce17407bf6aa8acc25ceda9e4f3195c3a3f9eeae85290",
+          "samples": 1,
+          "failedSamples": 1,
+          "rssAtPeakKiB": {
+            "runner": 142496,
+            "native": 95456,
+            "ffmpegChild": 121616,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 142496,
+            "native": 95456,
+            "ffmpegChild": 121616,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 359568,
+          "sampledMeanCpuPercent": 48.60000000000001,
+          "warmup": true,
+          "wall": 1.048453458,
+          "fps": 57.22714684393745,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1921010,
+          "videoBitrate": 7477408,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 829.9360419999998,
+            "encodeMs": 1037.7980000000002,
+            "checksumMs": 1.9117920000003323,
+            "totalMs": 1047.3650000000002
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 205.4040829999999,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 1,
+          "prefetch": false,
+          "decodedHash": "SHA256=afed425906e5b7e4f9eb04d72ab87486d4047c68f59c619c2cd39783816b7708",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "c3d0f0fef090f2041433b76bbf29b44138128cdcbe76e567dec44c0efee487ea",
+          "yuvVsWarmup": {
+            "changed": 0,
+            "first": null,
+            "last": null
+          },
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "068cf32857b67c812c4ce17407bf6aa8acc25ceda9e4f3195c3a3f9eeae85290",
+          "samples": 1,
+          "failedSamples": 1,
+          "rssAtPeakKiB": {
+            "runner": 168640,
+            "native": 96880,
+            "ffmpegChild": 124640,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 168640,
+            "native": 96880,
+            "ffmpegChild": 124640,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 390160,
+          "sampledMeanCpuPercent": 78.9,
+          "warmup": false,
+          "wall": 1.0462131670000008,
+          "fps": 57.34968923402964,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1921010,
+          "videoBitrate": 7477408,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 844.630416,
+            "encodeMs": 1038.6740419999996,
+            "checksumMs": 1.221708000000035,
+            "totalMs": 1045.733875
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 204.96220900000026,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 2,
+          "prefetch": false,
+          "decodedHash": "SHA256=afed425906e5b7e4f9eb04d72ab87486d4047c68f59c619c2cd39783816b7708",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "c3d0f0fef090f2041433b76bbf29b44138128cdcbe76e567dec44c0efee487ea",
+          "yuvVsWarmup": {
+            "changed": 0,
+            "first": null,
+            "last": null
+          },
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "068cf32857b67c812c4ce17407bf6aa8acc25ceda9e4f3195c3a3f9eeae85290",
+          "samples": 1,
+          "failedSamples": 1,
+          "rssAtPeakKiB": {
+            "runner": 185088,
+            "native": 95488,
+            "ffmpegChild": 129664,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 185088,
+            "native": 95488,
+            "ffmpegChild": 129664,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 410240,
+          "sampledMeanCpuPercent": 56.00000000000001,
+          "warmup": false,
+          "wall": 1.046811834,
+          "fps": 57.31689120358186,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1921010,
+          "videoBitrate": 7477408,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 820.27225,
+            "encodeMs": 1039.2759999999998,
+            "checksumMs": 1.2704169999997248,
+            "totalMs": 1046.331333
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 209.3859169999996,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 3,
+          "prefetch": false,
+          "decodedHash": "SHA256=afed425906e5b7e4f9eb04d72ab87486d4047c68f59c619c2cd39783816b7708",
+          "yuvFrames": 60,
+          "yuvFrameHashesSha256": "c3d0f0fef090f2041433b76bbf29b44138128cdcbe76e567dec44c0efee487ea",
+          "yuvVsWarmup": {
+            "changed": 0,
+            "first": null,
+            "last": null
+          },
+          "nativeRgbBytes": 373248000,
+          "nativeRgbSha256": "068cf32857b67c812c4ce17407bf6aa8acc25ceda9e4f3195c3a3f9eeae85290",
+          "samples": 1,
+          "failedSamples": 1,
+          "rssAtPeakKiB": {
+            "runner": 186592,
+            "native": 96928,
+            "ffmpegChild": 126160,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "independentRolePeaksKiB": {
+            "runner": 186592,
+            "native": 96928,
+            "ffmpegChild": 126160,
+            "ffmpegNested": 0,
+            "other": 0
+          },
+          "sampledPeakRssKiB": 409680,
+          "sampledMeanCpuPercent": 36.8,
+          "warmup": false,
+          "wall": 1.0485462499999993,
+          "fps": 57.222082478479166,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1921010,
+          "videoBitrate": 7477408,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 854.1479579999996,
+            "encodeMs": 1041.386042,
+            "checksumMs": 1.387083999999959,
+            "totalMs": 1048.0672919999997
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 206.29954199999884,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        }
+      ]
+    },
+    "reverse-control": {
+      "key": "1080p30-2s-single-reverse-bframes-videotoolbox-matched-videotoolbox",
+      "nativeBinarySha256": "af46e69579ef87dfca8311afbf2548106e9fc2de5058d30701e3e7b8a9910ce6",
+      "decoderHelperSha256": "b453a10856f44fcb9030631dafc0c888cb5508820bce80377bbc271a6f6401ee",
+      "stats": {
+        "samples": 3,
+        "medianSeconds": 1.456775375,
+        "madSeconds": 0.008860166999999697,
+        "distinctHashes": 1,
+        "fidelity": {
+          "decodedMatch": true,
+          "nativeMatch": null,
+          "review": false,
+          "firstDifference": null
+        },
+        "metrics": {
+          "firstFrameMs": {
+            "median": 382.00754099999995,
+            "mad": 1.1840430000002016
+          },
+          "captureMs": {
+            "median": 1440.234125,
+            "mad": 5.109166999999616
+          },
+          "encodeMs": {
+            "median": 1448.543541,
+            "mad": 4.128749000000425
+          },
+          "outputBytes": {
+            "median": 1936368,
+            "mad": 0
+          },
+          "videoBitrate": {
+            "median": 7538840,
+            "mad": 0
+          },
+          "peakRssKiB": {
+            "median": 473792,
+            "mad": 480
+          },
+          "meanCpuPercent": {
+            "median": 55.8,
+            "mad": 0.8000000000000114
+          },
+          "systemGpuPercent": null,
+          "maxStartDeltaMs": 0,
+          "maxDurationDriftMs": 0
+        }
+      },
+      "regression": {
+        "previous": {
+          "samples": 3,
+          "medianSeconds": 1.5495139170000003,
+          "madSeconds": 0.018020582999999535,
+          "distinctHashes": 1
+        },
+        "current": {
+          "samples": 3,
+          "medianSeconds": 1.456775375,
+          "madSeconds": 0.008860166999999697,
+          "distinctHashes": 1
+        },
+        "fidelity": {
+          "decodedMatch": true,
+          "nativeMatch": null,
+          "review": false,
+          "firstDifference": null
+        },
+        "regressionPercent": -5.985008652232726,
+        "investigate": false
+      },
+      "summary": {
+        "fixtureSha256": "1555037851f041f2a1d47601e72f1f2f76eb7621130158af5d1ac269672ec99b",
+        "hashNative": false,
+        "hashYuv": false,
+        "sampleResources": true,
+        "sampleGpu": false,
+        "cpu": "Apple M1 Max",
+        "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "height": 1080,
+        "fps": 30,
+        "seconds": 2,
+        "encoder": "videotoolbox",
+        "decoder": "videotoolbox",
+        "matched": true,
+        "pip": false,
+        "reverse": true,
+        "bframes": true,
+        "decoderHelper": "kavio-vt-decode",
+        "synthetic": true,
+        "isolated": true,
+        "excluded": 0,
+        "prefetch": false,
+        "identicalDecodedFrames": true,
+        "median": 1.456775375,
+        "mad": 0.008860166999999697,
+        "min": 1.4479152080000004,
+        "max": 1.5133324999999986,
+        "throughput": 41.18685765126967
+      },
+      "rows": [
+        {
+          "round": 0,
+          "prefetch": false,
+          "decodedHash": "SHA256=ae57c746e418a3286bda55f01a30df36abf5ca0c15bf91b5c8cae18a1c943832",
+          "samples": 2,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 155552,
+            "native": 144368,
+            "ffmpegChild": 112544,
+            "ffmpegNested": 0,
+            "other": 17488
+          },
+          "independentRolePeaksKiB": {
+            "runner": 155552,
+            "native": 144368,
+            "ffmpegChild": 112544,
+            "ffmpegNested": 0,
+            "other": 17488
+          },
+          "sampledPeakRssKiB": 429952,
+          "sampledMeanCpuPercent": 62.699999999999996,
+          "warmup": true,
+          "wall": 1.52002525,
+          "fps": 39.47302849080961,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1936368,
+          "videoBitrate": 7538840,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 1501.6402910000002,
+            "encodeMs": 1508.7052090000002,
+            "checksumMs": 2.0354999999999563,
+            "totalMs": 1519.08925
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 413.47562500000004,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 1,
+          "prefetch": false,
+          "decodedHash": "SHA256=ae57c746e418a3286bda55f01a30df36abf5ca0c15bf91b5c8cae18a1c943832",
+          "samples": 2,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 194224,
+            "native": 145808,
+            "ffmpegChild": 115744,
+            "ffmpegNested": 0,
+            "other": 17536
+          },
+          "independentRolePeaksKiB": {
+            "runner": 194224,
+            "native": 145808,
+            "ffmpegChild": 115744,
+            "ffmpegNested": 0,
+            "other": 17536
+          },
+          "sampledPeakRssKiB": 473312,
+          "sampledMeanCpuPercent": 45.55,
+          "warmup": false,
+          "wall": 1.456775375,
+          "fps": 41.18685765126967,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1936368,
+          "videoBitrate": 7538840,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 1440.234125,
+            "encodeMs": 1448.543541,
+            "checksumMs": 1.2307920000002923,
+            "totalMs": 1456.6861250000002
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 382.00754099999995,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 2,
+          "prefetch": false,
+          "decodedHash": "SHA256=ae57c746e418a3286bda55f01a30df36abf5ca0c15bf91b5c8cae18a1c943832",
+          "samples": 2,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 195360,
+            "native": 145712,
+            "ffmpegChild": 115168,
+            "ffmpegNested": 0,
+            "other": 17552
+          },
+          "independentRolePeaksKiB": {
+            "runner": 195360,
+            "native": 145712,
+            "ffmpegChild": 115168,
+            "ffmpegNested": 0,
+            "other": 17552
+          },
+          "sampledPeakRssKiB": 473792,
+          "sampledMeanCpuPercent": 55.8,
+          "warmup": false,
+          "wall": 1.4479152080000004,
+          "fps": 41.43889066741537,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1936368,
+          "videoBitrate": 7538840,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 1435.1249580000003,
+            "encodeMs": 1444.4147919999996,
+            "checksumMs": 1.9102090000014869,
+            "totalMs": 1447.6169160000009
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 377.8734999999997,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        },
+        {
+          "round": 3,
+          "prefetch": false,
+          "decodedHash": "SHA256=ae57c746e418a3286bda55f01a30df36abf5ca0c15bf91b5c8cae18a1c943832",
+          "samples": 2,
+          "failedSamples": 0,
+          "rssAtPeakKiB": {
+            "runner": 197424,
+            "native": 147168,
+            "ffmpegChild": 119520,
+            "ffmpegNested": 0,
+            "other": 17520
+          },
+          "independentRolePeaksKiB": {
+            "runner": 197424,
+            "native": 147168,
+            "ffmpegChild": 119520,
+            "ffmpegNested": 0,
+            "other": 17520
+          },
+          "sampledPeakRssKiB": 481632,
+          "sampledMeanCpuPercent": 56.60000000000001,
+          "warmup": false,
+          "wall": 1.5133324999999986,
+          "fps": 39.64759892488931,
+          "startDeltaMs": 0,
+          "durationDriftMs": 0,
+          "decodedFrames": 60,
+          "bytes": 1936368,
+          "videoBitrate": 7538840,
+          "timings": {
+            "requestedRenderMode": "native",
+            "backendReason": "Explicitly selected native.",
+            "renderMode": "native",
+            "captureMs": 1483.6814589999994,
+            "encodeMs": 1503.304209,
+            "checksumMs": 2.060250000000451,
+            "totalMs": 1513.0218749999985
+          },
+          "native": {
+            "videoDecoder": "videotoolbox",
+            "compositor": "cpu",
+            "firstFrameMs": 383.19158400000015,
+            "protocol": 2,
+            "filmcraftRevision": "f03e21556d8e3a7155b91892d958debd5255d7af",
+            "rasterizations": 2,
+            "composites": 60
+          }
+        }
+      ]
+    }
+  }
+}

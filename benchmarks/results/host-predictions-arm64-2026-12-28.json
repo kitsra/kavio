@@ -1,0 +1,1221 @@
+{
+  "packed": {
+    "skillSha256": "9177e14bb7799793dc6421196252a9463e54b8bf21cfb491eac5d7eb423e5d1a",
+    "inventory": [
+      {
+        "name": "schema",
+        "file": "kitsra-kavio-schema-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 7,
+        "sha256": "32836e7e0948be9af9c79403061c235246fd1648e98f03d939588d801031f400"
+      },
+      {
+        "name": "core",
+        "file": "kitsra-kavio-core-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 6,
+        "sha256": "5f93650bc7ef1f4e293aa243341813724323fc31911d6fd51dd948cf2e58afac"
+      },
+      {
+        "name": "builder",
+        "file": "kitsra-kavio-builder-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 6,
+        "sha256": "a0478dffc865d054febf4b30c619512399b0ac383c7425a68f950b912a1b9753"
+      },
+      {
+        "name": "browser-renderer",
+        "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 6,
+        "sha256": "ddcc545124a4d3ea887807ce02fc66b172373d3b297c9604a239a4080f01e175"
+      },
+      {
+        "name": "render-worker",
+        "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 6,
+        "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+      },
+      {
+        "name": "ffmpeg",
+        "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 6,
+        "sha256": "090ff1d10079a5546102a1b0d19fe19f677ba6dbe29d9087b72a898801bb16ad"
+      },
+      {
+        "name": "render",
+        "file": "kitsra-kavio-render-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 116,
+        "sha256": "ae4f0983e893dd796174811620696f7f399663b31af44dcd27d46c62efd4980a"
+      },
+      {
+        "name": "cli",
+        "file": "kitsra-kavio-cli-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 27,
+        "sha256": "1fd09184f36a5075ec52ef2b9ae69429543172214e3f5dd8a2067d67d447cc07"
+      },
+      {
+        "name": "mcp",
+        "file": "kitsra-kavio-mcp-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 50,
+        "sha256": "86f1cb9071acd08b52ffc55b5e84d7f2bcab859c155cac85a91dc517ee2f3a84"
+      }
+    ],
+    "pythonSha256": "b02829be46af3e896f9bded74a73b5ab9cd597015bbb960641077a6e24395838",
+    "hostSmokeCalls": {
+      "codex": 24,
+      "claude": 24
+    },
+    "comparison": {
+      "frames": 30,
+      "worstFrameMeanLumaError": 0.22609375,
+      "samples": 48000,
+      "relativeAudioRmsError": 0.008779118216485096
+    },
+    "consumers": [
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "node": "v25.2.1",
+        "tools": 33,
+        "python": {
+          "version": "3.9.6",
+          "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+          "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f"
+        }
+      },
+      {
+        "platform": "linux",
+        "arch": "arm64",
+        "node": "v24.15.0",
+        "tools": 33,
+        "python": {
+          "version": "3.12.3",
+          "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+          "excerptRevision": "70b26b8e9c390a048c6f18dc79a76493bdefe432098519b27e212d187c5ba51f"
+        }
+      }
+    ]
+  },
+  "date": "2026-12-28",
+  "platform": "darwin",
+  "arch": "arm64",
+  "node": "v25.2.1",
+  "scope": "Fixed choices using one installed local model across both clients. Synthetic media. No provider inference. Failed runs stop before later tasks. Durations include contention and are not latency benchmarks.",
+  "cost": null,
+  "finalSha256": {
+    "benchmarks/agent-editing/host-predictions.mjs": "f5d4dc877b9a1aca30242bec91eb42ad4597b4f42b4515625321d2b36749bc53",
+    "benchmarks/agent-editing/local-planner.mjs": "fd9fa750fd7d66a6d57e79e28adf9b037debedf62ebbe69667158d90c470cb07",
+    "scripts/editor-host-loop.mjs": "25a9edef00680d280021fb65a65e5d3d6e7bbd0e282345bd8043acac9276e624",
+    "scripts/editor-claude-transport.mjs": "45ef1b4feddfcadb68ab8d7ee147f85b8cf0e9f6ffb9911832cbce83fbe9a5d5",
+    "scripts/verify-editor-mcp-hosts.mjs": "605d915f7f0a5d2d4c08dc880737bbf642b325fb3c8110cdccc56600a1ee6a94",
+    "packages/mcp/plugins/kavio-ai/skills/kavio-ai/SKILL.md": "9177e14bb7799793dc6421196252a9463e54b8bf21cfb491eac5d7eb423e5d1a"
+  },
+  "standaloneDevelopment": [
+    {
+      "think": false,
+      "mode": "standalone catalog and synthetic time ranges, no host dispatch",
+      "rows": [
+        {
+          "task": "limited-path",
+          "status": "failed",
+          "inputTokens": 162,
+          "outputTokens": 25,
+          "reason": "diagnosis",
+          "elapsedMs": 5060
+        },
+        {
+          "task": "initial",
+          "status": "failed",
+          "inputTokens": 1428,
+          "outputTokens": 66,
+          "steps": [
+            "doctor_edit",
+            "ingest_edit",
+            "inspect_edit",
+            "plan_edit",
+            "checkout_edit",
+            "render_edit",
+            "storyboard_edit"
+          ],
+          "op": "trim_scene",
+          "start": 0.5,
+          "end": 2.5,
+          "reason": "workflow",
+          "elapsedMs": 3299
+        },
+        {
+          "task": "revision",
+          "status": "failed",
+          "inputTokens": 1429,
+          "outputTokens": 58,
+          "steps": [
+            "checkout_edit",
+            "plan_edit",
+            "storyboard_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "op": "trim_scene",
+          "start": 0.5,
+          "end": 2.5,
+          "reason": "workflow",
+          "elapsedMs": 2755
+        }
+      ]
+    },
+    {
+      "think": true,
+      "mode": "standalone catalog and synthetic time ranges, no host dispatch",
+      "rows": [
+        {
+          "task": "limited-path",
+          "status": "failed",
+          "inputTokens": 169,
+          "outputTokens": 676,
+          "reason": "diagnosis",
+          "elapsedMs": 14786
+        },
+        {
+          "task": "initial",
+          "status": "failed",
+          "inputTokens": 1435,
+          "outputTokens": 691,
+          "steps": [
+            "doctor_edit",
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "op": "trim_scene",
+          "start": 0.5,
+          "end": 3,
+          "reason": "workflow",
+          "elapsedMs": 19151
+        },
+        {
+          "task": "revision",
+          "status": "failed",
+          "inputTokens": 1436,
+          "outputTokens": 709,
+          "steps": [
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "storyboard_edit"
+          ],
+          "op": "set_scene_range",
+          "start": 0,
+          "end": 2.5,
+          "reason": "workflow",
+          "elapsedMs": 19934
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "configuration": "Original MCP skill paragraph. Evaluator incorrectly required inspection immediately after ingest returned the inspection.",
+      "hosts": {
+        "codex": {
+          "version": "codex-cli 0.174.0",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "failed",
+                "inputTokens": 1654,
+                "outputTokens": 1195,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "reason": "workflow",
+                "elapsedMs": 32279
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          }
+        },
+        "claude": {
+          "version": "2.1.295 (Claude Code)",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "failed",
+                "inputTokens": 1654,
+                "outputTokens": 1195,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "reason": "workflow",
+                "elapsedMs": 31482
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Reused the inspection from ingest. Both clients rendered the initial cut. The model omitted revision inspection and export audit.",
+      "hosts": {
+        "codex": {
+          "version": "codex-cli 0.174.0",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "accepted",
+                "inputTokens": 1654,
+                "outputTokens": 1195,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "elapsedMs": 29487
+              },
+              {
+                "task": "limited-path",
+                "status": "accepted",
+                "inputTokens": 217,
+                "outputTokens": 1146,
+                "missing": [
+                  "ffmpeg",
+                  "ffprobe"
+                ],
+                "exportReady": false,
+                "action": "check_path",
+                "elapsedMs": 28773
+              },
+              {
+                "task": "revision",
+                "status": "failed",
+                "inputTokens": 1655,
+                "outputTokens": 719,
+                "steps": [
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "storyboard_edit"
+                ],
+                "op": "set_scene_range",
+                "start": 0,
+                "end": 2.5,
+                "reason": "workflow",
+                "elapsedMs": 18519
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          }
+        },
+        "claude": {
+          "version": "2.1.295 (Claude Code)",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "accepted",
+                "inputTokens": 1654,
+                "outputTokens": 1195,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "elapsedMs": 29206
+              },
+              {
+                "task": "limited-path",
+                "status": "accepted",
+                "inputTokens": 217,
+                "outputTokens": 1146,
+                "missing": [
+                  "ffmpeg",
+                  "ffprobe"
+                ],
+                "exportReady": false,
+                "action": "check_path",
+                "elapsedMs": 28757
+              },
+              {
+                "task": "revision",
+                "status": "failed",
+                "inputTokens": 1655,
+                "outputTokens": 719,
+                "steps": [
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "storyboard_edit"
+                ],
+                "op": "set_scene_range",
+                "start": 0,
+                "end": 2.5,
+                "reason": "workflow",
+                "elapsedMs": 41500
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          }
+        }
+      }
+    },
+    {
+      "configuration": "Updated skill with follow-up and verification guidance. Evaluator rejected an additional post-save inspection.",
+      "hosts": {
+        "codex": {
+          "version": "codex-cli 0.174.0",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "failed",
+                "inputTokens": 1788,
+                "outputTokens": 882,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "inspect_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "reason": "workflow",
+                "elapsedMs": 40023
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          },
+          "attempted": []
+        },
+        "claude": {
+          "version": "2.1.295 (Claude Code)",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "failed",
+                "inputTokens": 1788,
+                "outputTokens": 882,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "inspect_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "reason": "workflow",
+                "elapsedMs": 39254
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          },
+          "attempted": []
+        }
+      }
+    },
+    {
+      "configuration": "Executed optional post-save inspections and verified the saved revision and both source bounds. Evaluator rejected an extra readiness check before revision.",
+      "hosts": {
+        "codex": {
+          "version": "codex-cli 0.174.0",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "accepted",
+                "inputTokens": 1788,
+                "outputTokens": 882,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "inspect_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "elapsedMs": 21749
+              },
+              {
+                "task": "limited-path",
+                "status": "accepted",
+                "inputTokens": 217,
+                "outputTokens": 1146,
+                "missing": [
+                  "ffmpeg",
+                  "ffprobe"
+                ],
+                "exportReady": false,
+                "action": "check_path",
+                "elapsedMs": 29308
+              },
+              {
+                "task": "revision",
+                "status": "failed",
+                "inputTokens": 1834,
+                "outputTokens": 844,
+                "steps": [
+                  "doctor_edit",
+                  "inspect_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "set_scene_range",
+                "start": 0,
+                "end": 2.5,
+                "reason": "workflow",
+                "elapsedMs": 23486
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          },
+          "attempted": [
+            {
+              "tool": "doctor_edit",
+              "turn": 0,
+              "limited": true,
+              "error": false
+            },
+            {
+              "tool": "doctor_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "ingest_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "apply_edit",
+              "turn": 0,
+              "limited": false,
+              "error": true
+            },
+            {
+              "tool": "plan_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "apply_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "inspect_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "render_edit",
+              "turn": 0,
+              "limited": true,
+              "error": true
+            },
+            {
+              "tool": "render_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "audit_edit_export",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "storyboard_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            }
+          ]
+        },
+        "claude": {
+          "version": "2.1.295 (Claude Code)",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "accepted",
+                "inputTokens": 1788,
+                "outputTokens": 882,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "inspect_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "elapsedMs": 22104
+              },
+              {
+                "task": "limited-path",
+                "status": "accepted",
+                "inputTokens": 217,
+                "outputTokens": 1146,
+                "missing": [
+                  "ffmpeg",
+                  "ffprobe"
+                ],
+                "exportReady": false,
+                "action": "check_path",
+                "elapsedMs": 27770
+              },
+              {
+                "task": "revision",
+                "status": "failed",
+                "inputTokens": 1834,
+                "outputTokens": 844,
+                "steps": [
+                  "doctor_edit",
+                  "inspect_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "set_scene_range",
+                "start": 0,
+                "end": 2.5,
+                "reason": "workflow",
+                "elapsedMs": 18609
+              }
+            ],
+            "status": "failed",
+            "failure": "prediction"
+          },
+          "attempted": [
+            {
+              "tool": "doctor_edit",
+              "turn": 0,
+              "limited": true,
+              "error": false
+            },
+            {
+              "tool": "doctor_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "ingest_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "apply_edit",
+              "turn": 0,
+              "limited": false,
+              "error": true
+            },
+            {
+              "tool": "plan_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "apply_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "inspect_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "render_edit",
+              "turn": 0,
+              "limited": true,
+              "error": true
+            },
+            {
+              "tool": "render_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "audit_edit_export",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            },
+            {
+              "tool": "storyboard_edit",
+              "turn": 0,
+              "limited": false,
+              "error": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "configuration": "Execute and require success of optional readiness checks before inspecting the current revision.",
+      "hosts": {
+        "codex": {
+          "version": "codex-cli 0.174.0",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "accepted",
+                "inputTokens": 1788,
+                "outputTokens": 882,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "inspect_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "elapsedMs": 21016
+              },
+              {
+                "task": "limited-path",
+                "status": "accepted",
+                "inputTokens": 217,
+                "outputTokens": 1146,
+                "missing": [
+                  "ffmpeg",
+                  "ffprobe"
+                ],
+                "exportReady": false,
+                "action": "check_path",
+                "elapsedMs": 25371
+              },
+              {
+                "task": "revision",
+                "status": "accepted",
+                "inputTokens": 1834,
+                "outputTokens": 844,
+                "steps": [
+                  "doctor_edit",
+                  "inspect_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "set_scene_range",
+                "start": 0,
+                "end": 2.5,
+                "elapsedMs": 20452
+              }
+            ],
+            "status": "passed"
+          },
+          "edits": [
+            {
+              "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+              "firstFrame": 12,
+              "lastFrame": 71,
+              "frames": 60,
+              "backends": {
+                "ffmpeg-direct": 1,
+                "browser-overlay": 0
+              }
+            },
+            {
+              "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+              "firstFrame": 0,
+              "lastFrame": 59,
+              "frames": 60,
+              "backends": {
+                "ffmpeg-direct": 1,
+                "browser-overlay": 0
+              }
+            }
+          ],
+          "sourceAndProjectUnchanged": true,
+          "missingFfmpeg": {
+            "blocked": true,
+            "recoveryHint": true,
+            "exportAbsent": true
+          },
+          "calls": [
+            {
+              "tool": "doctor_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "doctor_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "ingest_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "INVALID_EDIT"
+            },
+            {
+              "tool": "plan_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "EDIT_FAILED"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit_export",
+              "code": "ok"
+            },
+            {
+              "tool": "storyboard_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "doctor_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "STALE_REVISION"
+            },
+            {
+              "tool": "plan_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit_export",
+              "code": "ok"
+            },
+            {
+              "tool": "storyboard_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_subtitles",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_subtitles",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_otio",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_otio",
+              "code": "ok"
+            },
+            {
+              "tool": "create_video_proxy",
+              "code": "MCP_INPUT_INVALID"
+            }
+          ]
+        },
+        "claude": {
+          "version": "2.1.295 (Claude Code)",
+          "tools": 33,
+          "prediction": {
+            "model": {
+              "name": "gemma4:latest",
+              "think": true,
+              "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+              "quantization": "Q4_K_M",
+              "ollama": "0.40.19"
+            },
+            "rows": [
+              {
+                "task": "initial",
+                "status": "accepted",
+                "inputTokens": 1788,
+                "outputTokens": 882,
+                "steps": [
+                  "doctor_edit",
+                  "ingest_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "inspect_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "trim_scene",
+                "start": 0.5,
+                "end": 3,
+                "elapsedMs": 22302
+              },
+              {
+                "task": "limited-path",
+                "status": "accepted",
+                "inputTokens": 217,
+                "outputTokens": 1146,
+                "missing": [
+                  "ffmpeg",
+                  "ffprobe"
+                ],
+                "exportReady": false,
+                "action": "check_path",
+                "elapsedMs": 27303
+              },
+              {
+                "task": "revision",
+                "status": "accepted",
+                "inputTokens": 1834,
+                "outputTokens": 844,
+                "steps": [
+                  "doctor_edit",
+                  "inspect_edit",
+                  "plan_edit",
+                  "apply_edit",
+                  "render_edit",
+                  "audit_edit_export",
+                  "storyboard_edit"
+                ],
+                "op": "set_scene_range",
+                "start": 0,
+                "end": 2.5,
+                "elapsedMs": 20960
+              }
+            ],
+            "status": "passed"
+          },
+          "edits": [
+            {
+              "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+              "firstFrame": 12,
+              "lastFrame": 71,
+              "frames": 60,
+              "backends": {
+                "ffmpeg-direct": 1,
+                "browser-overlay": 0
+              }
+            },
+            {
+              "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+              "firstFrame": 0,
+              "lastFrame": 59,
+              "frames": 60,
+              "backends": {
+                "ffmpeg-direct": 1,
+                "browser-overlay": 0
+              }
+            }
+          ],
+          "sourceAndProjectUnchanged": true,
+          "missingFfmpeg": {
+            "blocked": true,
+            "recoveryHint": true,
+            "exportAbsent": true
+          },
+          "calls": [
+            {
+              "tool": "doctor_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "doctor_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "ingest_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "INVALID_EDIT"
+            },
+            {
+              "tool": "plan_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "EDIT_FAILED"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit_export",
+              "code": "ok"
+            },
+            {
+              "tool": "storyboard_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "doctor_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "STALE_REVISION"
+            },
+            {
+              "tool": "plan_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit_export",
+              "code": "ok"
+            },
+            {
+              "tool": "storyboard_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_subtitles",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_subtitles",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_otio",
+              "code": "ok"
+            },
+            {
+              "tool": "convert_otio",
+              "code": "ok"
+            },
+            {
+              "tool": "create_video_proxy",
+              "code": "MCP_INPUT_INVALID"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "scripted": {
+    "codex": {
+      "controlCalls": 24,
+      "passed": 9,
+      "pending": 1,
+      "failed": 0
+    },
+    "claude": {
+      "controlCalls": 24,
+      "passed": 9,
+      "pending": 1,
+      "failed": 0
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "fixture": "Generated 640x360 color regions and gated tone, supplied boxes, turns and words",
+  "durationSeconds": 1800,
+  "output": "360x640 at 24 fps",
+  "checks": [
+    {
+      "label": "clip1",
+      "frames": 96,
+      "firstFrame": 0,
+      "lastFrame": 95,
+      "speakerSwitch": 48,
+      "pauseFrames": 12
+    },
+    {
+      "label": "clip2",
+      "frames": 96,
+      "firstFrame": 21600,
+      "lastFrame": 21695,
+      "speakerSwitch": 48,
+      "pauseFrames": 12
+    },
+    {
+      "label": "clip3",
+      "frames": 96,
+      "firstFrame": 43104,
+      "lastFrame": 43199,
+      "speakerSwitch": 48,
+      "pauseFrames": 12
+    },
+    {
+      "label": "short",
+      "frames": 72,
+      "firstFrame": 21612,
+      "lastFrame": 21683,
+      "speakerSwitch": 36,
+      "pauseFrames": 12
+    },
+    {
+      "label": "final",
+      "frames": 84,
+      "firstFrame": 21612,
+      "lastFrame": 21695,
+      "speakerSwitch": 36,
+      "pauseFrames": 12
+    }
+  ],
+  "changedCaptionPixels": 642,
+  "correctionAudioIdentical": true,
+  "originalArtifactsVerified": 9,
+  "reviewIssues": [],
+  "humanReview": "pending",
+  "attempts": [
+    "Initial runner rejected journal-only fields in a dry run after three renders. Separated the request shapes.",
+    "Five outputs verified against a repeating four-second frame counter. Replaced that counter to disambiguate distant seeks.",
+    "Absolute frame counter passed all five outputs. The measurements above are from this run."
+  ],
+  "negativeControl": "Replacing clip two with clip one failed on its first frame. Expected 21600 and observed 0."
+}

@@ -66,7 +66,7 @@ export function waitForStdout(spawned, pattern, timeoutMs = 5000) {
 }
 
 function spawnCliProcess(args, options = {}) {
-  const child = spawn(process.execPath, [resolve(packageRoot, "dist/index.js"), ...args], {
+  const child = spawn(process.execPath, [resolve(options.packageRoot ?? packageRoot, "dist/index.js"), ...args], {
     cwd: options.cwd ?? packageRoot,
     env: {
       ...process.env,

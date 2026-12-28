@@ -1,0 +1,401 @@
+{
+  "date": "2026-12-28",
+  "scope": "ARM64 local archive rehearsal using a bare Ubuntu 24.04.3 LTS first layer",
+  "donor": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+  "baseLayer": "sha256:09f933d26ff9abea427706eebde6a8c8537cfd0c77315e562f48474e5bc068d1",
+  "browser": {
+    "stage": "browser",
+    "clients": [
+      "cli",
+      "sdk",
+      "mcp-stdio"
+    ],
+    "node": "v24.15.0",
+    "arch": "arm64",
+    "workflows": {
+      "edit": {
+        "ready": true,
+        "blockers": []
+      },
+      "render-video": {
+        "ready": true,
+        "blockers": []
+      },
+      "render": {
+        "ready": true,
+        "blockers": []
+      }
+    },
+    "chromium": {
+      "id": "chromium",
+      "available": true,
+      "version": "141.0.7390.37",
+      "source": "environment",
+      "evidence": "captured-frame"
+    },
+    "cut": {
+      "revision": "795ee9792116196943de3c2a76dcfb279a1f45fbb31c35d1d34cf451639e0632",
+      "frames": 30,
+      "backends": {
+        "ffmpeg-direct": 0,
+        "browser-overlay": 1
+      },
+      "sha256": "40acc223fcba42cec32bc428d30472bc2be79e71d291eedbb6498772b8e1129d",
+      "comparison": {
+        "frames": 30,
+        "worstFrameMeanLumaError": 0.3474305555555556,
+        "samples": 48000,
+        "relativeAudioRmsError": 0
+      },
+      "cue": {
+        "firstFrame": 3,
+        "lastFrame": 17,
+        "minActivePixels": 71,
+        "maxInactivePixels": 0,
+        "matchingStereoSamples": 48128
+      }
+    }
+  },
+  "before": {
+    "stage": "before",
+    "clients": [
+      "cli",
+      "sdk",
+      "mcp-stdio"
+    ],
+    "node": "v24.15.0",
+    "arch": "arm64",
+    "workflows": {
+      "edit": {
+        "ready": false,
+        "blockers": [
+          "ffmpeg",
+          "ffprobe"
+        ]
+      },
+      "render-video": {
+        "ready": false,
+        "blockers": [
+          "ffmpeg",
+          "ffprobe",
+          "renderer"
+        ]
+      },
+      "render": {
+        "ready": false,
+        "blockers": [
+          "ffmpeg",
+          "ffprobe",
+          "renderer",
+          "chromium"
+        ]
+      }
+    }
+  },
+  "after": {
+    "stage": "after",
+    "clients": [
+      "cli",
+      "sdk",
+      "mcp-stdio"
+    ],
+    "node": "v24.15.0",
+    "arch": "arm64",
+    "workflows": {
+      "edit": {
+        "ready": true,
+        "blockers": []
+      },
+      "render-video": {
+        "ready": true,
+        "blockers": []
+      },
+      "render": {
+        "ready": false,
+        "blockers": [
+          "chromium"
+        ]
+      }
+    },
+    "checks": [
+      {
+        "id": "node",
+        "available": true,
+        "version": "24.15.0"
+      },
+      {
+        "id": "ffmpeg",
+        "available": true,
+        "version": "8.1.2",
+        "source": "PATH"
+      },
+      {
+        "id": "ffprobe",
+        "available": true,
+        "version": "8.1.2",
+        "source": "PATH"
+      },
+      {
+        "id": "renderer",
+        "available": true,
+        "source": "system",
+        "version": "8.1.2"
+      },
+      {
+        "id": "mp4",
+        "available": true,
+        "evidence": "decoded-h264-aac"
+      }
+    ],
+    "cuts": [
+      {
+        "folder": "silent",
+        "words": 0,
+        "frames": 30,
+        "revision": "4a51c0799f2cbb2f1bacebd88b8339d75fad1d135059d880f9cf8e612e7dbce0",
+        "sha256": "72990862ba245461ba4ff221b25ed00e0dbd4f364942fbefdf9fb966c790e201",
+        "comparison": {
+          "frames": 30,
+          "worstFrameMeanLumaError": 0,
+          "samples": 48000,
+          "relativeAudioRmsError": 0.008779118216485096
+        }
+      },
+      {
+        "folder": "timed",
+        "words": 1,
+        "frames": 30,
+        "revision": "64e4adf70c31e4c2f7a5828fc90188dbacf7f24ba835b87ed8277ded23b5846a",
+        "sha256": "72990862ba245461ba4ff221b25ed00e0dbd4f364942fbefdf9fb966c790e201",
+        "comparison": {
+          "frames": 30,
+          "worstFrameMeanLumaError": 0,
+          "samples": 48000,
+          "relativeAudioRmsError": 0.008779118216485096
+        }
+      }
+    ]
+  },
+  "replay": {
+    "baseSelection": [
+      "explicit image ID",
+      "from-donor"
+    ],
+    "removedTemporaryImages": [
+      "sha256:fc5a582a6e861055a04162918cae5de1be7c1ac30d8f863e5adee9ac599ccfa1",
+      "sha256:d3cfbecd7b7b37852479baab7bb4f85b93e25b79b1e4627534aeeee26d766f8b"
+    ],
+    "identicalStageResults": true,
+    "changedArchives": [
+      {
+        "name": "render",
+        "file": "kitsra-kavio-render-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 123,
+        "sha256": "4bd601e85f3679eecad693f64b5a5b04589721b03acf7bdabaa1c4415d98a8e8"
+      },
+      {
+        "name": "cli",
+        "file": "kitsra-kavio-cli-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 28,
+        "sha256": "794b999a1a41b701c16b8ee67da0b0790530f3c477e5abe1f269fa12010a56a7"
+      },
+      {
+        "name": "mcp",
+        "file": "kitsra-kavio-mcp-0.4.1.tgz",
+        "version": "0.4.1",
+        "files": 50,
+        "sha256": "e431272289594c86cc0073d599aa38d56f61ef4b00d926df8331d843c6bd2659"
+      }
+    ]
+  },
+  "inventory": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "38b33d8c2888047b87d0ee9cc5e1b5f25d91df2d3821dcda4be5e8f2ec012795"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "18b342d5f6a9e8cc4d061017beacef6cdf86daf775e0df2d0eff16d51b30cade"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "064f21dc97cd4923949265feb892d62e197b8d33d8776ad693375e2600d87db8"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "c84ee5fe2a16c51dc29e853206e5342cfd0c5e8e33f86ee31ce4e765770fe5a2"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "982fe5ef2ad43227bbb02b128ce0560020886ab9a027e03d0fb5d2574f55a26e"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 123,
+      "sha256": "e4a05b851489fe4cd52114ddf6fbfc621a0ab71bca441cceb844ee6890f3beac"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 27,
+      "sha256": "a3cdc19bd2dfca196ff2e41aa2033c1e27ffd5f32c3524e5e0221e3e2b04b635"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "dc4ec25a26df4980b149fd9e657ab5e951db96f0576da81e6d5d9d59939b97c0"
+    }
+  ],
+  "debianControl": "sha256:4e6b70dd6cbfc88c8157ba19aa3d9f9cce6ba4703576d55459e45efcbc9c5f5d",
+  "scriptedHosts": [
+    {
+      "version": "codex-cli 0.174.0",
+      "tools": 33,
+      "calls": 24
+    },
+    {
+      "version": "2.1.295 (Claude Code)",
+      "tools": 33,
+      "calls": 24
+    }
+  ],
+  "benchmarks": [
+    {
+      "platform": "darwin",
+      "python": "3.9.6",
+      "tasks": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "platform": "linux",
+      "python": "3.12.3",
+      "tasks": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "verifierTests": 8,
+  "limitations": [
+    "Debian 12 could not load the Ubuntu browser libraries with its system libc. A manual loader test failed to launch Chromium subprocesses. Debian is qualified here for direct export only.",
+    "Local extracted archives and existing third-party dependencies. No registry install or independent macOS provisioning.",
+    "The browser comparison uses the pre-provisioned Linux image. The caption timing comparison uses the direct cut in the same guest.",
+    "Host decisions were scripted. Task 05 requires human listening review."
+  ],
+  "integratedMacSnapshot": {
+    "scope": "Subsequent private source snapshot on macOS ARM64. Includes the eight verifier tests and short migration checks. Excludes the long preset corpus.",
+    "tests": 609,
+    "pass": 609,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  }
+}

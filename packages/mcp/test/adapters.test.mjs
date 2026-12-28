@@ -36,3 +36,23 @@ test("anthropic retains additionalProperties (not sanitized)", () => {
   const json = JSON.stringify(toAnthropicTools(tools));
   assert.ok(json.includes("additionalProperties"), "anthropic keeps the original JSON Schema");
 });
+
+test("every planning and writing adapter describes the same nullable scene audio controls",()=>{
+  for (const name of ["plan_edit","apply_edit","commit_edit"]) {
+    const schemas=[
+      toAnthropicTools(tools).find(t=>t.name===name).input_schema,
+      toOpenAITools(tools).find(t=>t.function.name===name).function.parameters,
+      toGeminiTools(tools)[0].functionDeclarations.find(t=>t.name===name).parameters
+    ];
+    for (const schema of schemas) {
+      const fields=schema.properties.operations.items.properties;
+      assert.ok(fields.op.enum.includes("set_scene_audio"));
+      const controls=fields.controls.properties;
+      assert.deepEqual(Object.keys(controls).sort(),["audioEnvelope","audioGain","audioMuted","audioPan"]);
+      for (const field of Object.values(controls)) assert.ok(field.anyOf.some(x=>x.type==="null"));
+      assert.equal(controls.audioEnvelope.anyOf[0].maxItems,64);
+      assert.equal(controls.audioPan.anyOf[0].minimum,-1);
+      assert.equal(controls.audioGain.anyOf[0].minimum,0);
+    }
+  }
+});

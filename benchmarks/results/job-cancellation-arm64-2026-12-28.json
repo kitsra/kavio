@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local development snapshot. The Linux subset overlaps the host suite. No live tenant data or public service.",
+  "macOS": {
+    "tests": 30,
+    "pass": 30,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "command": "node --test experiments/isolated-jobs/*.test.mjs",
+    "dockerEnabled": true
+  },
+  "linux": {
+    "tests": 16,
+    "pass": 16,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "arch": "arm64",
+    "node": "v24.15.0",
+    "network": "none",
+    "suites": [
+      "cancellation",
+      "handler",
+      "usage"
+    ]
+  },
+  "regression": "Before the fix, killing the supervisor from its abort listener yielded a retryable failed job. Both platforms now recover it as cancelled, meter only 200 byte-ms and retry the unrelated tenant exactly once.",
+  "staging": "The host worker process used a regular file as TMPDIR. Docker returned all 21 expected frames and matching tone windows.",
+  "limitations": [
+    "Synthetic local media",
+    "No distributed lease",
+    "No guarantee of physical erasure or backup deletion",
+    "No provider billing reconciliation"
+  ],
+  "profile": {
+    "version": 1,
+    "image": "sha256:bc526499c6f17854227e39032c94939e823d52d13015fafcc8c77824e6611f17",
+    "platform": "darwin",
+    "arch": "arm64",
+    "node": "v25.2.1",
+    "workload": "Two parallel 320x180 synthetic 24 fps MP4 jobs. Both outputs verified frame by frame and tone by tone.",
+    "assumptions": "Illustrative rates per worker second, retained GiB-hour and GiB read. No currency, egress or CPU utilization measurement.",
+    "policy": {
+      "microsPerSecond": 10,
+      "microsPerGiBHour": 100,
+      "microsPerGiBRead": 200
+    },
+    "capacity": {
+      "empty": {
+        "incrementalReclaim": true,
+        "databaseBytes": 28672,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "submitted": {
+        "incrementalReclaim": true,
+        "databaseBytes": 77824,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 2,
+        "reservedBytes": 67108864,
+        "retainedBytes": 47413,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "running": {
+        "incrementalReclaim": true,
+        "databaseBytes": 98304,
+        "reusableBytes": 20480,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 2,
+        "reservedBytes": 67108864,
+        "retainedBytes": 47413,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 2
+      },
+      "completed": {
+        "incrementalReclaim": true,
+        "databaseBytes": 106496,
+        "reusableBytes": 20480,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 2,
+        "reservedBytes": 52215,
+        "retainedBytes": 52215,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "purged": {
+        "incrementalReclaim": true,
+        "databaseBytes": 106496,
+        "reusableBytes": 77824,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "reclaimed": {
+        "incrementalReclaim": true,
+        "databaseBytes": 28672,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      },
+      "reopened": {
+        "incrementalReclaim": true,
+        "databaseBytes": 28672,
+        "reusableBytes": 0,
+        "databaseLimitBytes": 1342177280,
+        "jobs": 0,
+        "reservedBytes": 0,
+        "retainedBytes": 0,
+        "maxRetainedBytes": 1073741824,
+        "maxJobs": 256,
+        "active": 0
+      }
+    },
+    "usage": [
+      {
+        "frames": 21,
+        "workerMs": 1264,
+        "outputBytes": 26078,
+        "partial": false,
+        "inputBytes": 23679,
+        "retainedByteMs": 34489108,
+        "outputReads": 1,
+        "outputReadBytes": 26078,
+        "microsPerGiBHour": 100,
+        "microsPerGiBRead": 200,
+        "costMicros": {
+          "worker": 13,
+          "storage": 1,
+          "outputReads": 1
+        },
+        "estimatedMicros": 15
+      },
+      {
+        "frames": 21,
+        "workerMs": 1092,
+        "outputBytes": 26137,
+        "partial": false,
+        "inputBytes": 23734,
+        "retainedByteMs": 38510756,
+        "outputReads": 1,
+        "outputReadBytes": 26137,
+        "microsPerGiBHour": 100,
+        "microsPerGiBRead": 200,
+        "costMicros": {
+          "worker": 11,
+          "storage": 1,
+          "outputReads": 1
+        },
+        "estimatedMicros": 13
+      }
+    ]
+  }
+}

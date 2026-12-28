@@ -1,0 +1,104 @@
+[
+  {
+    "input": {
+      "codec_name": "hevc",
+      "width": 3840,
+      "height": 2160,
+      "has_b_frames": 4,
+      "pix_fmt": "yuv420p10le",
+      "avg_frame_rate": "30/1"
+    },
+    "width": 3840,
+    "height": 2160,
+    "frames": 150,
+    "seconds": {
+      "softwareDecode": [
+        3.9551,
+        4.2373,
+        4.4384
+      ],
+      "zeroCopy": [
+        2.2148,
+        2.072,
+        2.0814
+      ]
+    },
+    "medianSeconds": {
+      "softwareDecode": 4.2373,
+      "zeroCopy": 2.0814
+    },
+    "meanFrameSSIM": {
+      "softwareDecode": 0.9901592133333329
+    },
+    "decodedAudioMatches": true,
+    "outputCodec": "h264"
+  },
+  {
+    "input": {
+      "codec_name": "h264",
+      "width": 3840,
+      "height": 2160,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "avg_frame_rate": "30/1"
+    },
+    "width": 3840,
+    "height": 2160,
+    "frames": 150,
+    "seconds": {
+      "softwareDecode": [
+        3.336,
+        3.3429,
+        3.3229
+      ],
+      "zeroCopy": [
+        2.123,
+        2.1197,
+        2.0986
+      ]
+    },
+    "medianSeconds": {
+      "softwareDecode": 3.336,
+      "zeroCopy": 2.1197
+    },
+    "meanFrameSSIM": {
+      "softwareDecode": 0.9915629933333338
+    },
+    "decodedAudioMatches": true,
+    "outputCodec": "h264"
+  },
+  {
+    "input": {
+      "codec_name": "hevc",
+      "width": 3840,
+      "height": 2160,
+      "has_b_frames": 4,
+      "pix_fmt": "yuv420p10le",
+      "avg_frame_rate": "30/1"
+    },
+    "outputCodec": "hevc",
+    "width": 3840,
+    "height": 2160,
+    "frames": 150,
+    "seconds": {
+      "softwareDecode": [
+        4.0414,
+        3.8861,
+        3.6936
+      ],
+      "zeroCopy": [
+        2.0645,
+        2.1061,
+        2.1445
+      ]
+    },
+    "medianSeconds": {
+      "softwareDecode": 3.8861,
+      "zeroCopy": 2.1061
+    },
+    "meanFrameSSIM": {
+      "softwareDecode": 0.9922705799999996
+    },
+    "decodedAudioMatches": true
+  }
+]

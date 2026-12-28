@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kavio rough cut</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101615;
+        --panel: #18201f;
+        --line: #33413f;
+        --ink: #f3f5ef;
+        --muted: #a9b5b2;
+        --mint: #8be3c2;
+        --mint-dark: #244d42;
+        --danger: #f59494;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0 auto;
+        max-width: 1420px;
+        min-height: 100vh;
+        padding: 24px clamp(16px, 4vw, 60px);
+        background: var(--bg);
+        color: var(--ink);
+        font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      button,
+      input {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 9px 12px;
+        color: var(--ink);
+        background: #263130;
+      }
+      button:hover,
+      button:focus-visible {
+        border-color: var(--mint);
+        outline: 2px solid transparent;
+      }
+      button.primary {
+        color: #10201c;
+        background: var(--mint);
+        border-color: var(--mint);
+      }
+      button.danger {
+        color: var(--danger);
+      }
+      button[disabled] {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      header {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(22px, 3vw, 32px);
+        letter-spacing: -0.04em;
+      }
+      h1 small {
+        font-size: 0.45em;
+        color: var(--muted);
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .actions,
+      .controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.8fr) minmax(290px, 0.85fr);
+        gap: 22px;
+      }
+      section,
+      aside {
+        min-width: 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+      }
+      #stage {
+        position: relative;
+        margin: auto;
+        overflow: hidden;
+        border-radius: 8px;
+      }
+      #sourceMonitor {
+        display: block;
+        width: 100%;
+        max-height: 220px;
+        margin-top: 8px;
+        background: #070a0a;
+        border-radius: 8px;
+      }
+      #trimMonitorGrid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 10px;
+      }
+      #trimMonitorGrid figure { margin: 0; min-width: 0; }
+      #trimMonitorGrid video {
+        aspect-ratio: 16 / 9;
+        max-height: 180px;
+        object-fit: contain;
+      }
+      #trimMonitorGrid figcaption {
+        min-height: 2.5em;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      @media (max-width: 560px) {
+        #trimMonitorGrid { grid-template-columns: 1fr; }
+      }
+      #liveCaptions {
+        position: absolute;
+        bottom: 7%;
+        width: 90%;
+        left: 5%;
+        text-align: center;
+        font: bold 14px sans-serif;
+        color: white;
+        pointer-events: none;
+      }
+      #overlay {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      #overlay div {
+        position: absolute;
+        display: grid;
+        place-items: center;
+        white-space: pre;
+        line-height: 1.15;
+        font-family: sans-serif;
+      }
+      #overlay .motion-layer {
+        pointer-events: auto;
+        cursor: move;
+        touch-action: none;
+        user-select: none;
+      }
+      #overlay .motion-layer.selected {
+        outline: 2px solid var(--mint);
+        outline-offset: 2px;
+      }
+      #overlay .motion-layer.locked {
+        cursor: not-allowed;
+      }
+      #overlay .motion-handle {
+        position: absolute;
+        z-index: 3;
+        width: 13px;
+        height: 13px;
+        border: 2px solid #10201c;
+        border-radius: 50%;
+        background: var(--mint);
+        pointer-events: auto;
+      }
+      #overlay .motion-handle.resize {
+        right: -8px;
+        bottom: -8px;
+        cursor: nwse-resize;
+      }
+      #overlay .motion-handle.rotate {
+        top: -25px;
+        left: calc(50% - 6px);
+        cursor: crosshair;
+      }
+      #overlay .motion-handle.rotate::after {
+        content: "";
+        position: absolute;
+        left: 4px;
+        top: 10px;
+        height: 12px;
+        border-left: 1px solid var(--mint);
+      }
+      #overlay .canvas-guide {
+        position: absolute;
+        z-index: 4;
+        background: color-mix(in srgb, var(--mint) 75%, transparent);
+        pointer-events: none;
+      }
+      #overlay .canvas-guide.vertical {
+        top: 0;
+        bottom: 0;
+        width: 1px;
+      }
+      #overlay .canvas-guide.horizontal {
+        left: 0;
+        right: 0;
+        height: 1px;
+      }
+      #tracks button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        position: relative;
+        margin: 4px 0;
+        overflow: hidden;
+      }
+      #tracks button[aria-pressed="true"] {
+        border-color: var(--mint, #9cebc1);
+      }
+      #tracks i {
+        position: absolute;
+        bottom: 0;
+        height: 4px;
+        background: #9cebc1;
+      }
+      #tracks b {
+        position: absolute;
+        bottom: 0;
+        height: 9px;
+        width: 2px;
+        background: white;
+      }
+      #markers {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      #markers button {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 8px;
+      }
+      #markers button[aria-pressed="true"] {
+        border-color: var(--mint);
+      }
+      .marker-swatch {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+      #inspector input[type="number"] {
+        width: 76px;
+      }
+      #inspector input[type="text"] {
+        width: min(240px, 100%);
+      }
+      #inspector input,
+      select {
+        background: #152327;
+        color: #eee;
+        border: 1px solid #536963;
+        padding: 6px;
+        border-radius: 5px;
+      }
+      #inspector input[type="color"] {
+        padding: 1px;
+      }
+      #curveEditor {
+        display: grid;
+        grid-template-columns: minmax(180px, 260px) minmax(160px, 1fr);
+        gap: 12px;
+        align-items: center;
+        margin-top: 8px;
+      }
+      #curveGraph {
+        width: 100%;
+        max-width: 260px;
+        aspect-ratio: 2 / 1;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #101918;
+        touch-action: none;
+      }
+      #curveGraph .curve-grid { stroke: #536963; stroke-width: 0.6; }
+      #curveGraph .curve-path { fill: none; stroke: var(--mint); stroke-width: 2; }
+      #curveGraph .curve-handle-line { stroke: #8be3c288; stroke-width: 1; }
+      #curveGraph .curve-handle { fill: var(--mint); stroke: #10201c; stroke-width: 1.5; cursor: grab; }
+      #curveGraph .curve-handle:active { cursor: grabbing; }
+      video {
+        display: block;
+        width: 100%;
+        max-height: 56vh;
+        height: 100%;
+        border-radius: 8px;
+        background: #050707;
+      }
+      .status {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .controls {
+        margin-top: 12px;
+      }
+      .controls input {
+        width: 92px;
+        color: var(--ink);
+        background: #111817;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 8px;
+      }
+      #sources {
+        display: flex;
+        gap: 4px;
+        margin-top: 12px;
+      }
+      #sources button {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 6px;
+        font-size: 12px;
+      }
+      #sources button[aria-current="true"] {
+        color: var(--mint);
+        border-color: var(--mint);
+      }
+      #mediaBin {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      #mediaBin button {
+        max-width: 180px;
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1fr);
+        align-items: center;
+        gap: 6px;
+        overflow: hidden;
+      }
+      #mediaBin .media-thumbnail { display: block; flex: none; width: 80px; height: 45px; background: #101918; border-radius: 3px; }
+      #mediaBin canvas { width: 100%; height: 100%; object-fit: contain; }
+      #mediaBin button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      #mediaBin button[aria-pressed="true"] { border-color: var(--mint); color: var(--mint); }
+      #wave.media-drop-target { outline: 2px solid var(--mint); outline-offset: 3px; }
+      .boundary {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: #ecefe790;
+        pointer-events: none;
+      }
+      #wave {
+        position: relative;
+        height: 118px;
+        overflow: hidden;
+        border-radius: 7px;
+        background: #101918;
+        cursor: crosshair;
+        touch-action: none;
+      }
+      #waveViewport {
+        margin-top: 16px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-radius: 7px;
+        scrollbar-color: var(--mint) #101918;
+      }
+      #audioLanes {
+        display: grid;
+        gap: 5px;
+        margin-top: 6px;
+      }
+      .audio-lane {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 48px;
+        padding: 0;
+        overflow: hidden;
+        text-align: left;
+        background: #0c1312;
+        border-radius: 6px;
+      }
+      .audio-lane[aria-pressed="true"] { border-color: var(--mint); }
+      .audio-lane-label {
+        position: absolute;
+        z-index: 1;
+        top: 4px;
+        left: 6px;
+        max-width: 48%;
+        overflow: hidden;
+        color: var(--ink);
+        font-size: 11px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        text-shadow: 0 1px 2px #000;
+        pointer-events: none;
+      }
+      .audio-lane canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+      #audioClipLanes { display: grid; gap: 5px; margin-top: 8px; }
+      .audio-clip-row { position: relative; height: 42px; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #0c1312; }
+      .audio-clip { position: absolute; top: 4px; bottom: 4px; display: flex; align-items: center; min-width: 14px; padding: 0 10px; overflow: hidden; border: 1px solid #6ea897; border-radius: 5px; color: var(--ink); background: #244d42; cursor: grab; touch-action: none; }
+      .audio-clip[aria-pressed="true"] { outline: 2px solid var(--mint); outline-offset: 1px; }
+      .audio-clip.muted { opacity: 0.55; }
+      .audio-clip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; pointer-events: none; }
+      .audio-clip-handle { position: absolute; top: 0; bottom: 0; width: 8px; cursor: ew-resize; }
+      .audio-clip-handle.left { left: 0; } .audio-clip-handle.right { right: 0; }
+      #waveViewport:focus-within { outline: 2px solid #8be3c288; outline-offset: 2px; }
+      #waveZoomLabel { min-width: 5ch; display: inline-block; text-align: center; }
+      #peaks {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #range {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        background: color-mix(in srgb, var(--mint) 18%, transparent);
+        pointer-events: none;
+      }
+      .marker {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--mint);
+        transform: translateX(-50%);
+        touch-action: none;
+        cursor: ew-resize;
+      }
+      .marker::before {
+        content: "";
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: inherit;
+        transform: translateX(-50%);
+      }
+      #playhead {
+        background: #fff;
+        pointer-events: none;
+        z-index: 1;
+      }
+      #scenes {
+        position: relative;
+        min-height: 76px;
+        margin-top: 16px;
+        display: flex;
+        gap: 4px;
+        overflow: auto;
+        background: #111817;
+        border-radius: 7px;
+        padding: 8px;
+      }
+      .scene {
+        flex: 0 0 max(112px, calc(var(--duration) * 55px));
+        min-height: 58px;
+        padding: 8px;
+        overflow: hidden;
+        text-align: left;
+        border: 1px solid #47726a;
+        background: #1e3934;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .scene.active {
+        outline: 2px solid var(--mint);
+      }
+      .scene.range-selected:not(.active) {
+        border-color: #8be3c2;
+        background: #254c43;
+      }
+      .scene .scene-time {
+        display: block;
+        color: #b6dfd0;
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      aside {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .hint {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      #words {
+        display: flex;
+        align-content: start;
+        flex-wrap: wrap;
+        gap: 5px;
+        min-height: 140px;
+        max-height: 42vh;
+        overflow: auto;
+      }
+      .word {
+        padding: 5px 7px;
+        border-radius: 5px;
+        border: 1px solid transparent;
+        background: #111817;
+        color: var(--ink);
+      }
+      .word.active {
+        border-color: var(--mint);
+        color: var(--mint);
+      }
+      .word.selected {
+        border-color: var(--danger);
+        color: var(--danger);
+        background: #352425;
+      }
+      .word.removed {
+        opacity: 0.35;
+        text-decoration: line-through;
+      }
+      .legend {
+        display: flex;
+        gap: 14px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .legend span::before {
+        content: "";
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin-right: 5px;
+        border-radius: 2px;
+        background: var(--mint);
+      }
+      .legend .remove::before {
+        background: var(--danger);
+      }
+      .empty {
+        color: var(--muted);
+        padding: 14px 0;
+      }
+      @media (max-width: 850px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+        header {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .actions {
+          justify-content: space-between;
+        }
+      }
+      #shortcutFields input {
+        width: 3em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      #shortcutFields input[aria-invalid="true"] { outline: 2px solid #ec835e; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Kavio rough cut <small>transcript editor</small></h1>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+      <div class="actions">
+        <button id="undo" type="button" disabled aria-keyshortcuts="Control+Z Meta+Z">Undo</button
+        ><button id="redo" type="button" disabled aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z Control+Y">Redo</button
+        ><button id="recovery" type="button">Enable local recovery</button
+        ><button id="download" class="primary" type="button">Download revision</button>
+      </div>
+    </header>
+    <main>
+      <section aria-label="Source and timeline">
+        <div id="stage">
+          <video id="source" controls playsinline preload="metadata"></video>
+          <div id="overlay"></div>
+          <div id="liveCaptions"></div>
+        </div>
+        <div class="controls" aria-label="Program navigation">
+          <label>Program <output id="programTimecode" style="font-variant-numeric:tabular-nums">—</output></label>
+          <button type="button" id="programPrevious" aria-label="Previous program frame">−1</button>
+          <button type="button" id="programNext" aria-label="Next program frame">+1</button>
+          <label>Go to <input type="text" id="programTarget" placeholder="Frame or timecode" maxlength="64" style="width:16ch" /></label>
+          <button type="button" id="programGo">Go</button>
+          <span id="programSeekStatus" role="status" class="hint"></span>
+        </div>
+        <div id="sources" aria-label="Source recordings"></div>
+        <p id="proxyNotice" class="hint" hidden>Proxy playback · Scopes and meters sample the editing copy. Export uses the original.</p>
+        <details id="shortcutSettings">
+          <summary>Playback shortcuts</summary>
+          <p class="hint">Assign a different letter, comma or period to each action. Changes apply in this browser.</p>
+          <div class="controls" id="shortcutFields"></div>
+          <div class="controls">
+            <button type="button" id="shortcutApply">Apply shortcuts</button>
+            <button type="button" id="shortcutReset">Restore defaults</button>
+            <span class="hint" role="status" id="shortcutStatus"></span>
+          </div>
+        </details>
+        <details id="liveScopes">
+          <summary>Program color scope</summary>
+          <p class="hint">Ungraded source video before framing, captions and overlays.</p>
+          <label>Scope
+            <select id="liveScopeKind">
+              <option value="histogram">RGB histogram</option>
+              <option value="waveform">Luma waveform</option>
+              <option value="parade">RGB parade</option>
+              <option value="vectorscope">Cb/Cr vectorscope</option>
+            </select>
+          </label>
+          <canvas id="liveScopeCanvas" width="384" height="128" style="display:block;width:100%;max-width:480px;background:#101918" aria-label="Program color scope"></canvas>
+          <span id="liveScopeStatus" class="hint"></span>
+        </details>
+        <h2>Project media</h2>
+        <p class="hint">Known local recordings only. Select a recording to browse it in the independent muted source monitor; drag a recording onto the waveform or use Insert/Append to make an explicit source-range edit.</p>
+        <div id="mediaBin" aria-label="Project media bin"></div>
+        <div aria-label="Source monitor">
+          <h3>Source monitor <small id="sourceMonitorName"></small></h3>
+          <video id="sourceMonitor" controls muted playsinline preload="metadata"></video>
+          <div class="controls">
+            <button id="sourceMonitorBack" type="button">−1 source frame</button>
+            <button id="sourceMonitorForward" type="button">+1 source frame</button>
+            <button id="sourceMonitorMarkIn" type="button">Use monitor for in</button>
+            <button id="sourceMonitorMarkOut" type="button">Use monitor for out</button>
+            <button id="sourceMonitorAudio" type="button" aria-pressed="false">Solo source audio</button>
+            <span id="sourceMonitorTime" role="status" class="hint"></span>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="mediaInsert" type="button" title="Alt+I">Insert selected range</button>
+          <button id="mediaAppend" type="button" title="Alt+A">Append selected range</button>
+          <span id="mediaResult" role="status" class="hint"></span>
+        </div>
+        <div class="controls">
+          <button id="playCut" class="primary" type="button">Play cut</button
+          ><button id="split" type="button">Split at playhead</button
+          ><button id="duplicateScene" type="button">Duplicate scene</button
+          ><button id="copyScene" type="button">Copy scene</button
+          ><button id="cutScene" type="button">Cut scene</button
+          ><button id="pasteScene" type="button" disabled>Paste after selected scene</button>
+          <span id="sceneClipboardStatus" class="hint" role="status"></span>
+          <span id="sceneSelectionStatus" class="hint" role="status" aria-live="polite"></span>
+          <button id="join" type="button" disabled>Join with next</button
+          ><button id="remove" class="danger" type="button">Remove selected words</button>
+          <label>In <input id="in" type="number" min="0" step="0.01" inputmode="decimal" /></label
+          ><label>Out <input id="out" type="number" min="0" step="0.01" inputmode="decimal" /></label
+          ><span class="status" id="time"></span>
+        </div>
+        <details id="trimMonitor">
+          <summary>Two-up trim monitor</summary>
+          <p class="hint">Preview a roll edit at the selected cut. The outgoing last frame and incoming first frame update without changing the revision.</p>
+          <div id="trimMonitorGrid" aria-label="Outgoing and incoming trim preview">
+            <figure><video id="trimOutgoing" muted playsinline preload="metadata"></video><figcaption id="trimOutgoingLabel">Select a cut with a following scene.</figcaption></figure>
+            <figure><video id="trimIncoming" muted playsinline preload="metadata"></video><figcaption id="trimIncomingLabel">Select a cut with a following scene.</figcaption></figure>
+          </div>
+          <div class="controls" aria-label="Trim monitor controls">
+            <button id="trimMonitorBack" type="button" title="Shift for five frames">Preview −1</button>
+            <label>Roll frames <input id="trimMonitorDelta" type="number" step="1" inputmode="numeric" value="0" /></label>
+            <button id="trimMonitorForward" type="button" title="Shift for five frames">Preview +1</button>
+            <button id="trimMonitorApply" type="button">Apply roll</button>
+            <button id="trimMonitorCancel" type="button">Cancel preview</button>
+            <span id="trimMonitorStatus" class="hint" role="status" aria-live="polite"></span>
+          </div>
+        </details>
+        <div id="wordCutReview" class="hint" role="status" hidden></div>
+        <div class="controls" aria-label="Selected clip audio">
+          <label>Clip gain <input id="clipGain" type="number" min="0" max="1" step="0.01" inputmode="decimal" /></label>
+          <button id="clipMute" type="button" aria-pressed="false">Mute clip</button>
+          <label>Pan <input id="clipPan" type="range" min="-1" max="1" step="0.01" value="0" aria-valuetext="Center" /></label>
+          <output id="clipPanValue" for="clipPan">Center</output>
+          <label>Gain key <input id="clipGainKey" type="number" min="0" max="1" step="0.01" inputmode="decimal" /></label>
+          <button id="setClipGainKey" type="button">Set gain key</button>
+          <button id="deleteClipGainKey" type="button">Delete gain key</button>
+          <span id="clipAudioStatus" class="hint" role="status"></span>
+        </div>
+        <div class="controls" aria-label="Program audio level meters">
+          <button id="enableAudioMeters" type="button">Enable program meters</button>
+          <button id="resetAudioMeters" type="button" disabled>Reset peaks</button>
+          <div id="audioMeters" aria-label="Source and program stereo audio levels">
+            <label>Source L <meter id="sourceLeftMeter" min="0" max="1" value="0"></meter><output id="sourceLeftPeak">−∞ dBFS</output></label>
+            <label>Source R <meter id="sourceRightMeter" min="0" max="1" value="0"></meter><output id="sourceRightPeak">−∞ dBFS</output></label>
+            <label>Program L <meter id="programLeftMeter" min="0" max="1" value="0"></meter><output id="programLeftPeak">−∞ dBFS</output></label>
+            <label>Program R <meter id="programRightMeter" min="0" max="1" value="0"></meter><output id="programRightPeak">−∞ dBFS</output></label>
+          </div>
+          <span id="audioMeterStatus" class="hint" role="status" aria-live="polite">Meters disabled.</span>
+        </div>
+        <div class="controls" aria-label="Waveform zoom">
+          <button id="waveZoomOut" type="button" aria-label="Zoom out waveform">−</button>
+          <span id="waveZoomLabel" aria-live="polite">100%</span>
+          <button id="waveZoomIn" type="button" aria-label="Zoom in waveform">+</button>
+          <button id="waveZoomReset" type="button">Reset zoom</button>
+        </div>
+        <div id="waveViewport">
+          <div
+            id="wave"
+            aria-label="Waveform. Click to seek. Drag mint handles to trim the active scene."
+            tabindex="0"
+          >
+            <canvas id="peaks"></canvas>
+            <div id="range"></div>
+            <div id="start" class="marker" aria-label="Scene start"></div>
+            <div id="end" class="marker" aria-label="Scene end"></div>
+            <div id="playhead" class="marker"></div>
+          </div>
+          <div id="audioLanes" aria-label="Source audio waveform lanes"></div>
+        </div>
+        <h2>Independent audio clips</h2>
+        <p class="hint">Add the marked source range at the program playhead. Clips may overlap picture cuts and each other.</p>
+        <div class="controls" aria-label="Independent audio clip controls">
+          <button id="addAudioClip" type="button">Add marked audio</button>
+          <label>Clip gain <input id="audioClipGain" type="number" min="0" max="1" step="0.01" inputmode="decimal" /></label>
+          <button id="muteAudioClip" type="button" aria-pressed="false">Mute audio clip</button>
+          <button id="soloAudioClip" type="button" aria-pressed="false">Solo audio clip</button>
+          <label>Pan <input id="audioClipPan" type="range" min="-1" max="1" step="0.01" value="0" /></label><output id="audioClipPanValue">Center</output>
+          <label>Fade in <input id="audioClipFadeIn" type="number" min="0" step="1" inputmode="numeric" /></label>
+          <label>Fade out <input id="audioClipFadeOut" type="number" min="0" step="1" inputmode="numeric" /></label>
+          <button id="deleteAudioClip" type="button" class="danger">Delete audio clip</button>
+          <button id="duplicateAudioClip" type="button">Duplicate at playhead</button>
+          <button id="copyAudioClip" type="button">Copy audio clip</button>
+          <button id="pasteAudioClip" type="button">Paste at playhead</button>
+          <span id="audioClipStatus" class="hint" role="status"></span>
+        </div>
+        <div id="audioClipLanes" aria-label="Independent audio clips on the program timeline"></div>
+        <div id="audioClipPreview" hidden></div>
+        <div id="scenes" aria-label="Scenes in edit order"></div>
+        <h2>Markers</h2>
+        <div class="controls">
+          <input id="markerName" aria-label="Marker name" type="text" maxlength="120" placeholder="Marker name" />
+          <input id="markerColor" aria-label="Marker color" type="color" value="#8be3c2" />
+          <label>Duration <input id="markerDuration" aria-label="Marker duration" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Optional seconds" /></label>
+          <button id="addMarker" type="button">Add at playhead</button><button id="editMarker" type="button" disabled>Update at playhead</button>
+          <button id="deleteMarker" type="button" disabled>Delete marker</button><button id="exportMarkers" type="button">Export CSV</button>
+        </div>
+        <div id="markers" aria-label="Source markers"></div>
+        <div class="controls">
+          <label>Trim
+            <select id="trimMode">
+              <option value="roll_edit">Roll next cut</option>
+              <option value="slip_scene">Slip source</option>
+              <option value="slide_scene">Slide scene</option>
+              <option value="ripple_in">Ripple in</option>
+              <option value="ripple_out">Ripple out</option>
+            </select>
+          </label>
+          <button type="button" id="trimBack" title="Shift for five frames">−1 frame</button>
+          <button type="button" id="trimForward" title="Shift for five frames">+1 frame</button>
+          <span id="trimResult" role="status" class="hint"></span>
+        </div>
+        <h2>Motion layers</h2>
+        <div class="controls" id="presets"><button id="pasteLayer">Paste layer</button></div>
+        <div id="tracks" aria-label="Layers in active scene"></div>
+        <div id="inspector" hidden>
+          <div class="controls">
+            <input id="copy" aria-label="Layer text" type="text" maxlength="200" />
+            <input id="tint" aria-label="Layer color" type="color" />
+            <button id="layerIn">Start here</button><button id="layerOut">End here</button>
+            <button id="hideLayer">Hide</button><button id="lockLayer">Lock</button>
+            <button id="duplicateLayer">Duplicate</button><button id="copyLayer">Copy layer</button><button id="raise">Raise</button>
+            <button id="lowerLayer">Lower</button><button id="deleteLayer">Delete layer</button>
+            <button id="groupLayers">Group selected</button><button id="ungroupLayers">Ungroup</button>
+          </div>
+          <div class="controls" role="group" aria-label="Align selection to canvas">
+            <button id="alignLeft">Align left</button><button id="alignCenterX">Center horizontally</button><button id="alignRight">Align right</button>
+            <button id="alignTop">Align top</button><button id="alignCenterY">Center vertically</button><button id="alignBottom">Align bottom</button>
+            <button id="distributeX">Distribute horizontally</button><button id="distributeY">Distribute vertically</button>
+          </div>
+          <div class="controls" id="pose"></div>
+          <div id="curveEditor" hidden>
+            <svg id="curveGraph" viewBox="0 0 200 100" role="img" aria-label="Cubic Bezier curve editor"></svg>
+            <div class="controls" id="curveFields">
+              <label>X1 <input id="curveX1" type="number" min="0" max="1" step="0.01" /></label>
+              <label>Y1 <input id="curveY1" type="number" min="-2" max="3" step="0.01" /></label>
+              <label>X2 <input id="curveX2" type="number" min="0" max="1" step="0.01" /></label>
+              <label>Y2 <input id="curveY2" type="number" min="-2" max="3" step="0.01" /></label>
+              <span id="curveStatus" class="status"></span>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="key">Set keyframe</button><button id="unkey">Remove keyframe</button>
+            <button id="copyKey">Copy keyframe</button><button id="pasteKey">Paste keyframe</button>
+            <label>Move key to frame <input id="retimeKeyFrame" type="number" min="0" step="1" inputmode="numeric" /></label>
+            <button id="retimeKey">Move keyframe</button>
+            <span id="tick" class="status"></span>
+          </div>
+          <div class="controls" id="keys"></div>
+        </div>
+        <h2>Source framing</h2>
+        <div class="controls" id="framingControls" aria-label="Source framing controls">
+          <label>X <input id="framingX" type="number" min="0" max="1" step="0.01" inputmode="decimal" /></label>
+          <label>Y <input id="framingY" type="number" min="0" max="1" step="0.01" inputmode="decimal" /></label>
+          <label><input id="framingWide" type="checkbox" /> Wide / contain</label>
+          <label><input id="framingCut" type="checkbox" /> Cut to focus</label>
+          <button id="setFraming">Set framing key</button><button id="deleteFraming">Delete focus key</button>
+          <span id="framingStatus" class="status"></span>
+        </div>
+        <details>
+          <summary>Source and sequence edits</summary>
+          <div class="controls">
+            <label>Recording <select id="rangeSource"></select></label>
+            <label>Source in <input id="rangeIn" type="number" value="0" min="0" step="1" /></label>
+            <label>Length <input id="rangeLength" type="number" value="1" min="1" step="1" /></label>
+            <label>Sequence start <input id="rangeAt" type="number" value="0" min="0" step="1" /></label>
+          </div>
+          <div class="controls">
+            <button id="markIn">Mark in</button><button id="markOut">Mark out</button>
+            <button id="markTarget">Use sequence playhead</button>
+            <button id="insertSource">Insert</button><button id="overwriteSource">Overwrite</button>
+            <button id="extractRange">Extract</button>
+          </div>
+          <div class="controls" aria-label="Source range clipboard">
+            <button id="copySourceRange" type="button" title="Alt+C">Copy source range</button>
+            <button id="pasteSourceRange" type="button" title="Alt+V" disabled>Paste source range as insert</button>
+            <span id="sourceClipboardStatus" role="status" class="hint"></span>
+          </div>
+          <p class="hint">All values are frames. Mark out excludes the playhead frame. Extract closes the gap.</p>
+          <span id="rangeResult" role="status"></span>
+        </details>
+      </section>
+      <aside>
+        <div>
+          <h2>Transcript</h2>
+          <div class="controls">
+            <button type="button" id="fillers" title="Add likely English hesitations to the selection">Select fillers</button>
+            <button type="button" id="clearWords">Clear selection</button>
+          </div>
+          <p class="hint">
+            Click a word to seek and select it. Remove selected words to cut the recording. Undo restores the
+            previous edit.
+          </p>
+        </div>
+        <div class="legend"><span>Current word</span><span class="remove">Selected for removal</span></div>
+        <div id="words"></div>
+        <div class="actions">
+          <button id="earlier" type="button">Move earlier</button
+          ><button id="later" type="button">Move later</button>
+        </div>
+      </aside>
+    </main>
+    <script>
+      // The CLI replaces this literal with JSON.stringify(project).replace(/</g, "\\u003c").
+      /*MOTION_KIT*/
+      const project = /*PROJECT*/;
+      const reviewMedia = /*REVIEW_MEDIA*/;
+      const proxyIndices = new Set(/*PROXY_INDICES*/);
+      const $ = (id) => document.getElementById(id);
+      const video = $("source"),
+        wave = $("wave"),
+        peaks = $("peaks"),
+        wordsEl = $("words"),
+        scenesEl = $("scenes"),
+        markersEl = $("markers");
+      let state = structuredClone(project),
+        active = 0,
+        selected = new Set(),
+        history = [],
+        redoHistory = [],
+        dragging = null,
+        playCut = false,
+        markerIndex = -1,
+        markerSequence = 1,
+        sceneRangeAnchor = null;
+      const historyLimit = 100,
+        recoveryHistoryLimit = 20,
+        recoveryKey = "kavio-editor-recovery-v1:" + projectFingerprint(project),
+        recoveryButton = $("recovery");
+      let recoveryEnabled = false,
+        recoveryTimer = 0;
+      const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
+      // Project time is the concatenated source clock. Only the player uses file-local time.
+      const sources = state.sources ?? [{ source: state.source, audio: Boolean(state.audio), offset: 0, duration: state.duration }];
+      let playingSource = -1;
+      function now() {
+        return sources[playingSource].offset + video.currentTime;
+      }
+      function seek(at, follow = false) {
+        const index = Math.max(
+          0,
+          sources.findLastIndex((item) => at >= item.offset)
+        );
+        const source = sources[index];
+        if (playingSource !== index) {
+          playingSource = index;
+          $("proxyNotice").hidden = !proxyIndices.has(index);
+          video.src = sourceUrl(source);
+          window.dispatchEvent(new CustomEvent("kavio-source-change"));
+          Array.from($("sources").children).forEach((el, i) =>
+            el.setAttribute("aria-current", String(i === index))
+          );
+        }
+        video.currentTime = clamp(at - source.offset, 0, source.duration);
+        if (follow) {
+          const matching = state.scenes.findIndex((s) => at >= s.start && at < s.end);
+          if (matching >= 0 && matching !== active) {
+            active = matching;
+            clearSceneRange();
+            renderTrim();
+            applyClipPreviewAudio(true);
+          }
+        }
+      }
+      if (sources.length > 1)
+        sources.forEach((source, index) => {
+          const button = document.createElement("button");
+          button.textContent = index + 1 + " · " + source.source.split("/").at(-1);
+          button.title = source.source;
+          button.onclick = () => {
+            const first = state.scenes.findIndex((s) => s.sourceIndex === index);
+            if (first >= 0) selectScene(first);
+            else {
+              playCut = false;
+              video.pause();
+              seek(source.offset);
+            }
+          };
+          $("sources").append(button);
+          if (index) {
+            const line = document.createElement("span");
+            line.className = "boundary";
+            line.style.left = (100 * source.offset) / state.duration + "%";
+            wave.append(line);
+          }
+        });
+      video.onerror = () => {
+        $("status").textContent = "Cannot play this source. Check the file path and browser codec support.";
+      };
+      // Match the compiler's recording-local offsetFrames. Keep arbitrary
+      // waveform, word and marker seeks on the original source clock.
+      function sceneInPoint(item) {
+        const offset = sources[item.sourceIndex ?? 0].offset;
+        return offset + Math.round((item.start - offset) * state.fps) / state.fps;
+      }
+      seek(sceneInPoint(state.scenes[0]));
+      function fmt(seconds) {
+        const m = Math.floor(seconds / 60);
+        return `${m}:${(seconds % 60).toFixed(2).padStart(5, "0")}`;
+      }
+      function renderWordCutReview() {
+        const panel = $("wordCutReview");
+        const review = reviewWordCuts(state);
+        const notes = [];
+        if (review?.sharedWordCount) {
+          const n = review.sharedWordCount;
+          notes.push(n + (n === 1 ? " other word shares" : " other words share") +
+            " frames with removed speech. Listen to the cut edges.");
+        }
+        if (review?.replayCount) {
+          const hit = review.replays[0];
+          notes.push("Removed speech may still play. Check " +
+            (hit.lane === "audioClip" ? "audio clip " : "scene ") + (hit.index + 1) +
+            " at program frame " + hit.startFrame + ".");
+        }
+        panel.hidden = !notes.length;
+        panel.textContent = notes.join(" ");
+      }
+      function remember() {
+        // History snapshots precede the synchronous edit. Review its final state.
+        queueMicrotask(renderWordCutReview);
+        if(clearSceneRange()) renderScenes();
+        history.push(snapshot());
+        if (history.length > historyLimit) history.shift();
+        redoHistory = [];
+        updateHistoryControls();
+        scheduleRecovery();
+      }
+      function snapshot() {
+        return structuredClone({ scenes: state.scenes, audioClips: state.audioClips, removedWordIndexes: state.removedWordIndexes, markers: state.markers, framing: state.framing ?? null, active, markerIndex });
+      }
+      function restore(snapshot) {
+        state.scenes = snapshot.scenes;
+        state.audioClips = snapshot.audioClips ?? [];
+        state.removedWordIndexes = snapshot.removedWordIndexes;
+        state.markers = snapshot.markers ?? [];
+        // Older recovery records predate editable framing. An absent field
+        // keeps the original track, while explicit null clears a new track.
+        state.framing = Object.hasOwn(snapshot,"framing") ? snapshot.framing ?? undefined : project.framing;
+        active = clamp(snapshot.active, 0, Math.max(0, state.scenes.length - 1));
+        clearSceneRange();
+        markerIndex = Number.isInteger(snapshot.markerIndex) ? clamp(snapshot.markerIndex, -1, state.markers.length - 1) : -1;
+        selected.clear();
+        playCut = false;
+        video.pause();
+        seek(sceneInPoint(scene()));
+        renderAll();
+        renderWordCutReview();
+        applyClipPreviewAudio(true);
+        if (markerIndex >= 0) setMarkerInputs(state.markers[markerIndex]);
+      }
+      function updateHistoryControls() {
+        $("undo").disabled = !history.length;
+        $("redo").disabled = !redoHistory.length;
+      }
+      function undo() {
+        const previous = history.pop();
+        if (!previous) return;
+        redoHistory.push(snapshot());
+        if (redoHistory.length > historyLimit) redoHistory.shift();
+        restore(previous);
+        updateHistoryControls();
+        scheduleRecovery();
+      }
+      function redo() {
+        const next = redoHistory.pop();
+        if (!next) return;
+        history.push(snapshot());
+        if (history.length > historyLimit) history.shift();
+        restore(next);
+        updateHistoryControls();
+        scheduleRecovery();
+      }
+      function projectFingerprint(value) {
+        const identity = JSON.stringify({
+          version: value.version,
+          source: value.source,
+          sources: value.sources?.map((source) => [source.source, source.offset, source.duration]),
+          duration: value.duration,
+          width: value.width,
+          height: value.height,
+          fps: value.fps,
+          framing: value.framing,
+          brand: value.brand,
+          scenes: value.scenes?.map((scene) => [scene.id, scene.sourceIndex, scene.start, scene.end]),
+          words: value.words?.map((word) => [word.word ?? word.text, word.start, word.end]),
+          markers: value.markers?.map((marker) => [marker.id, marker.name, marker.color, marker.start, marker.duration])
+        });
+        let hash = 14695981039346656037n;
+        for (let index = 0; index < identity.length; index += 1) {
+          hash ^= BigInt(identity.charCodeAt(index));
+          hash = BigInt.asUintN(64, hash * 1099511628211n);
+        }
+        return hash.toString(36);
+      }
+      function validSnapshot(snapshot) {
+        return (
+          snapshot &&
+          Array.isArray(snapshot.scenes) &&
+          snapshot.scenes.length > 0 &&
+          snapshot.scenes.every(
+            (scene) =>
+              scene &&
+              Number.isFinite(Number(scene.start)) &&
+              Number.isFinite(Number(scene.end)) &&
+              Number(scene.end) > Number(scene.start)
+          ) &&
+          Array.isArray(snapshot.removedWordIndexes) &&
+          snapshot.removedWordIndexes.every((index) => Number.isInteger(index) && index >= 0 && index < state.words.length) &&
+          (snapshot.markers === undefined || (Array.isArray(snapshot.markers) && snapshot.markers.every(validMarker))) &&
+          validFramingSnapshot(snapshot.framing) &&
+          Number.isInteger(snapshot.active) &&
+          snapshot.active >= 0 &&
+          snapshot.active < snapshot.scenes.length
+        );
+      }
+      function validFramingSnapshot(framing) {
+        try {
+          validateFraming({framing:framing ?? undefined, fps:state.fps}, sources);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      function validMarker(marker) {
+        return Boolean(
+          marker &&
+            typeof marker.id === "string" &&
+            marker.id &&
+            typeof marker.name === "string" &&
+            marker.name.trim() &&
+            marker.name.length <= 120 &&
+            /^#[0-9a-f]{6}$/i.test(marker.color) &&
+            Number.isFinite(marker.start) &&
+            marker.start >= 0 &&
+            marker.start <= state.duration &&
+            (marker.duration === undefined ||
+              (Number.isFinite(marker.duration) && marker.duration > 0 && marker.start + marker.duration <= state.duration + 0.000001))
+        );
+      }
+      function readRecovery() {
+        try {
+          const value = localStorage.getItem(recoveryKey);
+          if (!value) return null;
+          const recovery = JSON.parse(value);
+          if (
+            recovery?.version !== 1 ||
+            !validSnapshot(recovery.current) ||
+            !Array.isArray(recovery.history)
+          )
+            return null;
+          return { ...recovery, history: recovery.history.filter(validSnapshot).slice(-recoveryHistoryLimit) };
+        } catch {
+          return null;
+        }
+      }
+      function updateRecoveryControl() {
+        recoveryButton.textContent = recoveryEnabled
+          ? "Clear local recovery"
+          : readRecovery()
+            ? "Restore local recovery"
+            : "Enable local recovery";
+      }
+      function persistRecovery() {
+        recoveryTimer = 0;
+        if (!recoveryEnabled) return;
+        try {
+          localStorage.setItem(
+            recoveryKey,
+            JSON.stringify({ version: 1, current: snapshot(), history: history.slice(-recoveryHistoryLimit) })
+          );
+        } catch {
+          recoveryEnabled = false;
+        }
+        updateRecoveryControl();
+      }
+      function scheduleRecovery() {
+        if (!recoveryEnabled) return;
+        clearTimeout(recoveryTimer);
+        recoveryTimer = setTimeout(persistRecovery, 0);
+      }
+      function scene() {
+        return state.scenes[active];
+      }
+      function setStatus() {
+        const cut = state.scenes.reduce((sum, item) => sum + item.end - item.start, 0);
+        $("status").textContent = `${state.scenes.length} scene${
+          state.scenes.length === 1 ? "" : "s"
+        } · ${fmt(cut)} cut · ${state.words.length} words`;
+      }
+      function renderPeaks() {
+        const waveform = state.waveform || [];
+        const bounds = peaks.getBoundingClientRect();
+        const ratio = window.devicePixelRatio || 1;
+        const width = Math.max(1, Math.round(bounds.width * ratio));
+        const height = Math.max(1, Math.round(bounds.height * ratio));
+        peaks.width = width;
+        peaks.height = height;
+        const context = peaks.getContext("2d");
+        context.clearRect(0, 0, width, height);
+        context.fillStyle = "#3a7770";
+        for (let x = 0; x < width; x += 1) {
+          const from = Math.floor((x * waveform.length) / width);
+          const to = Math.max(from + 1, Math.floor(((x + 1) * waveform.length) / width));
+          let peak = 0;
+          for (let index = from; index < to; index += 1) peak = Math.max(peak, Number(waveform[index]) || 0);
+          const bar = Math.max(2 * ratio, Math.min(height, peak * height));
+          context.fillRect(x, (height - bar) / 2, 1, bar);
+        }
+      }
+      function renderScenes() {
+        const range = new Set(selectedSceneIndexes());
+        scenesEl.replaceChildren(
+          ...state.scenes.map((item, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = `scene${index === active ? " active" : ""}${range.has(index) ? " range-selected" : ""}`;
+            button.setAttribute("aria-pressed",String(range.has(index)));
+            button.style.setProperty("--duration", Math.max(0.25, item.end - item.start));
+            const label = document.createElement("strong");
+            label.textContent =
+              "Scene " +
+              (index + 1) +
+              (sources.length > 1 ? " · " + sources[item.sourceIndex].source.split("/").at(-1) : "");
+            const time = document.createElement("span");
+            time.className = "scene-time";
+            time.textContent = fmt(item.start) + " – " + fmt(item.end);
+            button.append(label, time);
+            button.onclick = event => selectScene(index,event.shiftKey);
+            return button;
+          })
+        );
+        renderSceneSelectionStatus();
+      }
+      function renderMarkers() {
+        const markers = state.markers ?? [];
+        markerIndex = markerIndex >= markers.length ? -1 : markerIndex;
+        markersEl.replaceChildren(
+          ...markers
+            .map((marker, index) => ({ marker, index }))
+            .sort((left, right) => left.marker.start - right.marker.start || left.index - right.index)
+            .map(({ marker, index }) => {
+              const button = document.createElement("button");
+              button.type = "button";
+              button.setAttribute("aria-pressed", String(index === markerIndex));
+              button.title = `Jump to ${fmt(marker.start)} on the source clock`;
+              const swatch = document.createElement("span");
+              swatch.className = "marker-swatch";
+              swatch.style.background = marker.color;
+              const label = document.createElement("span");
+              label.textContent = `${marker.name} · ${fmt(marker.start)}${marker.duration === undefined ? "" : ` +${marker.duration.toFixed(2)}s`}`;
+              button.append(swatch, label);
+              button.onclick = () => selectMarker(index);
+              return button;
+            })
+        );
+        $("editMarker").disabled = markerIndex < 0;
+        $("deleteMarker").disabled = markerIndex < 0;
+      }
+      function markerId() {
+        let id;
+        do id = `marker-${Date.now().toString(36)}-${markerSequence++}`;
+        while (state.markers.some((marker) => marker.id === id));
+        return id;
+      }
+      function markerDraft(start, id = markerIndex >= 0 ? state.markers[markerIndex]?.id : undefined) {
+        const name = $("markerName").value.trim();
+        const color = $("markerColor").value;
+        const durationValue = $("markerDuration").value.trim();
+        const duration = durationValue === "" ? undefined : Number(durationValue);
+        const marker = { id: id ?? markerId(), name, color, start, ...(duration === undefined ? {} : { duration }) };
+        return validMarker(marker) ? marker : null;
+      }
+      function selectMarker(index) {
+        const marker = state.markers[index];
+        if (!marker) return;
+        markerIndex = index;
+        setMarkerInputs(marker);
+        playCut = false;
+        video.pause();
+        seek(marker.start, true);
+        renderMarkers();
+      }
+      function setMarkerInputs(marker) {
+        $("markerName").value = marker.name;
+        $("markerColor").value = marker.color;
+        $("markerDuration").value = marker.duration === undefined ? "" : marker.duration;
+      }
+      function markerTime() {
+        return clamp(Number.isFinite(now()) ? now() : 0, 0, state.duration);
+      }
+      $("addMarker").onclick = () => {
+        const marker = markerDraft(markerTime());
+        if (!marker) {
+          $("status").textContent = "Enter a name, valid color, and optional duration that fits the source timeline.";
+          return;
+        }
+        remember();
+        state.markers.push(marker);
+        markerIndex = state.markers.length - 1;
+        renderMarkers();
+      };
+      $("editMarker").onclick = () => {
+        if (markerIndex < 0) return;
+        const marker = markerDraft(markerTime());
+        if (!marker) {
+          $("status").textContent = "Marker update does not fit the source timeline.";
+          return;
+        }
+        remember();
+        state.markers[markerIndex] = marker;
+        renderMarkers();
+      };
+      $("deleteMarker").onclick = () => {
+        if (markerIndex < 0) return;
+        remember();
+        state.markers.splice(markerIndex, 1);
+        markerIndex = -1;
+        renderMarkers();
+      };
+      function csvCell(value) {
+        let text = String(value ?? "");
+        if (/^[=+\-@]/.test(text)) text = "'" + text;
+        return `"${text.replaceAll('"', '""')}"`;
+      }
+      $("exportMarkers").onclick = () => {
+        const rows = ["name,start_seconds,duration_seconds,color"];
+        for (const marker of [...state.markers].sort((left, right) => left.start - right.start))
+          rows.push([marker.name, marker.start, marker.duration ?? "", marker.color].map(csvCell).join(","));
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], { type: "text/csv" }));
+        link.download = "markers.csv";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      };
+      $("fillers").onclick = () => {
+        const matches = fillerWordIndexes(transcriptIndex ?? state.words, state.scenes, state.removedWordIndexes);
+        for (const index of matches) selected.add(index);
+        renderWords();
+        $("status").textContent = matches.length + " possible English fillers found. Review selected words before removal.";
+      };
+      $("clearWords").onclick = () => {
+        selected.clear();
+        renderWords();
+        setStatus();
+      };
+      function renderWords() {
+        highlighted = -1;
+        const removed = new Set(state.removedWordIndexes || []);
+        wordsEl.replaceChildren(
+          ...state.words.map((word, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = `word${selected.has(index) ? " selected" : ""}${
+              removed.has(index) ? " removed" : ""
+            }`;
+            button.setAttribute("aria-pressed", String(selected.has(index)));
+            button.textContent = word.word || word.text || "";
+            button.onclick = () => {
+              playCut = false;
+              video.pause();
+              seek(Number(word.start), true);
+              if (selected.has(index)) selected.delete(index);
+              else selected.add(index);
+              button.classList.toggle("selected", selected.has(index));
+              button.setAttribute("aria-pressed", String(selected.has(index)));
+            };
+            return button;
+          })
+        );
+      }
+      /*MOTION_UI*/
+      function renderTrim() {
+        const current = scene();
+        if (!current) return;
+        const duration = Math.max(0.001, Number(state.duration));
+        const set = (id, value) => ($(id).style.left = `${(100 * value) / duration}%`);
+        set("start", current.start);
+        set("end", current.end);
+        set("playhead", now() || 0);
+        $("range").style.left = $("start").style.left;
+        $("range").style.width = `${(100 * (current.end - current.start)) / duration}%`;
+        $("in").value = Number(current.start).toFixed(3);
+        $("out").value = Number(current.end).toFixed(3);
+        renderClipAudio();
+        const join = sceneCuts(state, active).joinError();
+        $("join").disabled = Boolean(join);
+        $("join").title = join || "Join this scene with the next contiguous scene.";
+        setStatus();
+        renderScenes();
+        renderMotion();
+        renderAudioClipLanes();
+        renderTrimMonitor();
+      }
+      function renderAll() {
+        renderPeaks();
+        renderTrim();
+        renderMarkers();
+        renderWords();
+        renderAudioClipLanes();
+        renderFramingControls();
+      }
+      function selectedSceneIndexes() {
+        if(!Number.isInteger(sceneRangeAnchor)) return [active];
+        const anchor=clamp(sceneRangeAnchor,0,Math.max(0,state.scenes.length-1));
+        const first=Math.min(anchor,active), last=Math.max(anchor,active);
+        return Array.from({length:last-first+1},(_,index)=>first+index);
+      }
+      function clearSceneRange() {
+        const hadRange=Number.isInteger(sceneRangeAnchor) && sceneRangeAnchor!==active;
+        sceneRangeAnchor=null;
+        return hadRange;
+      }
+      function renderSceneSelectionStatus() {
+        const indexes=selectedSceneIndexes();
+        const first=indexes[0]+1, last=indexes.at(-1)+1;
+        $("sceneSelectionStatus").textContent=indexes.length===1
+          ? `Scene ${first} selected.`
+          : `Selected scenes ${first} through ${last} (${indexes.length} total).`;
+      }
+      function selectScene(index,extendRange=false) {
+        if(extendRange) sceneRangeAnchor ??= active;
+        else clearSceneRange();
+        active = index;
+        playCut = false;
+        video.pause();
+        seek(sceneInPoint(scene()));
+        renderAll();
+        renderWordCutReview();
+        applyClipPreviewAudio(true);
+      }
+      function sceneAudioSource(current = scene()) {
+        return current ? sources[current.sourceIndex ?? 0] : null;
+      }
+      function sceneAudioFrame(current = scene()) {
+        if (!current) return 0;
+        const frames = Math.round((current.end - current.start) * state.fps);
+        return clamp(Math.round((now() - sceneInPoint(current)) * state.fps), 0, frames);
+      }
+      function clipGain(current = scene(), frame = sceneAudioFrame(current)) {
+        if (current?.audioMuted) return 0;
+        return (current?.audioGain ?? 1) * evaluateKeyframes(current?.audioEnvelope, frame, 1);
+      }
+      let clipAudioContext = null, clipAudioSource = null, clipStereoPanner = null;
+      let audioMetersEnabled = false;
+      let audioMeterAwaitingPlayback = false;
+      const audioMeterAnalysers = [], audioMeterBuffers = [], audioMeterHolds = [0, 0, 0, 0];
+      const audioMeterIds = [
+        ["sourceLeftMeter", "sourceLeftPeak"], ["sourceRightMeter", "sourceRightPeak"],
+        ["programLeftMeter", "programLeftPeak"], ["programRightMeter", "programRightPeak"],
+      ];
+      function panLabel(value) {
+        if (value === 0) return "Center";
+        return `${Math.round(Math.abs(value) * 100)}% ${value < 0 ? "left" : "right"}`;
+      }
+      function applyClipPreviewPan(value, enableMeters = false) {
+        // A media element cannot be detached from a Web Audio source. Leave
+        // standalone review files and untouched clips on their native route.
+        if (window.location.protocol === "file:") return false;
+        if (!clipAudioContext && !enableMeters && value === 0) return true;
+        const pan = Number(value);
+        if (!Number.isFinite(pan) || pan < -1 || pan > 1) return false;
+        const Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) return false;
+        try {
+          if (!clipAudioContext) clipAudioContext = new Context();
+          if (!clipAudioSource) {
+            clipAudioSource = clipAudioContext.createMediaElementSource(video);
+            // Explicit stereo avoids browser-dependent channel up/down mixing
+            // before StereoPannerNode applies equal-power pan.
+            clipAudioSource.channelCountMode = "explicit";
+            clipAudioSource.channelCount = 2;
+            clipStereoPanner = clipAudioContext.createStereoPanner();
+            clipStereoPanner.channelCountMode = "explicit";
+            clipStereoPanner.channelCount = 2;
+            clipAudioSource.connect(clipStereoPanner).connect(clipAudioContext.destination);
+          }
+          clipStereoPanner.pan.setValueAtTime(pan, clipAudioContext.currentTime);
+          clipAudioContext.resume().catch(() => {});
+          video.dataset.audioPan = String(pan);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+      function resetAudioMeters(message = "Peaks reset.") {
+        audioMeterHolds.fill(0);
+        for (const [meterId, peakId] of audioMeterIds) {
+          $(meterId).value = 0;
+          $(peakId).textContent = "−∞ dBFS";
+        }
+        $("audioMeterStatus").textContent = audioMetersEnabled ? message : "Meters disabled.";
+      }
+      function meterDb(value) {
+        return value <= 0.00001 ? "−∞ dBFS" : `${(20 * Math.log10(value)).toFixed(1)} dBFS`;
+      }
+      function attachStereoMeter(splitter, merger, analyserIndex) {
+        for (let channel = 0; channel < 2; channel += 1) {
+          const analyser = clipAudioContext.createAnalyser();
+          analyser.fftSize = 2048;
+          analyser.smoothingTimeConstant = 0;
+          splitter.connect(analyser, channel);
+          analyser.connect(merger, 0, channel);
+          audioMeterAnalysers[analyserIndex + channel] = analyser;
+          audioMeterBuffers[analyserIndex + channel] = new Float32Array(analyser.fftSize);
+        }
+      }
+      function enableAudioMeters() {
+        const current = scene();
+        if (!current || !sceneAudioSource(current)?.audio) return;
+        // Browsers intentionally make file-origin MediaElementAudioSourceNode
+        // output silent. Do not construct or reroute the graph in that case.
+        if (window.location.protocol === "file:") {
+          $("audioMeterStatus").textContent = "Meters unavailable for file-origin media; normal program audio remains unchanged.";
+          return;
+        }
+        if (!applyClipPreviewPan(current.audioPan ?? 0, true) || !clipAudioContext) {
+          $("audioMeterStatus").textContent = "Web Audio meters are unavailable in this browser.";
+          return;
+        }
+        if (!audioMetersEnabled) {
+          const sourceStereo = clipAudioContext.createGain();
+          sourceStereo.channelCountMode = "explicit";
+          sourceStereo.channelCount = 2;
+          const sourceSplit = clipAudioContext.createChannelSplitter(2);
+          const sourceMerge = clipAudioContext.createChannelMerger(2);
+          const programSplit = clipAudioContext.createChannelSplitter(2);
+          const programMerge = clipAudioContext.createChannelMerger(2);
+          // AnalyserNode is a pass-through. Insert it into each channel rather
+          // than a silent side branch so browsers cannot prune meter work and
+          // the normal source → panner → destination route remains audible.
+          clipAudioSource.disconnect();
+          clipStereoPanner.disconnect();
+          // MediaElementAudioSourceNode retains a mono source's native layout.
+          // Force a stereo upmix before the discrete splitter so both meter and
+          // audible program branches retain mono content.
+          clipAudioSource.connect(sourceStereo);
+          sourceStereo.connect(sourceSplit);
+          attachStereoMeter(sourceSplit, sourceMerge, 0);
+          sourceMerge.connect(clipStereoPanner);
+          clipStereoPanner.connect(programSplit);
+          attachStereoMeter(programSplit, programMerge, 2);
+          programMerge.connect(clipAudioContext.destination);
+          audioMetersEnabled = true;
+          $("enableAudioMeters").textContent = "Program meters enabled";
+          $("enableAudioMeters").setAttribute("aria-pressed", "true");
+          $("resetAudioMeters").disabled = false;
+        }
+        resetAudioMeters("Meters active. Peak hold resets when the program source changes.");
+      }
+      function updateAudioMeters() {
+        if (!audioMetersEnabled || audioMeterAnalysers.length !== 4) return;
+        if (audioMeterAwaitingPlayback) {
+          if (video.paused) return;
+          audioMeterAwaitingPlayback = false;
+        }
+        let fullScale = false, nearLimit = false;
+        for (const [index, analyser] of audioMeterAnalysers.entries()) {
+          const data = audioMeterBuffers[index];
+          analyser.getFloatTimeDomainData(data);
+          let peak = 0;
+          for (const sample of data) peak = Math.max(peak, Math.abs(sample));
+          audioMeterHolds[index] = Math.max(audioMeterHolds[index], peak);
+          const [meterId, peakId] = audioMeterIds[index];
+          $(meterId).value = peak;
+          $(meterId).setAttribute("aria-valuetext", meterDb(peak));
+          $(peakId).textContent = meterDb(audioMeterHolds[index]);
+          fullScale ||= audioMeterHolds[index] >= 0.999;
+          nearLimit ||= audioMeterHolds[index] >= 0.98;
+        }
+        const status = fullScale
+          ? "Clipping detected: peak hold reached 0 dBFS."
+          : nearLimit
+            ? "Near limit: peak hold is at or above -0.2 dBFS."
+            : "Meters active.";
+        if ($("audioMeterStatus").textContent !== status) $("audioMeterStatus").textContent = status;
+      }
+      function renderClipAudio() {
+        const current = scene();
+        const available = Boolean(sceneAudioSource(current)?.audio);
+        const gain = Number(current?.audioGain ?? 1);
+        const frame = sceneAudioFrame(current);
+        const key = current?.audioEnvelope?.find((item) => item.frame === frame);
+        const multiplier = evaluateKeyframes(current?.audioEnvelope, frame, 1);
+        const pan = Number(current?.audioPan ?? 0);
+        $("clipGain").value = gain.toFixed(2);
+        $("clipPan").value = String(pan);
+        $("clipPan").setAttribute("aria-valuetext", panLabel(pan));
+        $("clipPanValue").textContent = panLabel(pan);
+        $("clipGainKey").value = (key?.value ?? evaluateKeyframes(current?.audioEnvelope, frame, 1)).toFixed(2);
+        $("clipGain").disabled = !available;
+        $("clipPan").disabled = !available;
+        $("clipGainKey").disabled = !available;
+        $("setClipGainKey").disabled = !available;
+        $("deleteClipGainKey").disabled = !available || !key;
+        $("clipMute").disabled = !available;
+        $("enableAudioMeters").disabled = !available;
+        $("clipMute").setAttribute("aria-pressed", String(Boolean(current?.audioMuted)));
+        $("clipMute").textContent = current?.audioMuted ? "Unmute clip" : "Mute clip";
+        $("clipAudioStatus").textContent = available
+          ? current?.audioMuted ? "Muted in this edit only." : `Gain ${gain.toFixed(2)} · ${panLabel(pan)} · frame ${frame} multiplier ${multiplier.toFixed(2)}.`
+          : "This source has no audio stream.";
+        if (available && pan && window.location.protocol === "file:")
+          $("clipAudioStatus").textContent += " Pan is saved for export. Use the local server to hear it.";
+      }
+      function applyClipPreviewAudio(force = false) {
+        // Source-monitor solo deliberately owns program muting until it exits.
+        if (typeof sourceAudioSolo !== "undefined" && sourceAudioSolo) return;
+        const current = scene();
+        if (!current || !sceneAudioSource(current)?.audio) return;
+        // Do not fight the native player volume unless this scene actually
+        // has an editor mix decision. Selection/restoration can force a reset.
+        if (!force && !current.audioMuted && current.audioGain === undefined && !current.audioEnvelope?.length && current.audioPan === undefined) return;
+        video.muted = Boolean(current.audioMuted);
+        video.volume = clipGain(current);
+        applyClipPreviewPan(current.audioPan ?? 0);
+      }
+      $("enableAudioMeters").onclick = enableAudioMeters;
+      $("resetAudioMeters").onclick = () => resetAudioMeters();
+      window.addEventListener("kavio-source-change", () => {
+        audioMeterAwaitingPlayback = true;
+        resetAudioMeters("Peaks reset for the new program source.");
+      });
+      $("clipGain").onchange = () => {
+        const current = scene();
+        const gain = Number($("clipGain").value);
+        if (!current || !sceneAudioSource(current)?.audio || !Number.isFinite(gain) || gain < 0 || gain > 1) {
+          renderClipAudio();
+          return;
+        }
+        if ((current.audioGain ?? 1) === gain) return;
+        remember();
+        current.audioGain = gain;
+        applyClipPreviewAudio(true);
+        renderClipAudio();
+      };
+      $("clipMute").onclick = () => {
+        const current = scene();
+        if (!current || !sceneAudioSource(current)?.audio) return;
+        remember();
+        current.audioMuted = !current.audioMuted;
+        applyClipPreviewAudio(true);
+        renderClipAudio();
+      };
+      $("clipPan").oninput = () => {
+        const pan = Number($("clipPan").value);
+        $("clipPan").setAttribute("aria-valuetext", panLabel(pan));
+        $("clipPanValue").textContent = panLabel(pan);
+        applyClipPreviewPan(pan);
+      };
+      $("clipPan").onchange = () => {
+        const current = scene();
+        const pan = Number($("clipPan").value);
+        if (!current || !sceneAudioSource(current)?.audio || !Number.isFinite(pan) || pan < -1 || pan > 1) {
+          renderClipAudio();
+          return;
+        }
+        if ((current.audioPan ?? 0) === pan) return;
+        remember();
+        if (pan === 0) delete current.audioPan;
+        else current.audioPan = pan;
+        applyClipPreviewAudio(true);
+        renderClipAudio();
+      };
+      function setClipGainKey(remove = false) {
+        const current = scene();
+        if (!current || !sceneAudioSource(current)?.audio) return;
+        const frame = sceneAudioFrame(current);
+        const value = Number($("clipGainKey").value);
+        const keys = current.audioEnvelope ? [...current.audioEnvelope] : [];
+        const index = keys.findIndex((key) => key.frame === frame);
+        if (remove) {
+          if (index < 0) return;
+          remember();
+          keys.splice(index, 1);
+          if (keys.length) current.audioEnvelope = keys;
+          else delete current.audioEnvelope;
+        } else {
+          if (!Number.isFinite(value) || value < 0 || value > 1) {
+            renderClipAudio();
+            return;
+          }
+          if (index >= 0 && keys[index].value === value) return;
+          if (index < 0 && keys.length >= 64) {
+            $("clipAudioStatus").textContent = "A clip supports at most 64 gain keys.";
+            return;
+          }
+          if (index < 0 && state.scenes.reduce((n, item) => n + (item.audioEnvelope?.length ?? 0), 0) >= 512) {
+            $("clipAudioStatus").textContent = "The project supports at most 512 gain keys.";
+            return;
+          }
+          remember();
+          if (index >= 0) keys[index] = { frame, value };
+          else keys.push({ frame, value });
+          keys.sort((left, right) => left.frame - right.frame);
+          current.audioEnvelope = keys;
+        }
+        applyClipPreviewAudio(true);
+        renderClipAudio();
+      }
+      $("setClipGainKey").onclick = () => setClipGainKey();
+      $("deleteClipGainKey").onclick = () => setClipGainKey(true);
+      function editBoundary(key, value) {
+        const current = scene(),
+          frame = 1 / Math.max(1, Number(state.fps) || 30),
+          n = Number(value);
+        if (!Number.isFinite(n)) return;
+        const source = sources[current.sourceIndex ?? 0];
+        const original = dragging?.scene ?? current;
+        if (original.id !== current.id) return;
+        try {
+          const start = key === "start" ? clamp(n, source.offset, original.end - frame) : original.start;
+          const end = key === "end" ? clamp(n, original.start + frame, source.offset + source.duration) : original.end;
+          const next = sceneRange(state, original, start, end);
+          checkAudioBudget(state.scenes.map(item => item === current ? next : item));
+          state.scenes[active] = next;
+          $("trimResult").textContent = "";
+        } catch (error) {
+          $("trimResult").textContent = error.message;
+        }
+        renderTrim();
+      }
+      $("in").onchange = () => {
+        remember();
+        editBoundary("start", $("in").value);
+      };
+      $("out").onchange = () => {
+        remember();
+        editBoundary("end", $("out").value);
+      };
+      function pointerTime(event) {
+        const box = wave.getBoundingClientRect();
+        return clamp(((event.clientX - box.left) / box.width) * state.duration, 0, state.duration);
+      }
+      wave.onpointerdown = (event) => {
+        if (event.target.id === "start" || event.target.id === "end") {
+          remember();
+          dragging = { key: event.target.id, scene: scene() };
+          wave.setPointerCapture(event.pointerId);
+        } else {
+          playCut = false;
+          seek(pointerTime(event), true);
+        }
+      };
+      wave.onpointermove = (event) => {
+        if (dragging) editBoundary(dragging.key, pointerTime(event));
+      };
+      wave.onlostpointercapture = () => {
+        dragging = null;
+        scheduleRecovery();
+      };
+      wave.onkeydown = (event) => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          seek(clamp(now() + (event.key === "ArrowLeft" ? -1 : 1) / state.fps, 0, state.duration), true);
+        }
+      };
+      sources.forEach((source, i) => $("rangeSource").add(new Option(source.source.split("/").at(-1),String(i))));
+      $("markIn").onclick = () => {
+        selectMediaSource(playingSource, Math.round(video.currentTime * state.fps));
+        $("rangeIn").value = String(Math.round(video.currentTime * state.fps));
+        $("rangeResult").textContent = "";
+      };
+      $("markOut").onclick = () => {
+        const length = Math.round(video.currentTime * state.fps) - $("rangeIn").valueAsNumber;
+        if (playingSource !== Number($("rangeSource").value) || !(length > 0)) {
+          $("rangeResult").textContent = "Choose a later frame in the same recording.";
+          return;
+        }
+        $("rangeLength").value = String(length);
+        $("rangeResult").textContent = "";
+      };
+      $("markTarget").onclick = () => {
+        const at = now();
+        if (at < scene().start || at > scene().end) {
+          $("rangeResult").textContent = "Move the playhead inside the active scene.";
+          return;
+        }
+        $("rangeAt").value = String(state.scenes.slice(0,active).reduce((n,s) =>
+          n + Math.round((s.end-s.start)*state.fps),0) + Math.round((at-scene().start)*state.fps));
+        $("rangeResult").textContent = "";
+      };
+      function applyRange(op) {
+        try {
+          const result = editRange(state,{ op, sourceIndex:Number($("rangeSource").value),
+            inFrame:$("rangeIn").valueAsNumber, durationFrames:$("rangeLength").valueAsNumber,
+            atFrame:$("rangeAt").valueAsNumber });
+          remember();
+          state.scenes = result.scenes;
+          selected.clear();
+          selectScene(result.index);
+          $("rangeResult").textContent = "Updated sequence. Undo restores the previous cut.";
+          return true;
+        } catch (error) {
+          $("rangeResult").textContent = error.message;
+          return false;
+        }
+      }
+      $("insertSource").onclick = () => applyRange("insert_source");
+      $("overwriteSource").onclick = () => applyRange("overwrite_source");
+      $("extractRange").onclick = () => applyRange("extract_range");
+      function applyCut(op) {
+        if(selectedSceneIndexes().length !== 1) {
+          $("trimResult").textContent = "Select one scene before splitting or joining.";
+          return;
+        }
+        try {
+          const at = Math.round((now() - scene().start) * state.fps);
+          const next = sceneCuts(state, active).apply(op, at);
+          remember();
+          state.scenes = next;
+          selected.clear();
+          $("trimResult").textContent = "";
+          selectScene(op === "join_scene" ? active : active + 1);
+        } catch (error) {
+          $("trimResult").textContent = error.message;
+        }
+      }
+      $("split").onclick = () => applyCut("split_scene");
+      $("join").onclick = () => applyCut("join_scene");
+      let copiedScenes = [];
+      function selectedSceneSnapshots() {
+        return selectedSceneIndexes().map(index => structuredClone(state.scenes[index]));
+      }
+      function copiedSceneLabel(count) {
+        if(count===1) return "scene " + (active + 1);
+        const indexes=selectedSceneIndexes();
+        return `${count} scenes (${indexes[0]+1}–${indexes.at(-1)+1})`;
+      }
+      function duplicateSelectedScenes() {
+        const indexes=selectedSceneIndexes();
+        try {
+          const next=sceneCuts(state,active).insertCopies(selectedSceneSnapshots(),indexes.at(-1)+1);
+          remember();
+          state.scenes=next;
+          selected.clear();
+          selectScene(indexes.at(-1)+1);
+          $("trimResult").textContent=`Duplicated ${indexes.length===1 ? "scene" : indexes.length+" scenes"}. Undo restores the previous cut.`;
+        } catch(error) {
+          $("trimResult").textContent=error.message;
+        }
+      }
+      $("duplicateScene").onclick = duplicateSelectedScenes;
+      $("copyScene").onclick = () => {
+        copiedScenes = selectedSceneSnapshots();
+        $("pasteScene").disabled = false;
+        $("sceneClipboardStatus").textContent = "Copied " + copiedSceneLabel(copiedScenes.length) + ".";
+      };
+      $("cutScene").onclick = () => {
+        const indexes=selectedSceneIndexes();
+        if (state.scenes.length-indexes.length < 1) {
+          $("sceneClipboardStatus").textContent = indexes.length===1
+            ? "Cannot cut the last scene."
+            : "Cannot cut all selected scenes; retain at least one scene.";
+          return;
+        }
+        const selectedIndexes=new Set(indexes);
+        const nextScenes = state.scenes.filter((_, index) => !selectedIndexes.has(index));
+        const nextProgramFrames = nextScenes.reduce(
+          (total, item) => total + Math.round((item.end - item.start) * state.fps), 0
+        );
+        const invalidAudio = state.audioClips.find((clip) =>
+          audioClipProblem(clip) || clip.startFrame + clip.durationFrames > nextProgramFrames
+        );
+        if (invalidAudio) {
+          $("sceneClipboardStatus").textContent = "Cannot cut because an independent audio clip would exceed the shortened program timeline.";
+          return;
+        }
+        copiedScenes = selectedSceneSnapshots();
+        remember();
+        state.scenes = nextScenes;
+        selected.clear();
+        selectScene(Math.min(indexes[0], state.scenes.length - 1));
+        $("pasteScene").disabled = false;
+        $("sceneClipboardStatus").textContent = `Cut ${copiedScenes.length===1 ? "scene" : copiedScenes.length+" scenes"}. Paste after a selected scene to move ${copiedScenes.length===1 ? "it" : "them"}. Undo restores the previous cut.`;
+      };
+      $("pasteScene").onclick = () => {
+        try {
+          const next = sceneCuts(state, active).insertCopies(copiedScenes);
+          const count=copiedScenes.length;
+          remember();
+          state.scenes = next;
+          selected.clear();
+          selectScene(active + 1);
+          $("sceneClipboardStatus").textContent = `Pasted ${count===1 ? "scene" : count+" scenes"}. Undo restores the previous cut.`;
+        } catch (error) {
+          $("sceneClipboardStatus").textContent = error.message;
+        }
+      };
+      function adjustTrim(delta) {
+        try {
+          const mode = $("trimMode").value;
+          const next = trimByFrames(state, active, mode, delta);
+          remember();
+          state.scenes = next;
+          selectScene(active);
+          if (mode === "roll_edit" || mode === "ripple_out") seek(Math.max(scene().start, scene().end - 1 / state.fps));
+          $("trimResult").textContent = "Adjusted by " + delta + (Math.abs(delta) === 1 ? " frame." : " frames.");
+        } catch (error) {
+          $("trimResult").textContent = error.message;
+        }
+      }
+      $("trimBack").onclick = event => adjustTrim(event.shiftKey ? -5 : -1);
+      $("trimForward").onclick = event => adjustTrim(event.shiftKey ? 5 : 1);
+      $("remove").onclick = () => {
+        if (!selected.size) return;
+        let next;
+        try {
+          next = removeWords(state, [...selected]);
+        } catch (error) {
+          $("status").textContent = error.message;
+          return;
+        }
+        remember();
+        Object.assign(state, next);
+        active = 0;
+        clearSceneRange();
+        selected.clear();
+        seek(sceneInPoint(scene()));
+        renderAll();
+      };
+      function move(delta) {
+        const indexes=selectedSceneIndexes();
+        const first=indexes[0], last=indexes.at(-1);
+        if((delta<0 && first===0) || (delta>0 && last===state.scenes.length-1)) return;
+        remember();
+        if(delta<0) {
+          const [before]=state.scenes.splice(first-1,1);
+          state.scenes.splice(last,0,before);
+        } else {
+          const [after]=state.scenes.splice(last+1,1);
+          state.scenes.splice(first,0,after);
+        }
+        selected.clear();
+        selectScene(active+delta);
+      }
+      $("earlier").onclick = () => move(-1);
+      $("later").onclick = () => move(1);
+      $("undo").onclick = undo;
+      $("redo").onclick = redo;
+      recoveryButton.onclick = () => {
+        if (recoveryEnabled) {
+          try {
+            localStorage.removeItem(recoveryKey);
+          } catch {}
+          recoveryEnabled = false;
+          updateRecoveryControl();
+          return;
+        }
+        const recovery = readRecovery();
+        recoveryEnabled = true;
+        if (recovery) {
+          history = recovery.history.slice(-recoveryHistoryLimit);
+          redoHistory = [];
+          restore(recovery.current);
+          updateHistoryControls();
+        }
+        persistRecovery();
+      };
+      document.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || (!event.ctrlKey && !event.metaKey) || event.altKey || editableTarget(event.target)) return;
+        const key = event.key.toLowerCase();
+        if (key === "z") {
+          event.preventDefault();
+          if (event.shiftKey) redo();
+          else undo();
+        } else if (key === "y" && !event.shiftKey) {
+          event.preventDefault();
+          redo();
+        }
+      });
+      function editableTarget(target) {
+        return (
+          target instanceof Element &&
+          target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])') !== null
+        );
+      }
+      $("playCut").onclick = () => {
+        stopShuttle();
+        active = 0;
+        clearSceneRange();
+        playCut = true;
+        seek(sceneInPoint(scene()));
+        renderTrim();
+        video.play().catch(() => {
+          playCut = false;
+        });
+      };
+      let highlighted = -1;
+      function wordAt(time) {
+        let lo = 0,
+          hi = state.words.length;
+        while (lo < hi) {
+          const mid = Math.floor((lo + hi) / 2);
+          if (state.words[mid].start <= time) lo = mid + 1;
+          else hi = mid;
+        }
+        return lo && time < state.words[lo - 1].end ? lo - 1 : -1;
+      }
+      function updatePlayhead() {
+        if (playingSource >= 0) {
+          const focus = state.framing ? focusAt(state.framing.tracks[playingSource], framingFrame()) : null;
+          video.style.objectFit = focus ? "cover" : "contain";
+          video.style.objectPosition = focus ? (focus.x * 100) + "% " + (focus.y * 100) + "%" : "center";
+        }
+        paintMotion();
+        applyClipPreviewAudio();
+        updateAudioMeters();
+        const position = activeProgramFrame();
+        syncAudioClipPlayers(position);
+        updateProgramClock(position);
+        const current = scene();
+        $("time").textContent = fmt(now());
+        $("playhead").style.left = `${(100 * now()) / state.duration}%`;
+        followWavePlayhead();
+        const wordIndex = wordAt(now());
+        if (highlighted !== wordIndex) {
+          wordsEl.children[highlighted]?.classList.remove("active");
+          wordsEl.children[wordIndex]?.classList.add("active");
+          highlighted = wordIndex;
+        }
+        if (
+          playCut &&
+          current &&
+          video.readyState > 0 &&
+          !video.seeking &&
+          (video.ended || now() >= sceneInPoint(current) + Math.round((current.end - current.start) * state.fps) / state.fps)
+        ) {
+          if (active + 1 < state.scenes.length) {
+            active += 1;
+            seek(sceneInPoint(scene()));
+            if (video.paused)
+              video.play().catch(() => {
+                playCut = false;
+              });
+            renderTrim();
+            applyClipPreviewAudio(true);
+          } else {
+            playCut = false;
+            video.pause();
+          }
+        }
+        requestAnimationFrame(updatePlayhead);
+      }
+      $("download").onclick = () => {
+        const output = structuredClone(state);
+        output.version = Number(output.version) || 1;
+        const blob = new Blob([JSON.stringify(output, null, 2)], { type: "application/json" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "revision.json";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      };
+      /*MEDIA_BIN*/
+      /*TRIM_MONITOR*/
+      /*LIVE_SCOPES*/
+      /*FRAMING_UI*/
+      /*SHUTTLE*/
+      /*AUDIO_LANES*/
+      let selectedAudioClipId = null, audioClipDrag = null, audioClipSequence = 1, audioClipSoloId = null, programAudioBeforeClipSolo = null, audioClipClipboard = null;
+      const audioClipPlayers = new Map();
+      const audioClipGraphs = new Map();
+      function programFrames() {
+        return state.scenes.reduce((total, item) => total + Math.round((item.end - item.start) * state.fps), 0);
+      }
+      function activeProgramFrame() {
+        let frame = 0;
+        for (let index = 0; index < active; index += 1)
+          frame += Math.round((state.scenes[index].end - state.scenes[index].start) * state.fps);
+        const current = scene();
+        if (!current) return frame;
+        const local = Math.round((now() - sceneInPoint(current)) * state.fps);
+        return clamp(frame + local, frame, frame + Math.round((current.end - current.start) * state.fps));
+      }
+      function updateProgramClock(frame) {
+        const current = scene();
+        const local = current ? Math.round((now() - sceneInPoint(current)) * state.fps) : -1;
+        const inside = current && playingSource === (current.sourceIndex ?? 0) && local >= 0 &&
+          local < Math.round((current.end - current.start) * state.fps);
+        const label = inside ? formatProgramTimecode(frame, state.fps) : "—";
+        if ($("programTimecode").textContent !== label) $("programTimecode").textContent = label;
+      }
+      function goToProgram(target) {
+        let position;
+        try {
+          position = locateProgramFrame(state, target);
+        } catch (error) {
+          $("programSeekStatus").textContent = error.message;
+          return;
+        }
+        stopShuttle();
+        stopSourceAudioSolo();
+        playCut = false;
+        const changed = active !== position.sceneIndex || sceneRangeAnchor !== null;
+        clearSceneRange();
+        active = position.sceneIndex;
+        seek(sources[position.sourceIndex].offset + position.sourceFrame / state.fps);
+        if (changed) renderAll();
+        applyClipPreviewAudio(true);
+        updateProgramClock(position.frame);
+        $("programSeekStatus").textContent = "Frame " + position.frame + " · Scene " + (active + 1);
+      }
+      $("programGo").onclick = () => goToProgram($("programTarget").value);
+      $("programTarget").onkeydown = event => {
+        if (event.key === "Enter" && !event.isComposing) {
+          event.preventDefault();
+          goToProgram(event.currentTarget.value);
+        }
+      };
+      $("programPrevious").onclick = () => goToProgram(Math.max(0, activeProgramFrame() - 1));
+      $("programNext").onclick = () => goToProgram(Math.min(programFrames() - 1, activeProgramFrame() + 1));
+      function audioClipSourceFrames(clip) {
+        return Math.round((sources[clip.sourceIndex]?.duration ?? 0) * state.fps);
+      }
+      function audioClipProblem(clip) {
+        if (!clip || typeof clip.id !== "string" || !clip.id || !Number.isSafeInteger(clip.sourceIndex) || !sources[clip.sourceIndex] ||
+          !Number.isSafeInteger(clip.offsetFrames) || clip.offsetFrames < 0 || !Number.isSafeInteger(clip.startFrame) || clip.startFrame < 0 ||
+          !Number.isSafeInteger(clip.durationFrames) || clip.durationFrames < 1 ||
+          (clip.volume !== undefined && (!Number.isFinite(clip.volume) || clip.volume < 0 || clip.volume > 1)) ||
+          (clip.muted !== undefined && typeof clip.muted !== "boolean") ||
+          (clip.pan !== undefined && (!Number.isFinite(clip.pan) || clip.pan < -1 || clip.pan > 1)) ||
+          (clip.fadeInFrames !== undefined && (!Number.isSafeInteger(clip.fadeInFrames) || clip.fadeInFrames < 0 || clip.fadeInFrames > clip.durationFrames)) ||
+          (clip.fadeOutFrames !== undefined && (!Number.isSafeInteger(clip.fadeOutFrames) || clip.fadeOutFrames < 0 || clip.fadeOutFrames > clip.durationFrames)))
+          return "Invalid independent audio clip.";
+        if (clip.offsetFrames + clip.durationFrames > audioClipSourceFrames(clip)) return "Audio clip exceeds its source recording.";
+        if (clip.startFrame + clip.durationFrames > programFrames()) return "Audio clip exceeds the shortened program timeline.";
+        return "";
+      }
+      function selectedAudioClip() {
+        return state.audioClips.find((clip) => clip.id === selectedAudioClipId) ?? null;
+      }
+      function freshAudioClipId() {
+        let id;
+        do id = `audio-clip-${Date.now().toString(36)}-${audioClipSequence++}`;
+        while (state.audioClips.some((clip) => clip.id === id));
+        return id;
+      }
+      function audioClipRows(clips) {
+        const rows = [];
+        for (const clip of [...clips].sort((a, b) => a.startFrame - b.startFrame || a.id.localeCompare(b.id))) {
+          let row = rows.find((items) => items.every((other) => other.startFrame + other.durationFrames <= clip.startFrame || clip.startFrame + clip.durationFrames <= other.startFrame));
+          if (!row) rows.push(row = []);
+          row.push(clip);
+        }
+        return rows;
+      }
+      function renderAudioClipControls() {
+        const clip = selectedAudioClip();
+        const valid = clip && !audioClipProblem(clip);
+        $("audioClipGain").disabled = !valid;
+        $("muteAudioClip").disabled = !valid;
+        $("soloAudioClip").disabled = !valid;
+        $("soloAudioClip").setAttribute("aria-pressed", String(clip?.id === audioClipSoloId));
+        $("soloAudioClip").textContent = clip?.id === audioClipSoloId ? "Stop audio clip solo" : "Solo audio clip";
+        $("deleteAudioClip").disabled = !clip;
+        $("duplicateAudioClip").disabled = !valid;
+        $("copyAudioClip").disabled = !valid;
+        $("pasteAudioClip").disabled = !audioClipClipboard;
+        $("audioClipGain").value = valid ? Number(clip.volume ?? 1).toFixed(2) : "";
+        const pan = Number(clip?.pan ?? 0);
+        $("audioClipPan").disabled = !valid;
+        $("audioClipPan").value = String(pan);
+        $("audioClipPanValue").textContent = panLabel(pan);
+        $("audioClipFadeIn").disabled = !valid;
+        $("audioClipFadeOut").disabled = !valid;
+        $("audioClipFadeIn").value = valid ? String(clip.fadeInFrames ?? 0) : "";
+        $("audioClipFadeOut").value = valid ? String(clip.fadeOutFrames ?? 0) : "";
+        $("muteAudioClip").setAttribute("aria-pressed", String(Boolean(clip?.muted)));
+        $("muteAudioClip").textContent = clip?.muted ? "Unmute audio clip" : "Mute audio clip";
+      }
+      function audioClipPointerFrame(event) {
+        const box = $("audioClipLanes").getBoundingClientRect();
+        return clamp(Math.round(((event.clientX - box.left) / Math.max(1, box.width)) * programFrames()), 0, programFrames());
+      }
+      function selectAudioClip(id) {
+        if (audioClipSoloId && audioClipSoloId !== id) stopAudioClipSolo();
+        selectedAudioClipId = state.audioClips.some((clip) => clip.id === id) ? id : null;
+        renderAudioClipLanes();
+      }
+      function beginAudioClipDrag(event, id, mode) {
+        const clip = state.audioClips.find((item) => item.id === id);
+        if (!clip || audioClipProblem(clip)) return;
+        event.preventDefault();
+        if (audioClipSoloId && audioClipSoloId !== id) stopAudioClipSolo();
+        selectedAudioClipId = id;
+        audioClipDrag = { id, mode, pointerFrame: audioClipPointerFrame(event), startFrame: clip.startFrame, offsetFrames: clip.offsetFrames, durationFrames: clip.durationFrames, remembered: false };
+        event.currentTarget.setPointerCapture?.(event.pointerId);
+        renderAudioClipControls();
+      }
+      function moveAudioClip(event) {
+        if (!audioClipDrag) return;
+        const clip = state.audioClips.find((item) => item.id === audioClipDrag.id);
+        if (!clip) return;
+        const delta = audioClipPointerFrame(event) - audioClipDrag.pointerFrame;
+        let next = { startFrame: audioClipDrag.startFrame, offsetFrames: audioClipDrag.offsetFrames, durationFrames: audioClipDrag.durationFrames };
+        if (audioClipDrag.mode === "move") next.startFrame = clamp(audioClipDrag.startFrame + delta, 0, programFrames() - next.durationFrames);
+        else if (audioClipDrag.mode === "left") {
+          const change = clamp(delta, -audioClipDrag.offsetFrames, audioClipDrag.durationFrames - 1);
+          next.startFrame = audioClipDrag.startFrame + change;
+          next.offsetFrames = audioClipDrag.offsetFrames + change;
+          next.durationFrames = audioClipDrag.durationFrames - change;
+        } else {
+          next.durationFrames = clamp(audioClipDrag.durationFrames + delta, 1, Math.min(audioClipSourceFrames(clip) - clip.offsetFrames, programFrames() - clip.startFrame));
+        }
+        if (next.startFrame === clip.startFrame && next.offsetFrames === clip.offsetFrames && next.durationFrames === clip.durationFrames) return;
+        if (!audioClipDrag.remembered) { remember(); audioClipDrag.remembered = true; }
+        Object.assign(clip, next);
+        renderAudioClipLanes();
+      }
+      function endAudioClipDrag() { if (audioClipDrag) renderWordCutReview(); audioClipDrag = null; }
+      function renderAudioClipLanes() {
+        const clips = Array.isArray(state.audioClips) ? state.audioClips : [];
+        reconcileAudioClipPreview();
+        if (!clips.length) {
+          $("audioClipLanes").replaceChildren();
+          renderAudioClipControls();
+          return;
+        }
+        const total = Math.max(1, programFrames());
+        const rows = audioClipRows(clips);
+        $("audioClipLanes").replaceChildren(...rows.map((items) => {
+          const row = document.createElement("div");
+          row.className = "audio-clip-row";
+          for (const clip of items) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "audio-clip" + (clip.muted ? " muted" : "");
+            button.dataset.audioClip = clip.id;
+            button.style.left = `${100 * clip.startFrame / total}%`;
+            button.style.width = `${100 * clip.durationFrames / total}%`;
+            button.setAttribute("aria-pressed", String(clip.id === selectedAudioClipId));
+            const problem = audioClipProblem(clip);
+            button.disabled = Boolean(problem);
+            button.title = problem || `${sources[clip.sourceIndex].source.split("/").at(-1)} · ${clip.durationFrames} frames`;
+            button.setAttribute("aria-label", problem || `Audio clip ${sources[clip.sourceIndex].source.split("/").at(-1)}, start ${clip.startFrame}, duration ${clip.durationFrames} frames.`);
+            const left = document.createElement("span"), right = document.createElement("span"), label = document.createElement("span");
+            left.className = "audio-clip-handle left"; right.className = "audio-clip-handle right";
+            label.className = "audio-clip-label"; label.textContent = sources[clip.sourceIndex].source.split("/").at(-1) + (clip.muted ? " · muted" : "");
+            left.onpointerdown = (event) => beginAudioClipDrag(event, clip.id, "left");
+            right.onpointerdown = (event) => beginAudioClipDrag(event, clip.id, "right");
+            button.onpointerdown = (event) => { if (event.target === button || event.target === label) beginAudioClipDrag(event, clip.id, "move"); };
+            button.onpointermove = moveAudioClip;
+            button.onpointerup = endAudioClipDrag;
+            button.onpointercancel = endAudioClipDrag;
+            button.onclick = () => selectAudioClip(clip.id);
+            button.append(left, label, right);
+            row.append(button);
+          }
+          return row;
+        }));
+        const invalid = clips.find(audioClipProblem);
+        $("audioClipStatus").textContent = invalid ? audioClipProblem(invalid) : "";
+        renderAudioClipControls();
+      }
+      function audioClipPlayer(clip) {
+        let player = audioClipPlayers.get(clip.id);
+        if (!player) {
+          player = document.createElement("audio");
+          player.preload = "auto";
+          player.dataset.audioClip = clip.id;
+          player.src = sourceUrl(sources[clip.sourceIndex]);
+          $("audioClipPreview").append(player);
+          audioClipPlayers.set(clip.id, player);
+        }
+        if (player.dataset.sourceIndex !== String(clip.sourceIndex)) {
+          player.pause(); player.dataset.sourceIndex = String(clip.sourceIndex);
+          player.src = sourceUrl(sources[clip.sourceIndex]);
+        }
+        return player;
+      }
+      function releaseAudioClipPreview(id) {
+        const player = audioClipPlayers.get(id); if (player) { player.pause(); player.remove(); audioClipPlayers.delete(id); }
+        const graph = audioClipGraphs.get(id); if (graph) { graph.source?.disconnect(); graph.gain.disconnect(); graph.panner.disconnect(); audioClipGraphs.delete(id); }
+      }
+      function reconcileAudioClipPreview() {
+        const ids = new Set((state.audioClips ?? []).map((clip) => clip.id));
+        if (audioClipSoloId && !ids.has(audioClipSoloId)) stopAudioClipSolo();
+        for (const id of new Set([...audioClipPlayers.keys(), ...audioClipGraphs.keys()])) if (!ids.has(id)) releaseAudioClipPreview(id);
+      }
+      function audioClipGraph(clip, player) {
+        if (window.location.protocol === "file:") return null;
+        const Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) return null;
+        try {
+          if (!clipAudioContext) clipAudioContext = new Context();
+          let graph = audioClipGraphs.get(clip.id);
+          if (!graph) {
+            const source = clipAudioContext.createMediaElementSource(player);
+            const gain = clipAudioContext.createGain();
+            const panner = clipAudioContext.createStereoPanner();
+            panner.channelCountMode = "explicit"; panner.channelCount = 2;
+            source.connect(gain).connect(panner).connect(clipAudioContext.destination);
+            graph = { source, gain, panner }; audioClipGraphs.set(clip.id, graph);
+          }
+          clipAudioContext.resume().catch(() => {});
+          return graph;
+        } catch { return null; }
+      }
+      function audioClipFade(clip, local) {
+        const fadeIn = clip.fadeInFrames ? Math.min(1, local / clip.fadeInFrames) : 1;
+        const fadeOut = clip.fadeOutFrames ? Math.min(1, 1 - (local - Math.max(0, clip.durationFrames - clip.fadeOutFrames)) / clip.fadeOutFrames) : 1;
+        return Math.max(0, fadeIn * fadeOut);
+      }
+      function syncAudioClipPlayers(frame = activeProgramFrame()) {
+        const clips = Array.isArray(state.audioClips) ? state.audioClips : [];
+        const sourceSolo = typeof sourceAudioSolo !== "undefined" && sourceAudioSolo;
+        for (const clip of clips) {
+          const player = audioClipPlayer(clip);
+          const problem = audioClipProblem(clip);
+          const local = frame - clip.startFrame;
+          const clipSolo = audioClipSoloId === clip.id;
+          const activeClip = !problem && !sourceSolo && (!audioClipSoloId || clipSolo) && local >= 0 && local < clip.durationFrames;
+          player.muted = sourceSolo || Boolean(audioClipSoloId && !clipSolo) || (!clipSolo && Boolean(clip.muted));
+          const graph = (clip.pan || clip.fadeInFrames || clip.fadeOutFrames) ? audioClipGraph(clip, player) : audioClipGraphs.get(clip.id);
+          const level = clamp(Number(clip.volume ?? 1), 0, 1) * audioClipFade(clip, local);
+          if (graph) {
+            player.volume = 1;
+            graph.gain.gain.setValueAtTime(activeClip ? level : 0, clipAudioContext.currentTime);
+            graph.panner.pan.setValueAtTime(Number(clip.pan ?? 0), clipAudioContext.currentTime);
+          } else player.volume = clamp(Number(clip.volume ?? 1), 0, 1);
+          if (!activeClip || video.paused) { player.pause(); continue; }
+          const expected = (clip.offsetFrames + local) / state.fps;
+          if (!Number.isFinite(player.currentTime) || Math.abs(player.currentTime - expected) > 0.12) player.currentTime = expected;
+          player.play().catch(() => {});
+        }
+        for (const [id, player] of audioClipPlayers) {
+          if (!clips.some((clip) => clip.id === id)) releaseAudioClipPreview(id);
+        }
+      }
+      function stopAudioClipSolo() {
+        if (!audioClipSoloId) return;
+        audioClipSoloId = null;
+        if (programAudioBeforeClipSolo) { video.muted = programAudioBeforeClipSolo.muted; video.volume = programAudioBeforeClipSolo.volume; }
+        programAudioBeforeClipSolo = null;
+        syncAudioClipPlayers(); renderAudioClipLanes();
+      }
+      function setAudioClipSolo(id) {
+        if (audioClipSoloId === id) return stopAudioClipSolo();
+        const clip = state.audioClips.find((item) => item.id === id);
+        if (!clip || audioClipProblem(clip)) return;
+        if (typeof sourceAudioSolo !== "undefined" && sourceAudioSolo) stopSourceAudioSolo();
+        programAudioBeforeClipSolo = { muted: video.muted, volume: video.volume };
+        audioClipSoloId = id; video.muted = true; video.volume = 0;
+        syncAudioClipPlayers(); renderAudioClipLanes();
+      }
+      $("addAudioClip").onclick = () => {
+        const sourceIndex = Number($("rangeSource").value), offsetFrames = $("rangeIn").valueAsNumber, durationFrames = $("rangeLength").valueAsNumber;
+        const clip = { id: freshAudioClipId(), sourceIndex, offsetFrames, startFrame: activeProgramFrame(), durationFrames };
+        if (state.audioClips.length >= 32 || audioClipProblem(clip)) {
+          $("audioClipStatus").textContent = state.audioClips.length >= 32 ? "At most 32 independent audio clips are supported." : audioClipProblem(clip);
+          return;
+        }
+        remember();
+        state.audioClips.push(clip); selectAudioClip(clip.id);
+      };
+      $("audioClipGain").onchange = () => {
+        const clip = selectedAudioClip(), volume = Number($("audioClipGain").value);
+        if (!clip || !Number.isFinite(volume) || volume < 0 || volume > 1) return renderAudioClipControls();
+        if ((clip.volume ?? 1) === volume) return;
+        remember();
+        if (volume === 1) delete clip.volume; else clip.volume = volume;
+        renderAudioClipLanes();
+      };
+      function updateAudioClipMix(key, value) {
+        const clip = selectedAudioClip(); if (!clip) return;
+        if (key === "pan" && (!Number.isFinite(value) || value < -1 || value > 1)) return renderAudioClipControls();
+        if ((key === "fadeInFrames" || key === "fadeOutFrames") && (!Number.isSafeInteger(value) || value < 0 || value > clip.durationFrames)) return renderAudioClipControls();
+        if ((clip[key] ?? 0) === value) return;
+        remember(); if (value === 0) delete clip[key]; else clip[key] = value;
+        renderAudioClipLanes(); syncAudioClipPlayers();
+        if (window.location.protocol === "file:") $("audioClipStatus").textContent = "Pan and fades are saved for export; file-origin preview uses native audio.";
+      }
+      $("audioClipPan").oninput = () => { const pan = Number($("audioClipPan").value); $("audioClipPanValue").textContent = panLabel(pan); };
+      $("audioClipPan").onchange = () => updateAudioClipMix("pan", Number($("audioClipPan").value));
+      $("audioClipFadeIn").onchange = () => updateAudioClipMix("fadeInFrames", $("audioClipFadeIn").valueAsNumber);
+      $("audioClipFadeOut").onchange = () => updateAudioClipMix("fadeOutFrames", $("audioClipFadeOut").valueAsNumber);
+      $("muteAudioClip").onclick = () => {
+        const clip = selectedAudioClip(); if (!clip) return;
+        remember(); clip.muted = !clip.muted; renderAudioClipLanes();
+      };
+      $("soloAudioClip").onclick = () => { const clip = selectedAudioClip(); if (clip) setAudioClipSolo(clip.id); };
+      $("deleteAudioClip").onclick = () => {
+        const clip = selectedAudioClip(); if (!clip) return;
+        if (audioClipSoloId === clip.id) stopAudioClipSolo();
+        remember(); state.audioClips = state.audioClips.filter((item) => item.id !== clip.id); selectedAudioClipId = null; releaseAudioClipPreview(clip.id); renderAudioClipLanes();
+      };
+      function pasteAudioClip(template) {
+        if (!template) return;
+        const clip = structuredClone(template);
+        clip.id = freshAudioClipId(); clip.startFrame = activeProgramFrame();
+        const problem = audioClipProblem(clip);
+        if (state.audioClips.length >= 32 || problem) {
+          $("audioClipStatus").textContent = state.audioClips.length >= 32 ? "At most 32 independent audio clips are supported." : `Cannot paste here: ${problem}`;
+          return;
+        }
+        remember(); state.audioClips.push(clip); selectAudioClip(clip.id);
+      }
+      $("copyAudioClip").onclick = () => {
+        const clip = selectedAudioClip(); if (!clip || audioClipProblem(clip)) return;
+        audioClipClipboard = structuredClone(clip); $("audioClipStatus").textContent = "Audio clip copied. Paste places it at the program playhead."; renderAudioClipControls();
+      };
+      $("pasteAudioClip").onclick = () => pasteAudioClip(audioClipClipboard);
+      $("duplicateAudioClip").onclick = () => pasteAudioClip(selectedAudioClip());
+      document.addEventListener("keydown", (event) => {
+        if (event.defaultPrevented || editableTarget(event.target) || !event.target.closest?.("#audioClipLanes")) return;
+        if (event.key !== "Delete" && event.key !== "Backspace") return;
+        const clip = selectedAudioClip(); if (!clip) return;
+        event.preventDefault();
+        if (audioClipSoloId === clip.id) stopAudioClipSolo();
+        remember(); state.audioClips = state.audioClips.filter((item) => item.id !== clip.id); selectedAudioClipId = null; releaseAudioClipPreview(clip.id); renderAudioClipLanes();
+      });
+      $("audioClipLanes").onpointermove = moveAudioClip;
+      $("audioClipLanes").onpointerup = endAudioClipDrag;
+      $("audioClipLanes").onpointercancel = endAudioClipDrag;
+      window.addEventListener("pointermove", moveAudioClip);
+      window.addEventListener("pointerup", endAudioClipDrag);
+      window.addEventListener("pointercancel", endAudioClipDrag);
+      video.addEventListener("play", () => syncAudioClipPlayers());
+      video.addEventListener("pause", () => syncAudioClipPlayers());
+      video.addEventListener("volumechange", () => syncAudioClipPlayers());
+      window.addEventListener("kavio-source-change", stopAudioClipSolo);
+      $("sourceMonitorAudio").addEventListener("pointerdown", stopAudioClipSolo);
+      /*WAVE_ZOOM*/
+      if (!Array.isArray(state.words)) state.words = [];
+      if (!Array.isArray(state.scenes) || !state.scenes.length)
+        state.scenes = [{ id: "scene-1", start: 0, end: Number(state.duration) || 0 }];
+      if (!Array.isArray(state.waveform)) state.waveform = [];
+      if (!Array.isArray(state.removedWordIndexes)) state.removedWordIndexes = [];
+      if (!Array.isArray(state.markers)) state.markers = [];
+      if (!Array.isArray(state.audioClips)) state.audioClips = [];
+      new ResizeObserver(renderPeaks).observe(wave);
+      updateHistoryControls();
+      updateRecoveryControl();
+      renderAll();
+      renderWordCutReview();
+      requestAnimationFrame(updatePlayhead);
+    </script>
+  </body>
+</html>

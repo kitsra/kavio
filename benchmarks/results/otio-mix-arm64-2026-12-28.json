@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-28",
+  "scope": "Local development packages. Synthetic 600 Hz recording. No external editor, live inference or publication.",
+  "focusedMacOS": {
+    "tests": 42,
+    "pass": 42,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "integratedMacOS": {
+    "tests": 547,
+    "pass": 547,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "fixture": "scripts/verify-otio-mix.mjs",
+  "comparison": "Within each platform, compare the complete decoded stereo s16le output of separate private-cache renders before and after OTIO interchange. Decoder padding included. RMS pairs are left and right by zero-based frame.",
+  "expected": "Left ramp at frames 1, 15, 28. Muted at 32 and 57. Independent right insert at 45. Repeated picture with right sound at 75.",
+  "consumers": [
+    {
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v25.2.1",
+      "python": "3.9.6",
+      "cliTasksPassed": 9,
+      "cliTasksPending": [
+        {
+          "id": "05",
+          "pending": "Human review of natural speech join on permissioned footage"
+        }
+      ],
+      "frames": 90,
+      "sampleRate": 48000,
+      "samplesPerChannel": 144384,
+      "identicalPCM": true,
+      "stereoRms": {
+        "1": [
+          0.00886143740569161,
+          0
+        ],
+        "15": [
+          0.08528115508140141,
+          0
+        ],
+        "28": [
+          0.008877418276903179,
+          0
+        ],
+        "32": [
+          0,
+          0
+        ],
+        "45": [
+          0,
+          0.07098729648174282
+        ],
+        "57": [
+          0,
+          0
+        ],
+        "75": [
+          0,
+          0.1331035867123829
+        ]
+      }
+    },
+    {
+      "platform": "linux",
+      "arch": "arm64",
+      "node": "v24.15.0",
+      "python": "3.12.3",
+      "cliTasksPassed": 9,
+      "cliTasksPending": [
+        {
+          "id": "05",
+          "pending": "Human review of natural speech join on permissioned footage"
+        }
+      ],
+      "frames": 90,
+      "sampleRate": 48000,
+      "samplesPerChannel": 144384,
+      "identicalPCM": true,
+      "stereoRms": {
+        "1": [
+          0.00886143740569161,
+          0
+        ],
+        "15": [
+          0.08613008767313865,
+          0
+        ],
+        "28": [
+          0.008960425516863936,
+          0
+        ],
+        "32": [
+          0,
+          0
+        ],
+        "45": [
+          0,
+          0.07098734016168692
+        ],
+        "57": [
+          0,
+          0
+        ],
+        "75": [
+          0,
+          0.1331035708686049
+        ]
+      }
+    }
+  ],
+  "hosts": {
+    "codex": "codex-cli 0.174.0",
+    "claude": "2.1.295 (Claude Code)",
+    "inference": "none"
+  },
+  "archives": [
+    {
+      "name": "schema",
+      "file": "kitsra-kavio-schema-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 7,
+      "sha256": "5bb5f3861ffd9bdcab547d2d86f165f3b3ab00402538733ac623c673cda1b486"
+    },
+    {
+      "name": "core",
+      "file": "kitsra-kavio-core-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "0a17bac26f3cf6be635f327e5ab64113376219df2f38acdc22b5eaf727b46808"
+    },
+    {
+      "name": "builder",
+      "file": "kitsra-kavio-builder-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "a45878ddf58a77c4f5be79927b5c698ec99ca65c5f556c7fa7599f2d0047bc5e"
+    },
+    {
+      "name": "browser-renderer",
+      "file": "kitsra-kavio-browser-renderer-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "4ab63c5c80cf8e8c3712458d40664756a2c61da30348fecb7567cbcbe79c6686"
+    },
+    {
+      "name": "render-worker",
+      "file": "kitsra-kavio-render-worker-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "cb63cbc6610dfec3d230c981b1349b1993946e47ba29ef5ae249bc6ff9bf860a"
+    },
+    {
+      "name": "ffmpeg",
+      "file": "kitsra-kavio-ffmpeg-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 6,
+      "sha256": "982fe5ef2ad43227bbb02b128ce0560020886ab9a027e03d0fb5d2574f55a26e"
+    },
+    {
+      "name": "render",
+      "file": "kitsra-kavio-render-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 120,
+      "sha256": "b51dadd087c42a8f0a980776f4be10dcc7ba3f95c57aeba7dcf42d3baf3e512e"
+    },
+    {
+      "name": "cli",
+      "file": "kitsra-kavio-cli-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 27,
+      "sha256": "08c8031ba6afcd42469c7e3d5f1a177bfb7775df20ed523361fa1883505a91b1"
+    },
+    {
+      "name": "mcp",
+      "file": "kitsra-kavio-mcp-0.4.1.tgz",
+      "version": "0.4.1",
+      "files": 50,
+      "sha256": "114baefc91c5d0f8b6d1e3150126035ad5bfe9cb056f5cb7dc4a39dfe8c7adfd"
+    }
+  ]
+}

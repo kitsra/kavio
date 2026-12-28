@@ -1,5 +1,5 @@
 import { schemaVersion } from "@kitsra/kavio-schema";
-import { createBrowserPreviewController, createBrowserRenderer, createExportPreviewComposition, createRenderHarnessHtml, nextPreviewFrame } from "./index.js";
+import { observePreviewResolution, selectPreviewProxies, createBrowserPreviewController, createBrowserRenderer, createExportPreviewComposition, createRenderHarnessHtml, nextPreviewFrame } from "./index.js";
 import type { KavioDocument } from "@kitsra/kavio-schema";
 
 class FakeStyle {
@@ -56,6 +56,8 @@ class FakeElement {
       this.children.push(child);
     }
   }
+
+  setAttribute(_name: string, _value: string): void {}
 
   addEventListener(_type: string, _listener: unknown): void {
     return undefined;
@@ -640,6 +642,12 @@ assert(
   customStyleValue(gridTransition, "mask-image").includes("linear-gradient"),
   "grid wipe applies a deterministic CSS mask"
 );
+const completeGridFrame = await renderer.renderFrame(34);
+const completeGrid = completeGridFrame.layers.find(entry => entry.id === "gridTransition")?.element;
+assert(completeGrid !== undefined, "complete grid remains visible");
+const gridPositions = customStyleValue(completeGrid, "mask-position").split(/[% ,]+/).filter(Boolean).map(Number);
+const expectedGridPositions = [0, 0, 50, 0, 100, 0, 0, 100, 50, 100, 100, 100];
+assert(gridPositions.length === expectedGridPositions.length && gridPositions.every((v, i) => Math.abs(v - expectedGridPositions[i]!) < 0.000001), "full grid cells span the layer using CSS leftover-space positioning");
 const whipTransitionFrame = await renderer.renderFrame(30);
 const whipTransition = whipTransitionFrame.layers.find((entry) => entry.id === "whipTransition")?.element;
 assert(whipTransition !== undefined, "camera whip layer renders at its first frame");
@@ -828,10 +836,107 @@ assertEqual(controlsRoot.children.length, 1, "preview controls are mounted into 
 
 await preview.setFrame(15);
 assertEqual(preview.state.frame, 15, "preview controller scrubs to a requested frame");
+await preview.setVideoProxies({ clip: "proxy.mp4" });
+async function currentClipUrl() {
+  const output = await preview.renderFrame();
+  const element = renderedElement(output.layers.find(layer => layer.id === "clipStatic")?.element);
+  return (childElement(element, 0) as unknown as HTMLVideoElement).src;
+}
+assertEqual(await currentClipUrl(), "proxy.mp4", "preview switches video source");
+assertEqual(preview.state.frame, 15, "proxy selection keeps playhead");
+assertEqual(composition.assets.clip?.src, "data:video/mp4;base64,stub", "master stays intact");
+await preview.setVideoProxies({});
+assertEqual(await currentClipUrl(), "data:video/mp4;base64,stub", "preview restores master");
+const wordsView = structuredClone(composition);
+const timedCaption = wordsView.layers.find(layer=>layer.id==="caption");
+if (timedCaption?.type !== "caption") throw new Error("Missing test caption");
+timedCaption.source={kind:"inline",cues:[{startFrame:0,endFrame:30,text:"「東京へ。」",words:[
+  {text:"東京",startFrame:0,endFrame:10},{text:"へ",startFrame:10,endFrame:20}
+]}]};
+await preview.loadComposition(wordsView);
+for (const tick of [15,0,20]) {
+  await preview.setFrame(tick);
+  const output = await preview.renderFrame();
+  const element = renderedElement(output.layers.find(layer=>layer.id==="caption")?.element);
+  assertEqual(element.children.map(child=>child.textContent).join(""),"「東京へ。」","no synthetic spaces around timed kana");
+  const active = element.children.filter(child=>"dataset" in child && child.dataset.kavioCaptionWordActive==="true");
+  assertEqual(active.map(child=>child.textContent).join(""),tick===15?"へ":tick===0?"東京":"","punctuation stays outside active word");
+}
+const loopView = structuredClone(composition);
+loopView.assets.clip = {type:"video",src:"data:video/mp4;base64,stub",trimStartFrames:1,trimEndFrames:7,loop:true};
+const repeated = loopView.layers.find(layer=>layer.id==="clipStatic");
+if (repeated?.type !== "video") throw new Error("Missing test video");
+Object.assign(repeated,{offsetFrames:1,playbackRate:1.5,reverse:true});
+await preview.loadComposition(loopView);
+for (const frame of [39,35,0,9,38]) {
+  await preview.setFrame(frame);
+  const output = await preview.renderFrame();
+  const element = renderedElement(output.layers.find(layer => layer.id === "clipStatic")?.element);
+  const media = childElement(element,0) as unknown as HTMLVideoElement;
+  assertEqual(media.currentTime,(2+Math.floor((39-frame)*1.5)%5)/25,"preview wraps source frames at exclusive trim end");
+}
+await preview.loadComposition(composition);
+await preview.setFrame(15);
+const ladder = { clip: [{width:1280,src:"large.mp4"}, {width:640,src:"small.mp4"}] };
+assertEqual(selectPreviewProxies(ladder,320,2).clip, "small.mp4", "proxy matches physical pixels");
+assertEqual(selectPreviewProxies(ladder,321,2).clip, "large.mp4", "proxy level rounds upward");
+assertEqual(selectPreviewProxies(ladder,1281).clip, undefined, "original above highest proxy");
+let resizeViewport = () => {};
+let viewportWidth = 300, disconnected = false;
+let releaseFirst!: () => void;
+const holdFirst = new Promise<void>(resolve => { releaseFirst = resolve; });
+const switches: string[] = [];
+const mockViewport = {
+  ownerDocument: { defaultView: {
+    devicePixelRatio: 2,
+    ResizeObserver: class {
+      constructor(resize: () => void) { resizeViewport = resize; }
+      observe() {}
+      disconnect() { disconnected = true; }
+    },
+    addEventListener() {}, removeEventListener() {}
+  }},
+  getBoundingClientRect: () => ({width: viewportWidth})
+};
+const stopObserving = observePreviewResolution({
+  async setVideoProxies(proxies) {
+    switches.push(proxies.clip ?? "original");
+    if (switches.length === 1) await holdFirst;
+    return preview.setVideoProxies(proxies);
+  }
+}, mockViewport as unknown as HTMLElement, ladder, error => { throw error; });
+viewportWidth = 500; resizeViewport();
+viewportWidth = 800; resizeViewport();
+assertEqual(switches.length, 1, "proxy reloads serialize");
+releaseFirst();
+await new Promise(resolve => setTimeout(resolve,0));
+assertEqual(switches.join(","), "small.mp4,original", "rapid resizes coalesce to latest physical width");
+viewportWidth = 700; resizeViewport();
+assertEqual(switches.length, 2, "same level does not reload");
+stopObserving();
+viewportWidth = 300; resizeViewport();
+assert(disconnected && switches.length === 2, "disposed proxy observer ignores later resizes");
+assertEqual(preview.state.frame, 15, "adaptive selection preserves playhead");
 await preview.setFrame(999);
 assertEqual(preview.state.frame, 39, "preview controller clamps scrubbed frames");
 await preview.step(1);
 assertEqual(preview.state.frame, 0, "preview controller frame stepping loops when enabled");
+const notifications: number[] = [];
+const unsubscribe = preview.subscribe(snapshot => notifications.push(snapshot.frame));
+preview.setLoop(false);
+await preview.setFrame(39);
+await preview.step(1);
+assertEqual(preview.state.frame, 39, "disabled loop stops at the last frame");
+preview.setMuted(true);
+assertEqual(preview.state.muted, true, "preview mute state");
+preview.setPlaybackRate(1.5);
+assertEqual(preview.state.playbackRate, 1.5, "preview playback speed");
+assert(notifications.includes(39), "subscribers receive frame changes");
+unsubscribe();
+const beforeUnsubscribed = notifications.length;
+preview.setLoop(true);
+assertEqual(notifications.length, beforeUnsubscribed, "unsubscribe detaches callback");
+await preview.setFrame(0);
 preview.play();
 assertEqual(preview.state.playing, true, "preview controller exposes play state");
 preview.pause();
@@ -856,18 +961,49 @@ assertEqual(preview.state.height, 640, "preview controller applies selected expo
 const verticalStage = childElement(previewRoot, 0);
 assertEqual(styleValue(verticalStage, "width"), "360px", "preview controller renders selected export aspect width");
 assertEqual(styleValue(verticalStage, "height"), "640px", "preview controller renders selected export aspect height");
+const dynamicPreview = structuredClone(composition);
+const headlineTemplate = dynamicPreview.layers.find(layer => layer.id === "headline");
+if (headlineTemplate?.type !== "text") throw new Error("Missing headline fixture");
+headlineTemplate.text = "{{title}}";
+await preview.loadComposition(dynamicPreview);
+await preview.setFrame(15);
+for (const title of ["First", "Revised"]) {
+  await preview.updateProps({ title });
+  const result = await preview.renderFrame();
+  assertEqual(result.frame, 15, "live prop updates preserve the frame");
+  assertEqual(result.layers.find(layer => layer.id === "headline")?.element.textContent, title, "live title is re-resolved from the template");
+}
+let fullscreenCalls = 0;
+Object.assign(previewRoot, { requestFullscreen: async () => { fullscreenCalls++; } });
+await preview.requestFullscreen();
+assertEqual(fullscreenCalls, 1, "fullscreen targets the mounted stage");
 preview.destroy();
 assertEqual(controlsRoot.children.length, 0, "preview controller removes controls on destroy");
+
+const contained = structuredClone(composition);
+const containedVideo = contained.layers.find(layer => layer.id === "clipStatic");
+if (containedVideo?.type !== "video") throw new Error("Missing crop fixture");
+containedVideo.fit = "contain";
+await renderer.loadComposition(contained);
+const containedFrame = await renderer.renderFrame(15);
+const containedElement = renderedElement(containedFrame.layers.find(layer => layer.id === "clipStatic")?.element);
+assertEqual(styleValue(childElement(containedElement, 0), "objectPosition"), "center center", "contain centers letterboxing despite cover crop metadata");
 
 // Render-harness captures must not paint video layers: ffmpeg supplies video
 // as the base/pip planes, so browser-rendered video would double-composite.
 const overlayDocument = new FakeDocument();
+const overlayRoot = new FakeElement(overlayDocument);
 const overlayRenderer = createBrowserRenderer({
   document: overlayDocument as unknown as Document,
+  root: overlayRoot as unknown as HTMLElement,
   renderVideoLayers: false
 });
-await overlayRenderer.loadComposition(composition);
+await overlayRenderer.loadComposition({
+  ...composition,
+  exports: [{ ...composition.exports[0]!, background: "#102030" }]
+});
 const overlayFrame = await overlayRenderer.renderFrame(15);
+assertEqual(styleValue(childElement(overlayRoot, 0), "background"), "transparent", "an export background cannot obscure FFmpeg video");
 assert(
   overlayFrame.layers.every((layer) => renderedElement(layer.element).dataset.kavioLayerType !== "video"),
   "renderVideoLayers:false omits video layers from rendered frames"

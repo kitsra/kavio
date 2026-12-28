@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavio · Editing recipes</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#172924;background:#f7f7f2;font:16px/1.5 system-ui,sans-serif;--rule:#d8ded7;--green:#124b3e}
+body,h1,h2,p{margin:0}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;color:inherit}
+header,main{max-width:1410px;margin:auto;padding-inline:clamp(18px,4vw,70px)}
+header{display:flex;align-items:center;gap:14px;height:80px;border-bottom:1px solid var(--rule)}
+header svg{width:32px;height:32px}header b{font-size:24px;letter-spacing:-1px}header span{padding-left:18px;border-left:1px solid #bec9c1;color:#43554f}
+main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(24px,4vw,64px);padding-bottom:44px}
+aside{padding:32px 0 16px;align-self:start;position:sticky;top:0;max-height:100vh;overflow:auto;scrollbar-width:thin}
+label,.label,summary{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#50605a}
+input,select{display:block;width:100%;margin:8px 0 15px;border:1px solid #b9c6be;background:white;border-radius:8px;padding:10px}
+nav a,.action,button{display:flex;align-items:center;min-height:44px;font-size:14px;font-weight:560;text-decoration:none;border:0;background:none;cursor:pointer;border-radius:7px}
+nav a{gap:12px;padding:8px 12px}nav a span{font:12px ui-monospace,monospace;opacity:.72}
+nav a:hover,button:hover{background:#e2e8de}nav a[aria-current]{background:var(--green);color:white}
+:focus-visible{outline:3px solid #c45118;outline-offset:3px}
+article{min-width:0;padding:36px 0}h1{font-size:clamp(30px,4.2vw,55px);letter-spacing:-.05em;line-height:1.13;margin:6px 0 14px}
+.lead{font-size:clamp(17px,1.6vw,22px);color:#445950;margin-bottom:24px;max-width:58ch}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,26%);gap:26px;align-items:start}
+video{display:block;background:#101e21;width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:12px}
+h2{font-size:18px;letter-spacing:-.025em;margin-bottom:8px}
+#check{color:#43534c;line-height:1.6;margin-bottom:24px}
+.action{justify-content:center;text-align:center;padding:11px 12px;color:#fff;background:var(--green);margin-bottom:8px;gap:8px}
+.action:hover{background:#1b6453}.secondary{display:flex;flex-direction:column;align-items:start}
+.secondary a{display:flex;align-items:center;font-size:14px;min-height:44px;font-weight:550}
+#track{display:flex;gap:3px;border-radius:6px;overflow:hidden;margin-top:12px}
+#track button{border-radius:0;justify-content:center;min-width:44px;overflow:hidden;padding:0;box-shadow:inset 0 -3px transparent}
+#track button[aria-pressed=true]{box-shadow:inset 0 -4px #151e23}
+#track button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+#track button:focus-visible{outline-offset:-4px;outline-color:white}
+#track button:hover{filter:brightness(.92)}
+.meta{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;color:#57695e;margin-top:11px}
+details{border-block:1px solid var(--rule);margin-top:24px;padding:8px 0}
+summary{cursor:pointer;line-height:44px}pre{overflow:auto;max-height:380px;color:#c4ece0;background:#142b28;border-radius:10px;padding:20px;font:13px/1.65 ui-monospace,monospace}
+#frames{display:flex;gap:10px;padding:4px;overflow:auto}#frames button{display:block;flex:none;padding:0 0 4px;line-height:1.6;font:12px ui-monospace,monospace}
+#frames img{display:block;object-fit:contain;background:#142b28;width:126px;height:71px;border-radius:6px;margin-bottom:6px}
+.frames-heading{margin-top:26px}#empty{margin:8px 0}#error{color:#973316}
+#mobile{display:none}
+@media(max-width:1050px){main{grid-template-columns:216px minmax(0,1fr)}.work{display:block}.notes{margin-top:22px}.secondary{flex-direction:row;gap:18px;flex-wrap:wrap}.action{display:inline-flex}#check{margin-bottom:12px}}
+@media(max-width:740px){header{height:64px}header span{font-size:14px}main{display:block}aside{display:none}#mobile{display:block;padding-top:20px}article{padding:8px 0}.lead{margin-bottom:18px}.action{display:flex}.secondary{gap:0;justify-content:space-between}.secondary a{font-size:13px}.meta{font-size:11px}}
+</style>
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#124b3e" d="M1 3h8v26H1zM11 16 22 3h10L20 16l12 13H22z"/></svg><b>Kavio</b><span>Editing recipes</span></header>
+<main>
+<aside><label for="filter">Find a recipe</label><input id="filter" type="search" placeholder="Search by task">
+<nav aria-label="Recipes"></nav><p role="status" id="empty" hidden>No matches. Clear the search to see all recipes.</p></aside>
+<div id="mobile"><label for="pick">Choose a recipe</label><select id="pick"></select></div>
+<article>
+<div class="label" id="number"></div><h1 id="title"></h1><p class="lead" id="prompt"></p>
+<div class="work"><div>
+<video id="video" aria-label="Rendered example without audio" controls playsinline muted preload="metadata"></video>
+<p id="error" role="alert" hidden>Preview unavailable. Download the MP4 or regenerate this recipe.</p>
+<div id="track" role="group" aria-label="Seek to a scene"></div>
+<div class="meta"><span id="counter"></span><span id="duration"></span></div>
+</div><div class="notes"><h2>What to check</h2><p id="check"></p>
+<a class="action" id="edit">Open in editor <span aria-hidden="true">↗</span></a>
+<div class="secondary"><a id="download">Open MP4</a><a id="project" download>Project JSON</a><a id="input">Starting edit</a></div>
+</div></div>
+<h2 class="frames-heading">Check the cuts</h2>
+<div id="frames" role="group" aria-label="Seek to a decoded frame"></div>
+<details><summary>Request and source ranges</summary><pre id="request"></pre><a id="operation" download>Download request JSON</a></details>
+</article></main>
+<script>
+const catalogue = /*CATALOGUE*/;
+const byId = id => document.getElementById(id);
+const video = byId("video");
+const choices = catalogue.map(row => {
+  const link = document.createElement("a");
+  link.href = "#"+row.id;
+  const number = document.createElement("span");
+  number.textContent = row.id;
+  link.append(number,row.title);
+  document.querySelector("nav").append(link);
+  byId("pick").add(new Option(row.id+"  "+row.title,row.id));
+  return link;
+});
+byId("filter").oninput = event => {
+  const query = event.target.value.trim().toLowerCase();
+  choices.forEach((link,i) => {
+    const row = catalogue[i];
+    link.style.display = (row.id+" "+row.title+" "+row.prompt).toLowerCase().includes(query) ? "" : "none";
+  });
+  byId("empty").hidden = choices.some(link => !link.style.display);
+};
+byId("pick").onchange = e => { location.hash = e.target.value; };
+function seek(frame) {
+  video.pause();
+  video.currentTime = frame/20;
+  update();
+}
+let current;
+function jsonDownload(link, filename, value) {
+  if (link.href.startsWith("blob:")) URL.revokeObjectURL(link.href);
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+"\n"],{type:"application/json"}));
+  link.download = filename;
+}
+function update() {
+  const frame = Math.min(current.frames-1,Math.floor(video.currentTime*20+0.001));
+  byId("counter").textContent = "Frame "+frame+" / "+(current.frames-1);
+  let start=0;
+  Array.from(byId("track").children).forEach((button,i) => {
+    const end = start+current.timeline[i].frames;
+    button.setAttribute("aria-pressed",String(frame>=start && frame<end));
+    start=end;
+  });
+}
+function show() {
+  const row = current = catalogue.find(r => "#"+r.id === location.hash) ?? catalogue[0];
+  choices.forEach((a,i)=>catalogue[i]===row ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  byId("pick").value=row.id;
+  document.title = row.title+" · Kavio";
+  byId("number").textContent="Recipe "+row.id;
+  for (const key of ["title","prompt","check"]) byId(key).textContent=row[key];
+  byId("duration").textContent=(row.frames/20).toFixed(2)+" s · 20 fps";
+  byId("request").textContent=JSON.stringify({request:row.request,sourceRanges:row.expected},null,2);
+  jsonDownload(byId("project"),row.id+".json",row.project);
+  byId("download").href=row.id+".mp4";
+  byId("edit").href=row.id+".html";
+  byId("input").href=row.id==="02" ? "01.html" : "base.html";
+  jsonDownload(byId("operation"),row.id+".request.json",row.request);
+  byId("error").hidden=true;
+  video.poster=row.shots[0].src;
+  video.src=row.id+".webm";
+  byId("track").replaceChildren();
+  let start=0;
+  for(const segment of row.timeline){
+    const button=document.createElement("button"),label=document.createElement("span"),at=start;
+    button.style.flex=segment.frames+" 1 0";
+    button.style.background=segment.color;
+    button.style.color=segment.name==="City"?"white":"#112a29";
+    label.textContent=segment.name;
+    button.append(label);
+    button.setAttribute("aria-label",segment.name+" at frame "+at);
+    button.onclick=()=>seek(at);
+    byId("track").append(button);
+    start+=segment.frames;
+  }
+  byId("frames").replaceChildren();
+  for(const shot of row.shots){
+    const button=document.createElement("button"),image=document.createElement("img");
+    image.src=shot.src;
+    image.alt="";
+    button.append(image,"Frame "+shot.frame);
+    button.onclick=()=>seek(shot.frame);
+    byId("frames").append(button);
+  }
+  update();
+}
+video.ontimeupdate=update;
+video.onseeked=update;
+video.onerror=()=>{byId("error").hidden=false;};
+window.addEventListener("hashchange",show);
+show();
+</script>
+</html>

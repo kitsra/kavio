@@ -216,6 +216,7 @@ export interface RenderOutputCodecs {
 }
 
 export interface RenderToolMetadata {
+  native?: { protocol: number; filmcraftRevision: string };
   ffmpeg: {
     version: string;
   };

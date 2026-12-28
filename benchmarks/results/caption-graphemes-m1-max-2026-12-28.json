@@ -1,0 +1,139 @@
+{
+  "cpu": "Apple M1 Max",
+  "width": 640,
+  "height": 144,
+  "fps": 30,
+  "durationFrames": 180,
+  "family": "Arial",
+  "inputs": {
+    "reference": "99600a43e2cec123695be9e74d1468be9221127ab5718298b3ae72565544d261",
+    "current": "3101b32b432bf532d340b2d62a51a71e8eb551b403ad062f646943900085a73a",
+    "font": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9"
+  },
+  "summary": {
+    "reference": {
+      "medianMs": 69.67270899999858,
+      "medianFirstFrameMs": 4.703749999999673,
+      "madMs": 1.5257070000016029,
+      "fps": 2583.5079844534775
+    },
+    "current": {
+      "medianMs": 67.49287499999991,
+      "medianFirstFrameMs": 4.595083000000159,
+      "madMs": 0.14395800000056624,
+      "fps": 2666.9481778632226
+    }
+  },
+  "changePercent": -3.1286769687665084,
+  "rows": [
+    {
+      "pass": 0,
+      "warmup": true,
+      "name": "current",
+      "ms": 74.85479200000009,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 6.411207999999988,
+      "composites": 180
+    },
+    {
+      "pass": 0,
+      "warmup": true,
+      "name": "reference",
+      "ms": 582.1460419999999,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 499.33429099999967,
+      "composites": 180
+    },
+    {
+      "pass": 1,
+      "warmup": false,
+      "name": "reference",
+      "ms": 71.19841600000018,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.399042000000009,
+      "composites": 180
+    },
+    {
+      "pass": 1,
+      "warmup": false,
+      "name": "current",
+      "ms": 66.8038749999996,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.595083000000159,
+      "composites": 180
+    },
+    {
+      "pass": 2,
+      "warmup": false,
+      "name": "current",
+      "ms": 67.63683300000048,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.520375000000058,
+      "composites": 180
+    },
+    {
+      "pass": 2,
+      "warmup": false,
+      "name": "reference",
+      "ms": 75.99695799999972,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.703749999999673,
+      "composites": 180
+    },
+    {
+      "pass": 3,
+      "warmup": false,
+      "name": "reference",
+      "ms": 69.67270899999858,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 5.165750000000116,
+      "composites": 180
+    },
+    {
+      "pass": 3,
+      "warmup": false,
+      "name": "current",
+      "ms": 67.49287499999991,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.433999999999287,
+      "composites": 180
+    },
+    {
+      "pass": 4,
+      "warmup": false,
+      "name": "current",
+      "ms": 72.03712500000074,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.616665999999896,
+      "composites": 180
+    },
+    {
+      "pass": 4,
+      "warmup": false,
+      "name": "reference",
+      "ms": 68.3603750000002,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.563874999999825,
+      "composites": 180
+    },
+    {
+      "pass": 5,
+      "warmup": false,
+      "name": "reference",
+      "ms": 67.75637500000084,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.847582999998849,
+      "composites": 180
+    },
+    {
+      "pass": 5,
+      "warmup": false,
+      "name": "current",
+      "ms": 67.45704099999966,
+      "rgb": "47ae178f05f29404fa2dff6f02d5fd6e63f17fdee4a9cce18280f9a804dd0bd5",
+      "firstFrameMs": 4.676875000001019,
+      "composites": 180
+    }
+  ],
+  "excluded": []
+}

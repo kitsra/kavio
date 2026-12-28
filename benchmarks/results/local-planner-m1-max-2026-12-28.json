@@ -1,0 +1,842 @@
+{
+  "date": "2026-12-28",
+  "scope": "Development experiments with changing descriptions and request context. No host model sessions. Session cost was not measured.",
+  "finalRunnerSha256": "ea35234a5d04eefb6e84039b0831330a44738a19cf18dc6113b337226f7da957",
+  "finalToolSha256": "426493545f1ead5a81d80aa9c71d1417e524e1c8a4f6cf4cdd0551288ce35942",
+  "allDevelopmentTurns": {
+    "failed": 6,
+    "blocked-by-first-turn": 3,
+    "passed": 11
+  },
+  "finalConfigurationTurns": {
+    "passed": 4
+  },
+  "runs": [
+    {
+      "configuration": "Initial tool description, no thinking, no timing details in ledger",
+      "version": 1,
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Remove the first half second of this three-second recording. Keep the rest unchanged.",
+          "status": "failed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit"
+          ],
+          "retries": 0,
+          "inputTokens": 665,
+          "outputTokens": 40,
+          "loadMs": 6662,
+          "toolCalls": 1,
+          "stage": "timing",
+          "elapsedMs": 8781
+        },
+        {
+          "prompt": "Restore the opening and remove the final half second instead. Keep the same overall length.",
+          "status": "blocked-by-first-turn",
+          "tools": [],
+          "retries": 0
+        }
+      ]
+    },
+    {
+      "configuration": "Initial tool description, no thinking, timing diagnostics",
+      "version": 1,
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Remove the first half second of this three-second recording. Keep the rest unchanged.",
+          "status": "failed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit"
+          ],
+          "retries": 0,
+          "inputTokens": 665,
+          "outputTokens": 40,
+          "loadMs": 3,
+          "toolCalls": 1,
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 1.5,
+              "end": 3
+            }
+          ],
+          "plannedFrames": 36,
+          "stage": "timing",
+          "elapsedMs": 977
+        },
+        {
+          "prompt": "Restore the opening and remove the final half second instead. Keep the same overall length.",
+          "status": "blocked-by-first-turn",
+          "tools": [],
+          "retries": 0
+        }
+      ]
+    },
+    {
+      "configuration": "Expanded units and operation descriptions, no thinking",
+      "version": 1,
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Remove the first half second of this three-second recording. Keep the rest unchanged.",
+          "status": "failed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit"
+          ],
+          "retries": 0,
+          "inputTokens": 791,
+          "outputTokens": 42,
+          "loadMs": 3,
+          "toolCalls": 1,
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 2
+            }
+          ],
+          "plannedFrames": 36,
+          "stage": "timing",
+          "elapsedMs": 1675
+        },
+        {
+          "prompt": "Restore the opening and remove the final half second instead. Keep the same overall length.",
+          "status": "blocked-by-first-turn",
+          "tools": [],
+          "retries": 0
+        }
+      ]
+    },
+    {
+      "configuration": "Expanded descriptions with thinking, no retry",
+      "version": 1,
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "think": true,
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Remove the first half second of this three-second recording. Keep the rest unchanged.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "inputTokens": 793,
+          "outputTokens": 344,
+          "loadMs": 10,
+          "toolCalls": 1,
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0.5,
+              "end": 3
+            }
+          ],
+          "plannedFrames": 60,
+          "frames": 60,
+          "sourceFrames": [
+            12,
+            71
+          ],
+          "revision": "a52a67f27725a39979c1946d64c325053bc097cdbad9fbfe2dc8cf0a54f59316",
+          "elapsedMs": 9059
+        },
+        {
+          "prompt": "Restore the opening and remove the final half second instead. Keep the same overall length.",
+          "status": "failed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit"
+          ],
+          "retries": 0,
+          "inputTokens": 795,
+          "outputTokens": 778,
+          "loadMs": 3,
+          "toolCalls": 1,
+          "operations": [
+            {
+              "op": "trim_scene",
+              "start": 0,
+              "end": 2.5
+            }
+          ],
+          "code": "INVALID_EDIT",
+          "stage": "tool-schema",
+          "elapsedMs": 18800
+        }
+      ]
+    },
+    {
+      "configuration": "Strict trim guidance, one validation retry available",
+      "version": 1,
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "think": true,
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Remove the first half second of this three-second recording. Keep the rest unchanged.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 807,
+              "outputTokens": 268,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.5,
+                  "end": 3
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 60,
+          "frames": 60,
+          "sourceFrames": [
+            12,
+            71
+          ],
+          "revision": "a52a67f27725a39979c1946d64c325053bc097cdbad9fbfe2dc8cf0a54f59316",
+          "elapsedMs": 7690
+        },
+        {
+          "prompt": "Restore the opening and remove the final half second instead. Keep the same overall length.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 809,
+              "outputTokens": 1220,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "ripple_in",
+                  "deltaFrames": -12
+                },
+                {
+                  "op": "trim_scene",
+                  "start": 0,
+                  "end": 2.5
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 60,
+          "frames": 60,
+          "sourceFrames": [
+            0,
+            59
+          ],
+          "revision": "4e8334a6a3e80bd04fbd5f543aad9cb023979ef11138c23141e0791f5e207382",
+          "elapsedMs": 33573
+        }
+      ]
+    },
+    {
+      "configuration": "Strict trim guidance, alternate request",
+      "version": 1,
+      "variant": "alternate",
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "think": true,
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Cut the first 0.25 seconds from the three-second take and leave its ending alone.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 811,
+              "outputTokens": 227,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.25,
+                  "end": 3
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 66,
+          "frames": 66,
+          "sourceFrames": [
+            6,
+            71
+          ],
+          "revision": "bed4b4e4c8285156de381d3858993545a1a422c9eef98906f14291ca213868c2",
+          "elapsedMs": 8592
+        },
+        {
+          "prompt": "Undo that opening trim. This time drop the last 0.75 seconds of the original recording.",
+          "status": "failed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "plan_edit"
+          ],
+          "retries": 1,
+          "attempts": [
+            {
+              "inputTokens": 814,
+              "outputTokens": 802,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0,
+                  "end": 2
+                }
+              ],
+              "code": "INVALID_EDIT"
+            },
+            {
+              "inputTokens": 919,
+              "outputTokens": 652,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.25,
+                  "end": 2.25
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 48,
+          "stage": "timing",
+          "elapsedMs": 49102
+        }
+      ]
+    },
+    {
+      "configuration": "Absolute source range available",
+      "version": 1,
+      "variant": "standard",
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "think": true,
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Remove the first half second of this three-second recording. Keep the rest unchanged.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 860,
+              "outputTokens": 281,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.5,
+                  "end": 3
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 60,
+          "frames": 60,
+          "sourceFrames": [
+            12,
+            71
+          ],
+          "revision": "a52a67f27725a39979c1946d64c325053bc097cdbad9fbfe2dc8cf0a54f59316",
+          "elapsedMs": 9979
+        },
+        {
+          "prompt": "Restore the opening and remove the final half second instead. Keep the same overall length.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 862,
+              "outputTokens": 1427,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "ripple_in",
+                  "deltaFrames": -12
+                },
+                {
+                  "op": "ripple_out",
+                  "deltaFrames": -12
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 60,
+          "frames": 60,
+          "sourceFrames": [
+            0,
+            59
+          ],
+          "revision": "4e8334a6a3e80bd04fbd5f543aad9cb023979ef11138c23141e0791f5e207382",
+          "elapsedMs": 44751
+        }
+      ]
+    },
+    {
+      "configuration": "Absolute source range available, alternate request",
+      "version": 1,
+      "variant": "alternate",
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "think": true,
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Cut the first 0.25 seconds from the three-second take and leave its ending alone.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 864,
+              "outputTokens": 216,
+              "loadMs": 4,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.25,
+                  "end": 3
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 66,
+          "frames": 66,
+          "sourceFrames": [
+            6,
+            71
+          ],
+          "revision": "bed4b4e4c8285156de381d3858993545a1a422c9eef98906f14291ca213868c2",
+          "elapsedMs": 5124
+        },
+        {
+          "prompt": "Undo that opening trim. This time drop the last 0.75 seconds of the original recording.",
+          "status": "failed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 867,
+              "outputTokens": 824,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "ripple_in",
+                  "deltaFrames": -6
+                },
+                {
+                  "op": "set_scene_range",
+                  "start": 0,
+                  "end": 2.5
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 60,
+          "stage": "timing",
+          "elapsedMs": 23673
+        }
+      ]
+    },
+    {
+      "configuration": "Prior brief and timing, standard request",
+      "version": 2,
+      "variant": "standard",
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "think": true,
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Remove the first half second of this three-second recording. Keep the rest unchanged.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 860,
+              "outputTokens": 281,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.5,
+                  "end": 3
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 60,
+          "frames": 60,
+          "sourceFrames": [
+            12,
+            71
+          ],
+          "revision": "a52a67f27725a39979c1946d64c325053bc097cdbad9fbfe2dc8cf0a54f59316",
+          "elapsedMs": 8874
+        },
+        {
+          "prompt": "Restore the opening and remove the final half second instead. Keep the same overall length.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 942,
+              "outputTokens": 1490,
+              "loadMs": 5,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "set_scene_range",
+                  "start": 0,
+                  "end": 2.5
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 60,
+          "frames": 60,
+          "sourceFrames": [
+            0,
+            59
+          ],
+          "revision": "4e8334a6a3e80bd04fbd5f543aad9cb023979ef11138c23141e0791f5e207382",
+          "elapsedMs": 43794
+        }
+      ]
+    },
+    {
+      "configuration": "Prior brief and timing, alternate request",
+      "version": 2,
+      "variant": "alternate",
+      "mode": "fixed-tool-prediction",
+      "model": {
+        "name": "gemma4:latest",
+        "think": true,
+        "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+        "quantization": "Q4_K_M",
+        "ollama": "0.40.19"
+      },
+      "system": "Propose exactly one plan_edit tool call. Use only scene IDs in the inspection. Follow the request, preserving all other content. The recording starts at zero. Use the current timeline for each revision.",
+      "platform": "darwin",
+      "cpu": "Apple M1 Max",
+      "node": "v25.2.1",
+      "cache": "fresh render directory",
+      "cost": null,
+      "interventions": 0,
+      "setup": [
+        "doctor_edit",
+        "ingest_edit"
+      ],
+      "results": [
+        {
+          "prompt": "Cut the first 0.25 seconds from the three-second take and leave its ending alone.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 864,
+              "outputTokens": 216,
+              "loadMs": 3,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "trim_scene",
+                  "start": 0.25,
+                  "end": 3
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 66,
+          "frames": 66,
+          "sourceFrames": [
+            6,
+            71
+          ],
+          "revision": "bed4b4e4c8285156de381d3858993545a1a422c9eef98906f14291ca213868c2",
+          "elapsedMs": 6573
+        },
+        {
+          "prompt": "Undo that opening trim. This time drop the last 0.75 seconds of the original recording.",
+          "status": "passed",
+          "tools": [
+            "inspect_edit",
+            "plan_edit",
+            "apply_edit",
+            "render_edit",
+            "audit_edit_export",
+            "storyboard_edit"
+          ],
+          "retries": 0,
+          "attempts": [
+            {
+              "inputTokens": 951,
+              "outputTokens": 434,
+              "loadMs": 4,
+              "toolCalls": 1,
+              "operations": [
+                {
+                  "op": "set_scene_range",
+                  "start": 0,
+                  "end": 2.25
+                }
+              ]
+            }
+          ],
+          "plannedFrames": 54,
+          "frames": 54,
+          "sourceFrames": [
+            0,
+            53
+          ],
+          "revision": "9623988582cdd80c56008fdc1d0964001622892c404bda356eb53603fe11e9e6",
+          "elapsedMs": 12101
+        }
+      ]
+    }
+  ]
+}

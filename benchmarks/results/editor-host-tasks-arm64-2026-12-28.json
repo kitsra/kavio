@@ -1,0 +1,1483 @@
+{
+  "version": 1,
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M1 Max",
+  "node": "v25.2.1",
+  "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "cache": "private per host, fresh source paths for task 10",
+  "engine": "0.4.1",
+  "model": null,
+  "tokens": null,
+  "cost": null,
+  "interventions": 0,
+  "codex": {
+    "version": "codex-cli 0.174.0",
+    "discovery": "passed",
+    "tools": 32,
+    "names": [
+      "analyze_edit",
+      "apply_edit",
+      "audit_edit",
+      "audit_edit_export",
+      "checkout_edit",
+      "commit_edit",
+      "convert_otio",
+      "convert_subtitles",
+      "create_video_proxy",
+      "doctor_edit",
+      "edit_history",
+      "identify_edit",
+      "ingest_edit",
+      "inspect_audio_loudness",
+      "inspect_composition",
+      "inspect_edit",
+      "inspect_html",
+      "inspect_video_frame",
+      "list_export_presets",
+      "migrate_composition",
+      "plan_edit",
+      "plan_render",
+      "read_analysis",
+      "read_transcript",
+      "reframe_edit",
+      "render",
+      "render_edit",
+      "resolve_props",
+      "search_transcript",
+      "storyboard_edit",
+      "suggest_edits",
+      "validate_composition"
+    ],
+    "loop": {
+      "calls": [
+        {
+          "tool": "doctor_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "doctor_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "ingest_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "INVALID_EDIT"
+        },
+        {
+          "tool": "plan_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "EDIT_FAILED"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "tool": "storyboard_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "STALE_REVISION"
+        },
+        {
+          "tool": "plan_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "tool": "storyboard_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_subtitles",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_subtitles",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_otio",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_otio",
+          "code": "ok"
+        },
+        {
+          "tool": "create_video_proxy",
+          "code": "MCP_INPUT_INVALID"
+        }
+      ],
+      "original": "49a99874b6cd07c3d43225e50ac518c3cbd5c226d682db035e1c24163d570e06",
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        }
+      ],
+      "sourceAndProjectUnchanged": true,
+      "missingFfmpeg": {
+        "blocked": true,
+        "recoveryHint": true,
+        "exportAbsent": true
+      },
+      "tasks": [
+        {
+          "id": "01",
+          "prompt": "Ingest two recordings with supplied words.",
+          "calls": [
+            {
+              "tool": "ingest_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "elapsedMs": 162
+        },
+        {
+          "id": "02",
+          "prompt": "Trim the first half second and check sync.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "trim.mp4",
+              "frames": 105,
+              "rendered": [
+                "s0-scene-001",
+                "s1-scene-001"
+              ],
+              "reused": []
+            }
+          ],
+          "markerSeconds": 0.521625,
+          "elapsedMs": 1629
+        },
+        {
+          "id": "03",
+          "prompt": "Move the silent blue recording first.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "move.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 1238
+        },
+        {
+          "id": "04",
+          "prompt": "Correct Kay to Kai without changing timing.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "name.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 1243
+        },
+        {
+          "id": "05",
+          "prompt": "Remove only the hesitation.",
+          "calls": [
+            {
+              "tool": "edit_history",
+              "code": "ok"
+            },
+            {
+              "tool": "commit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "commit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "checkout_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "commit_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "pending",
+          "retries": 1,
+          "outputs": [
+            {
+              "filename": "removed.mp4",
+              "frames": 111,
+              "rendered": [
+                "s0-scene-001",
+                "word-cut-1"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "pending": "Human review of natural speech join on permissioned footage",
+          "elapsedMs": 1396
+        },
+        {
+          "id": "06",
+          "prompt": "Disable captions without changing source audio.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "off.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 474
+        },
+        {
+          "id": "07",
+          "prompt": "Recover from a stale revision.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "STALE_REVISION"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 1,
+          "elapsedMs": 4
+        },
+        {
+          "id": "08",
+          "prompt": "Reject the whole batch when a scene ID is unknown.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "INVALID_EDIT"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "elapsedMs": 2
+        },
+        {
+          "id": "09",
+          "prompt": "Detect and repair seeded text overflow.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "issues": [
+            [
+              "TEXT_OVERFLOW",
+              "motion-0-0",
+              15
+            ],
+            [
+              "TEXT_OVERFLOW",
+              "motion-0-0",
+              24
+            ]
+          ],
+          "elapsedMs": 1816
+        },
+        {
+          "id": "10",
+          "prompt": "Re-export a corrected name and reuse the unchanged scene.",
+          "calls": [
+            {
+              "tool": "ingest_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "before.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001",
+                "s1-scene-001"
+              ],
+              "reused": []
+            },
+            {
+              "filename": "after.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 2482
+        }
+      ]
+    }
+  },
+  "claude": {
+    "version": "2.1.295 (Claude Code)",
+    "connection": "passed",
+    "tools": 32,
+    "names": [
+      "analyze_edit",
+      "apply_edit",
+      "audit_edit",
+      "audit_edit_export",
+      "checkout_edit",
+      "commit_edit",
+      "convert_otio",
+      "convert_subtitles",
+      "create_video_proxy",
+      "doctor_edit",
+      "edit_history",
+      "identify_edit",
+      "ingest_edit",
+      "inspect_audio_loudness",
+      "inspect_composition",
+      "inspect_edit",
+      "inspect_html",
+      "inspect_video_frame",
+      "list_export_presets",
+      "migrate_composition",
+      "plan_edit",
+      "plan_render",
+      "read_analysis",
+      "read_transcript",
+      "reframe_edit",
+      "render",
+      "render_edit",
+      "resolve_props",
+      "search_transcript",
+      "storyboard_edit",
+      "suggest_edits",
+      "validate_composition"
+    ],
+    "discovery": "passed",
+    "loop": {
+      "calls": [
+        {
+          "tool": "doctor_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "doctor_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "ingest_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "INVALID_EDIT"
+        },
+        {
+          "tool": "plan_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "EDIT_FAILED"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "tool": "storyboard_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "STALE_REVISION"
+        },
+        {
+          "tool": "plan_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "apply_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "render_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "audit_edit_export",
+          "code": "ok"
+        },
+        {
+          "tool": "storyboard_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "inspect_edit",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_subtitles",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_subtitles",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_otio",
+          "code": "ok"
+        },
+        {
+          "tool": "convert_otio",
+          "code": "ok"
+        },
+        {
+          "tool": "create_video_proxy",
+          "code": "MCP_INPUT_INVALID"
+        }
+      ],
+      "original": "49a99874b6cd07c3d43225e50ac518c3cbd5c226d682db035e1c24163d570e06",
+      "edits": [
+        {
+          "revision": "07853181855107210d729266d0254e238ed620ba0f17e5b162004d9a675c5bb9",
+          "firstFrame": 12,
+          "lastFrame": 71,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        },
+        {
+          "revision": "792b27cdc42a53d0168e3b52013595fb7b99c3a7b87a93ae0a5e61052ca02b00",
+          "firstFrame": 0,
+          "lastFrame": 59,
+          "frames": 60,
+          "backends": {
+            "ffmpeg-direct": 1,
+            "browser-overlay": 0
+          }
+        }
+      ],
+      "sourceAndProjectUnchanged": true,
+      "missingFfmpeg": {
+        "blocked": true,
+        "recoveryHint": true,
+        "exportAbsent": true
+      },
+      "tasks": [
+        {
+          "id": "01",
+          "prompt": "Ingest two recordings with supplied words.",
+          "calls": [
+            {
+              "tool": "ingest_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "elapsedMs": 108
+        },
+        {
+          "id": "02",
+          "prompt": "Trim the first half second and check sync.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "trim.mp4",
+              "frames": 105,
+              "rendered": [
+                "s0-scene-001",
+                "s1-scene-001"
+              ],
+              "reused": []
+            }
+          ],
+          "markerSeconds": 0.521625,
+          "elapsedMs": 1276
+        },
+        {
+          "id": "03",
+          "prompt": "Move the silent blue recording first.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "move.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 1291
+        },
+        {
+          "id": "04",
+          "prompt": "Correct Kay to Kai without changing timing.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "name.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 1245
+        },
+        {
+          "id": "05",
+          "prompt": "Remove only the hesitation.",
+          "calls": [
+            {
+              "tool": "edit_history",
+              "code": "ok"
+            },
+            {
+              "tool": "commit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "commit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "checkout_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "commit_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "pending",
+          "retries": 1,
+          "outputs": [
+            {
+              "filename": "removed.mp4",
+              "frames": 111,
+              "rendered": [
+                "s0-scene-001",
+                "word-cut-1"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "pending": "Human review of natural speech join on permissioned footage",
+          "elapsedMs": 1445
+        },
+        {
+          "id": "06",
+          "prompt": "Disable captions without changing source audio.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "off.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 493
+        },
+        {
+          "id": "07",
+          "prompt": "Recover from a stale revision.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "STALE_REVISION"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 1,
+          "elapsedMs": 32
+        },
+        {
+          "id": "08",
+          "prompt": "Reject the whole batch when a scene ID is unknown.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "INVALID_EDIT"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "elapsedMs": 15
+        },
+        {
+          "id": "09",
+          "prompt": "Detect and repair seeded text overflow.",
+          "calls": [
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "audit_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "issues": [
+            [
+              "TEXT_OVERFLOW",
+              "motion-0-0",
+              15
+            ],
+            [
+              "TEXT_OVERFLOW",
+              "motion-0-0",
+              24
+            ]
+          ],
+          "elapsedMs": 1867
+        },
+        {
+          "id": "10",
+          "prompt": "Re-export a corrected name and reuse the unchanged scene.",
+          "calls": [
+            {
+              "tool": "ingest_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "apply_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "inspect_edit",
+              "code": "ok"
+            },
+            {
+              "tool": "render_edit",
+              "code": "ok"
+            }
+          ],
+          "status": "passed",
+          "retries": 0,
+          "outputs": [
+            {
+              "filename": "before.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001",
+                "s1-scene-001"
+              ],
+              "reused": []
+            },
+            {
+              "filename": "after.mp4",
+              "frames": 120,
+              "rendered": [
+                "s0-scene-001"
+              ],
+              "reused": [
+                "s1-scene-001"
+              ]
+            }
+          ],
+          "elapsedMs": 2687
+        }
+      ]
+    }
+  },
+  "inference": "none",
+  "dispatch": "Codex app-server RPC and Claude Code loopback fixture",
+  "browser": "Playwright desktop Chromium 133.0.6943.16",
+  "command": "node scripts/verify-editor-mcp-hosts.mjs --benchmark",
+  "earlierAttempts": [
+    {
+      "configuration": "temporary homes without browser",
+      "codex": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "03",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "04",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "05",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "06",
+          "status": "failed",
+          "reason": "missing comparison export"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "10",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        }
+      ],
+      "claude": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "03",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "04",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "05",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "06",
+          "status": "failed",
+          "reason": "missing comparison export"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        },
+        {
+          "id": "10",
+          "status": "failed",
+          "reason": "EDIT_FAILED"
+        }
+      ]
+    },
+    {
+      "configuration": "full Chromium before capture fix and before multiline overflow fixture",
+      "codex": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "failed",
+          "reason": "no visible glyphs"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "failed",
+          "reason": "no overflow on auto-fit text"
+        },
+        {
+          "id": "10",
+          "status": "failed",
+          "reason": "no pixel change"
+        }
+      ],
+      "claude": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "failed",
+          "reason": "no visible glyphs"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "failed",
+          "reason": "no overflow on auto-fit text"
+        },
+        {
+          "id": "10",
+          "status": "failed",
+          "reason": "no pixel change"
+        }
+      ]
+    },
+    {
+      "configuration": "headless shell with multiline fixture",
+      "codex": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ],
+      "claude": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "configuration": "full Chromium with viewport fallback before final dimension guard",
+      "codex": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ],
+      "claude": [
+        {
+          "id": "01",
+          "status": "passed"
+        },
+        {
+          "id": "02",
+          "status": "passed"
+        },
+        {
+          "id": "03",
+          "status": "passed"
+        },
+        {
+          "id": "04",
+          "status": "passed"
+        },
+        {
+          "id": "05",
+          "status": "pending"
+        },
+        {
+          "id": "06",
+          "status": "passed"
+        },
+        {
+          "id": "07",
+          "status": "passed"
+        },
+        {
+          "id": "08",
+          "status": "passed"
+        },
+        {
+          "id": "09",
+          "status": "passed"
+        },
+        {
+          "id": "10",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}
